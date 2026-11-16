@@ -133,8 +133,23 @@ function themeCss({ theme }: CssContext): string {
     ].join(';'),
   );
   css += rule(
-    'ytd-expandable-metadata-renderer',
+    // The chapters bar under a search result too (2026 view-model version), which can take a dark colour picked
+    // from the video while its text follows the theme.
+    ['ytd-expandable-metadata-renderer', 'yt-expandable-metadata-header-view-model'],
     'background:var(--rs-surface)!important;color:var(--rs-text)!important',
+  );
+  css += rule(
+    [
+      '.ytExpandableMetadataHeaderViewModelCollapsedLabel',
+      '.ytExpandableMetadataHeaderViewModelCollapsedLabelImage',
+      '.ytExpandableMetadataHeaderViewModelExpandedTitle',
+      '.ytExpandableMetadataHeaderViewModelExpandedTitleImage',
+    ],
+    'color:var(--rs-text)!important',
+  );
+  css += rule(
+    ['.ytExpandableMetadataHeaderViewModelCollapsedTitle', '.ytExpandableMetadataHeaderViewModelExpandedSubtitle'],
+    'color:var(--rs-muted)!important',
   );
   // The playing row of a playlist/mix panel is tinted with a colour YouTube picks from the video
   // (often a light grey-blue); keep it in the theme so its text stays readable.

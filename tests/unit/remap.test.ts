@@ -47,6 +47,20 @@ describe('createRemapper', () => {
     expect(remap('#065fd4')).toBe(remap('#3ea6ff'));
   });
 
+  it('keeps brand shades drawn as text or icons readable on a pale accent', () => {
+    const peach = resolvePalette(BUILT_IN_THEMES.find((t) => t.id === 'peach')!);
+    const twitchDark = { bg: parseColor('#0e0e10')!, text: parseColor('#efeff1')! };
+    const remap = createRemapper({
+      palette: peach,
+      anchors: twitchDark,
+      brand: [{ color: '#9147ff', tolerance: 26 }],
+      glass: null,
+    });
+    expect(contrast(parseColor(remap('#bf94ff', 'fg')!)!, peach.bg)).toBeGreaterThanOrEqual(3);
+    // Backgrounds keep the plain shift (a button's fill is not text).
+    expect(remap('#bf94ff', 'bg')).not.toBe(remap('#bf94ff', 'fg'));
+  });
+
   it('leaves other colours alone', () => {
     const remap = createRemapper({ palette, anchors: youtubeDark, brand, link, glass: null });
     expect(remap('#2ba640')).toBeNull(); // success green

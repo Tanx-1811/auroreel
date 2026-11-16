@@ -314,7 +314,7 @@ export function resolvePalette(theme: Theme): Palette {
   const dark = theme.mode === 'dark';
   const surface2 = mix(surface, text, dark ? 0.08 : 0.06);
   // Secondary text and links sit on cards and chips (a tint of the text over the page) as much as on the page.
-  const grounds = [bg, surface, surface2, mix(bg, text, dark ? 0.1 : 0.08)];
+  const grounds = [bg, surface, surface2, mix(bg, text, 0.12)];
   const muted = ensureContrastAll(c.muted ? hex(c.muted) : mix(text, bg, 0.38), grounds, 4.5);
   const accent = hex(c.accent);
   const link = ensureContrastAll(c.link ? hex(c.link) : accent, grounds, 4.5);
@@ -353,7 +353,7 @@ export function adaptPalette(p: Palette, mode: ThemeMode): Palette {
   const surface = at(dark ? 0.22 : 0.995, C * (dark ? 1.1 : 0.4));
   const text = at(dark ? 0.95 : 0.2, Math.min(C, 0.012));
   const surface2 = mix(surface, text, dark ? 0.08 : 0.06);
-  const grounds = [bg, surface, surface2, mix(bg, text, dark ? 0.1 : 0.08)];
+  const grounds = [bg, surface, surface2, mix(bg, text, 0.12)];
   const muted = ensureContrastAll(at(dark ? 0.74 : 0.48, Math.min(C, 0.02)), grounds, 4.5);
   const accent = ensureContrast(p.accent, bg, 3);
   const linkLch = toOklch(p.link);

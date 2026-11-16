@@ -66,6 +66,8 @@ First release, as **Auroreel** (working name Reelskin).
   descriptions and comments keep the theme's link colour; secondary text and links reach 4.5:1 on cards, chips and
   hover tones, not only on the page; accent-coloured labels (Twitch's active tab) stay readable on light themes;
   Twitch's chat, right column and side bar no longer stay white in its light look, floating chat cards (hype train)
-  are solid, the streamer's own channel colour no longer shows behind the channel info, and callouts, highlighted
-  messages and mentions follow the theme; theme fonts leave icon fonts alone (VieON's icons turned into bars); chat
-  widgets and other embedded frames no longer get a white box behind them.
+  and drop-down menus are solid, the streamer's own channel colour no longer shows behind the channel info, chatters'
+  name colours and the live viewer count stay readable when the theme's mode differs from Twitch's, and callouts,
+  highlighted messages and mentions follow the theme; brand-coloured icons stay readable with a pale accent; the
+  chapters bar under YouTube search results keeps the theme's colours; theme fonts leave icon fonts alone (VieON's
+  icons turned into bars); chat widgets and other embedded frames no longer get a white box behind them.

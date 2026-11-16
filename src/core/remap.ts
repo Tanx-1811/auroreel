@@ -11,7 +11,17 @@
  * - link blues turn into the theme's link colour;
  * - every other colour (warnings, success greens) is left alone.
  */
-import { formatColor, fromOklch, hueDistance, mix, parseColor, rgbToOklab, toOklch, type Rgba } from './color.ts';
+import {
+  ensureContrast,
+  formatColor,
+  fromOklch,
+  hueDistance,
+  mix,
+  parseColor,
+  rgbToOklab,
+  toOklch,
+  type Rgba,
+} from './color.ts';
 import type { Palette } from './themes.ts';
 
 export interface SiteAnchors {
@@ -103,7 +113,10 @@ export function createRemapper(opts: RemapOptions): (value: string, role?: Color
       if (lch.C < 0.06 || hueDistance(lch.H, f.lch.H) > f.tolerance) continue;
       const L = clamp(lch.L + (accent.L - f.lch.L), 0.03, 0.98);
       const C = accent.C < 0.02 ? accent.C : Math.min(0.37, lch.C * (accent.C / Math.max(f.lch.C, 0.02)));
-      return formatColor(fromOklch({ L, C, H: accent.H, alpha: c.a }));
+      const out = fromOklch({ L, C, H: accent.H, alpha: c.a });
+      // A shade drawn as text or an icon still has to read on the page: a pale accent (Peach) made Twitch's
+      // verified badges and search icons fade into a light theme.
+      return formatColor(role === 'fg' && c.a > 0.5 ? ensureContrast(out, palette.bg, 3) : out);
     }
     for (const f of link) {
       if (lch.C < 0.06 || hueDistance(lch.H, f.lch.H) > f.tolerance) continue;

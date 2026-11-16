@@ -7,8 +7,9 @@ import type { SiteAdapter } from './types.ts';
 
 const ROOTS = [':root', '.tw-root--theme-dark', '.tw-root--theme-light'];
 
-function themeCss({ theme }: CssContext): string {
+function themeCss({ theme, palette }: CssContext): string {
   const glass = hasBackdrop(theme);
+  const light = palette.mode === 'light';
   const v: Record<string, string> = {
     'background-body': 'var(--rs-page)',
     // Solid: cards that float over the chat (hype train, pinned messages) use it too. The bars get their
@@ -34,6 +35,8 @@ function themeCss({ theme }: CssContext): string {
     // Text buttons ("Show more") read like links; Twitch's light-look purple would be dark on a dark theme.
     'text-button-text': 'var(--rs-link)',
     'text-button-text-hover': 'var(--rs-text)',
+    // The live viewer count: Twitch's pale red for its dark look would fade on a light theme.
+    'text-live': light ? '#c40300' : '#ff8280',
     'border-base': 'var(--rs-border)',
   };
   let css = rule(
@@ -97,6 +100,16 @@ function themeCss({ theme }: CssContext): string {
   css += rule(
     '.chat-line__message-body--highlighted',
     'background-color:var(--rs-accent)!important;color:var(--rs-accent-text)!important',
+  );
+  // Chatters' name colours: Twitch adjusts each for its own look (brighter in dark, darker in light). On a theme of
+  // the other mode they turn unreadable (spring green on a light theme), so shift them back: darker on a light
+  // theme over Twitch's dark look; lightness flipped with the hue kept on a dark theme over its light look.
+  css += rule(
+    [
+      `.tw-root--theme-${light ? 'dark' : 'light'} .chat-author__display-name`,
+      `.tw-root--theme-${light ? 'dark' : 'light'} .chat-author__intl-login`,
+    ],
+    `filter:${light ? 'brightness(.55)' : 'invert(1) hue-rotate(180deg)'}`,
   );
   // A mention of you: Twitch shows it inverted (dark chip in its light look).
   css += rule('.mention-fragment--recipient', 'background-color:var(--rs-text)!important;color:var(--rs-bg)!important');
