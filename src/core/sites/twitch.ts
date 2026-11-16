@@ -35,8 +35,11 @@ function themeCss({ theme, palette }: CssContext): string {
     // Text buttons ("Show more") read like links; Twitch's light-look purple would be dark on a dark theme.
     'text-button-text': 'var(--rs-link)',
     'text-button-text-hover': 'var(--rs-text)',
-    // The live viewer count: Twitch's pale red for its dark look would fade on a light theme.
+    // The live viewer count, its icon and error text: Twitch's pale red for its dark look would fade on a light
+    // theme (and its deep red for the light look on a dark one).
     'text-live': light ? '#c40300' : '#ff8280',
+    'text-accessible-red': light ? '#c40300' : '#ff8280',
+    'text-error': light ? '#c40300' : '#ff8280',
     'border-base': 'var(--rs-border)',
   };
   let css = rule(
