@@ -15,6 +15,8 @@ function themeCss({ theme }: CssContext): string {
     // frosted glass from the rules below.
     'background-base': 'var(--rs-bg)',
     'background-alt': 'var(--rs-surface)',
+    // Drop-down menus and pop-overs: solid, or the page shows through them over a backdrop.
+    'background-float': 'var(--rs-surface)',
     'background-alt-2': 'var(--rs-surface-2)',
     'text-base': 'var(--rs-text)',
     'text-alt': 'var(--rs-muted)',

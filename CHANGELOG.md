@@ -62,3 +62,10 @@ First release, as **Auroreel** (working name Reelskin).
   pictures and every dashboard field to paste into `release/auroreel-<version>-store/`. Listing copy follows Google's
   trademark guidance (YouTube™ plus the attribution line); the third screenshot now shows the lively progress bar;
   test instructions for the reviewers.
+- Theme audit (all 24 themes on YouTube, Twitch and the streaming sites, both looks of each site): links in YouTube
+  descriptions and comments keep the theme's link colour; secondary text and links reach 4.5:1 on cards, chips and
+  hover tones, not only on the page; accent-coloured labels (Twitch's active tab) stay readable on light themes;
+  Twitch's chat, right column and side bar no longer stay white in its light look, floating chat cards (hype train)
+  are solid, the streamer's own channel colour no longer shows behind the channel info, and callouts, highlighted
+  messages and mentions follow the theme; theme fonts leave icon fonts alone (VieON's icons turned into bars); chat
+  widgets and other embedded frames no longer get a white box behind them.
