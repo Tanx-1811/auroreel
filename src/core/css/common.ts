@@ -24,14 +24,19 @@ export function glassOpacity(theme: Theme): number {
 
 export function tokens({ theme, palette: p }: CssContext): string {
   const glass = glassOpacity(theme);
-  return `:root{--rs-bg:${c(p.bg)};--rs-surface:${c(p.surface)};--rs-surface-2:${c(p.surface2)};--rs-text:${c(
-    p.text,
-  )};--rs-muted:${c(p.muted)};--rs-accent:${c(p.accent)};--rs-accent-text:${c(p.accentText)};--rs-link:${c(
-    p.link,
-  )};--rs-border:${c(p.border)};--rs-radius:${theme.radius}px;--rs-glass-bg:color-mix(in oklab,var(--rs-bg) ${glass}%,transparent);--rs-glass-surface:color-mix(in oklab,var(--rs-surface) ${Math.min(
-    100,
-    glass + 15,
-  )}%,transparent);--rs-page:${hasBackdrop(theme) ? 'transparent' : 'var(--rs-bg)'};color-scheme:${p.mode}}`;
+  return (
+    `:root{--rs-bg:${c(p.bg)};--rs-surface:${c(p.surface)};--rs-surface-2:${c(p.surface2)};--rs-text:${c(
+      p.text,
+    )};--rs-muted:${c(p.muted)};--rs-accent:${c(p.accent)};--rs-accent-text:${c(p.accentText)};--rs-accent-ink:${c(p.accentInk)};--rs-link:${c(
+      p.link,
+    )};--rs-border:${c(p.border)};--rs-radius:${theme.radius}px;--rs-glass-bg:color-mix(in oklab,var(--rs-bg) ${glass}%,transparent);--rs-glass-surface:color-mix(in oklab,var(--rs-surface) ${Math.min(
+      100,
+      glass + 15,
+    )}%,transparent);--rs-page:${hasBackdrop(theme) ? 'transparent' : 'var(--rs-bg)'}}` +
+    // Native controls follow the theme's mode. Not the page root: an embedded frame (chat widgets, ads)
+    // whose own scheme differs from its parent's gets an opaque white backdrop from Chrome.
+    `input,select,textarea{color-scheme:${p.mode}}`
+  );
 }
 
 export interface BackdropLayers {
@@ -134,7 +139,20 @@ export function fontCss(font: FontId, assetUrl: (p: string) => string, exclude: 
       }
     }
   }
-  const skip = ['svg', 'svg *', 'code', 'pre', 'kbd', 'samp', ...exclude].join(',');
+  // Icon fonts keep theirs: an empty element has no text of its own (icons drawn by ::before, like
+  // VieON's <i class="vie vie-search">), plus the usual icon markup (ligature fonts hold text).
+  const icons = [
+    ':empty',
+    'i',
+    '[class*="icon" i]',
+    '.material-icons',
+    '[class*="material-symbols"]',
+    '.fa',
+    '[class^="fa-"]',
+    '[class*=" fa-"]',
+    '[data-icon]',
+  ];
+  const skip = ['svg', 'svg *', 'code', 'pre', 'kbd', 'samp', ...icons, ...exclude].join(',');
   return `${faces}html body,html body :not(${skip}){font-family:${stack}!important}`;
 }
 

@@ -283,11 +283,26 @@ export function ensureContrast(fg: Rgba, bg: Rgba, min: number): Rgba {
   return out;
 }
 
-/** Readable text colour on top of `bg`: near-white or near-black. */
+/**
+ * `ensureContrast` against several backgrounds at once (a page, its cards and their hover tone):
+ * moves the colour until it reads on the weakest of them.
+ */
+export function ensureContrastAll(fg: Rgba, bgs: Rgba[], min: number): Rgba {
+  let out = fg;
+  for (let i = 0; i < 4; i++) {
+    const worst = bgs.reduce((a, b) => (contrast(out, b) < contrast(out, a) ? b : a));
+    if (contrast(out, worst) >= min) break;
+    out = ensureContrast(out, worst, min);
+  }
+  return out;
+}
+
+/** Readable text colour on top of `bg`: near-white or near-black (pure black when near-black falls short). */
 export function onColor(bg: Rgba): Rgba {
   const white = { r: 255, g: 255, b: 255, a: 1 };
   const black = { r: 15, g: 15, b: 20, a: 1 };
-  return contrast(white, bg) >= contrast(black, bg) ? white : black;
+  if (contrast(white, bg) >= contrast(black, bg)) return white;
+  return contrast(black, bg) >= 4.5 ? black : { r: 0, g: 0, b: 0, a: 1 };
 }
 
 /** Parses a colour that must be valid (theme data is validated before use). */

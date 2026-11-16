@@ -34,11 +34,11 @@ describe('page CSS', () => {
     expect(backdropCss(img, resolvePalette(img))).toContain('blur(10px)');
   });
 
-  it('loads packaged fonts with Vietnamese coverage and keeps captions untouched', () => {
+  it('loads packaged fonts with Vietnamese coverage and keeps captions and icon fonts untouched', () => {
     const css = fontCss('lexend', assetUrl, ['.ytp-caption-segment']);
     expect(css).toContain('chrome-extension://abc/fonts/lexend-vietnamese-400-normal.woff2');
     expect(css).toContain('U+1EA0-1EF9');
-    expect(css).toContain(':not(svg,svg *,code,pre,kbd,samp,.ytp-caption-segment)');
+    expect(css).toMatch(/:not\(svg,svg \*,code,pre,kbd,samp,:empty,i,\[class\*="icon" i\].*,\.ytp-caption-segment\)/);
     expect(fontCss('site', assetUrl)).toBe('');
     expect(FONT_ASSETS).toHaveLength(18);
   });

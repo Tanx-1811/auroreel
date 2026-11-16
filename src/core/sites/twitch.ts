@@ -11,7 +11,9 @@ function themeCss({ theme }: CssContext): string {
   const glass = hasBackdrop(theme);
   const v: Record<string, string> = {
     'background-body': 'var(--rs-page)',
-    'background-base': glass ? 'var(--rs-glass-bg)' : 'var(--rs-bg)',
+    // Solid: cards that float over the chat (hype train, pinned messages) use it too. The bars get their
+    // frosted glass from the rules below.
+    'background-base': 'var(--rs-bg)',
     'background-alt': 'var(--rs-surface)',
     'background-alt-2': 'var(--rs-surface-2)',
     'text-base': 'var(--rs-text)',
@@ -22,6 +24,8 @@ function themeCss({ theme }: CssContext): string {
     accent: 'var(--rs-accent)',
     'background-accent': 'var(--rs-accent)',
     'background-brand': 'var(--rs-accent)',
+    // Callouts ("you can turn off animated emotes") put the page's text on it: a tint, not the accent itself.
+    'background-accent-alt': 'color-mix(in oklab,var(--rs-accent) 35%,var(--rs-surface))',
     'background-button-primary-default': 'var(--rs-accent)',
     'background-button-primary-hover': 'color-mix(in oklab,var(--rs-accent) 85%,var(--rs-text))',
     'text-button-primary': 'var(--rs-accent-text)',
@@ -36,6 +40,9 @@ function themeCss({ theme }: CssContext): string {
       .map(([k, val]) => `--color-${k}:${val}!important`)
       .join(';'),
   );
+  // A channel page is painted in the streamer's own colour underneath; Twitch covers it with the page
+  // background, which a theme makes see-through — the colour (often bright yellow or pink) showed behind the text.
+  css += rule('.channel-root', 'background-color:transparent!important');
   if (glass) {
     css += rule(['#root', '.twilight-main', '.root-scrollable', 'main'], 'background:transparent!important');
     css += rule(
@@ -51,9 +58,49 @@ function themeCss({ theme }: CssContext): string {
     ['.tw-image', '.preview-card-image-link img', 'article img.tw-image', '[class*="ScCoreLink"] .tw-aspect img'],
     'border-radius:var(--rs-radius)!important',
   );
+  // Components that hard-code a colour per look (`.tw-root--theme-light .chat-room{background:#fff}`), not tokens:
+  // in Twitch's light look they stayed white under the theme's light text.
+  css += rule(['.chat-room', '.channel-root__right-column'], 'background-color:var(--rs-bg)!important');
+  if (!glass) css += rule('.side-nav', 'background-color:var(--rs-bg)!important');
+  css += rule(
+    ['.side-nav-card__link:hover', '.side-nav-card__link:focus-visible', '.recent-raids-item:hover'],
+    'background:var(--rs-surface-2)!important',
+  );
+  css += rule(
+    [
+      '.goal_widget',
+      '.gifting-option__overlay',
+      '.multi-month__selected',
+      '.offline-embeds--schedule',
+      '.whispers-list-item__archive',
+      '.creator-chat-base-list-item .creator-chat-activity-detail--selected',
+    ],
+    'background-color:var(--rs-surface)!important',
+  );
+  css += rule(
+    [
+      '.offline-embeds--schedule-segment',
+      '.first-paid-gift-offer-color-promo__container',
+      '.whispers-list-item--selected',
+      '.whispers-list-item:hover',
+      '.recent-raids-item__hover-content',
+    ],
+    'background-color:var(--rs-surface-2)!important',
+  );
+  css += rule(
+    ['.modal__content', '.container--default', '.mention-fragment--sender', '.recent-raids-item:hover *'],
+    'color:var(--rs-text)!important',
+  );
+  // "Highlight my message" (channel points): a hard-coded purple behind white text.
+  css += rule(
+    '.chat-line__message-body--highlighted',
+    'background-color:var(--rs-accent)!important;color:var(--rs-accent-text)!important',
+  );
+  // A mention of you: Twitch shows it inverted (dark chip in its light look).
+  css += rule('.mention-fragment--recipient', 'background-color:var(--rs-text)!important;color:var(--rs-bg)!important');
   // Twitch's light look hard-codes these (not tokens): near-black nav text, white carousel panels.
   css += rule('.navigation-link', 'color:var(--rs-text)!important');
-  css += rule(['.navigation-link.active', '.navigation-link:hover'], 'color:var(--rs-accent)!important');
+  css += rule(['.navigation-link.active', '.navigation-link:hover'], 'color:var(--rs-accent-ink)!important');
   css += rule(
     ['.carousel-metadata', '.carousel-player-nav-arrow__container'],
     'background:var(--rs-surface)!important;color:var(--rs-text)!important',

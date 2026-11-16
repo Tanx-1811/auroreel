@@ -8,8 +8,15 @@ import { createManifest } from './src/manifest.ts';
 const src = resolve(import.meta.dirname, 'src');
 
 /** `AUROREEL_OUT` lets parallel work build into a scratch folder without clobbering `dist`. */
-const outDirFor = (mode: string) =>
-  resolve(import.meta.dirname, process.env.AUROREEL_OUT ?? (mode === 'e2e' ? 'dist-e2e' : 'dist'));
+const outDirFor = (mode: string) => {
+  // `||`, not `??`: an empty AUROREEL_OUT would resolve to the project itself, which the build then empties.
+  const out = resolve(import.meta.dirname, process.env.AUROREEL_OUT || (mode === 'e2e' ? 'dist-e2e' : 'dist'));
+  const root = resolve(import.meta.dirname);
+  if (out === root || root.startsWith(out + '/') || out === src || out.startsWith(src + '/')) {
+    throw new Error(`Refusing to build into ${out}: it would empty the project.`);
+  }
+  return out;
+};
 
 const defines = (mode: string) => ({
   __RS_E2E__: JSON.stringify(mode === 'e2e'),

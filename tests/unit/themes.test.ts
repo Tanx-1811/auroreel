@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { contrast, isHexColor } from '../../src/core/color';
 import {
+  adaptPalette,
   BUILT_IN_THEMES,
   DEFAULT_LIGHT_THEME_ID,
   DEFAULT_THEME_ID,
@@ -26,13 +27,19 @@ describe('built-in themes', () => {
     expect(ids.has(DEFAULT_THEME_ID) && ids.has(DEFAULT_LIGHT_THEME_ID)).toBe(true);
   });
 
-  it('all read well', () => {
+  it('all read well, on the page and on its cards', () => {
     for (const t of BUILT_IN_THEMES) {
-      const p = resolvePalette(t);
-      expect(contrast(p.text, p.bg), t.id).toBeGreaterThanOrEqual(7);
-      expect(contrast(p.muted, p.bg), t.id).toBeGreaterThanOrEqual(4.5);
-      expect(contrast(p.link, p.bg), t.id).toBeGreaterThanOrEqual(4.5);
-      expect(contrast(p.accentText, p.accent), t.id).toBeGreaterThanOrEqual(3);
+      // Also as the dark counterpart that streaming sites show.
+      for (const p of [resolvePalette(t), adaptPalette(resolvePalette(t), 'dark')]) {
+        const id = `${t.id} (${p.mode})`;
+        expect(contrast(p.text, p.bg), id).toBeGreaterThanOrEqual(7);
+        for (const ground of [p.bg, p.surface, p.surface2]) {
+          expect(contrast(p.muted, ground), id).toBeGreaterThanOrEqual(4.5);
+          expect(contrast(p.link, ground), id).toBeGreaterThanOrEqual(4.5);
+        }
+        for (const ground of [p.bg, p.surface]) expect(contrast(p.accentInk, ground), id).toBeGreaterThanOrEqual(4.5);
+        expect(contrast(p.accentText, p.accent), id).toBeGreaterThanOrEqual(4.5);
+      }
     }
   });
 

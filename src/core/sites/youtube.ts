@@ -94,16 +94,19 @@ function themeCss({ theme }: CssContext): string {
     'background:var(--rs-surface)!important;border-color:var(--rs-border)!important;color:var(--rs-text)',
   );
   // Description and comment text get a fixed inline colour from YouTube's script.
+  const inline = (match: string) => [
+    `ytd-text-inline-expander span[style*="${match}"]`,
+    `#description span[style*="${match}"]`,
+    `#content-text span[style*="${match}"]`,
+    // Channel header handle and other "inherit colour" text runs (light-mode #131313 inline).
+    `span.ytAttributedStringLinkInheritColor[style*="${match}"]`,
+    `yt-content-metadata-view-model span[style*="${match}"]`,
+  ];
+  css += rule(inline('color: rgb('), 'color:inherit!important');
+  // …except links (URLs, hashtags, @mentions, timestamps), which YouTube paints link-blue the same way.
   css += rule(
-    [
-      'ytd-text-inline-expander span[style*="color: rgb("]',
-      '#description span[style*="color: rgb("]',
-      '#content-text span[style*="color: rgb("]',
-      // Channel header handle and other "inherit colour" text runs (light-mode #131313 inline).
-      'span.ytAttributedStringLinkInheritColor[style*="color: rgb("]',
-      'yt-content-metadata-view-model span[style*="color: rgb("]',
-    ],
-    'color:inherit!important',
+    [...inline('color: rgb(62, 166, 255)'), ...inline('color: rgb(6, 95, 212)')],
+    'color:var(--rs-link)!important',
   );
   // "Lightsource": colours YouTube picks from each video (light ones in its light look) for the
   // playlist panel, chapters and key moments. Keep them on the theme's scale.
