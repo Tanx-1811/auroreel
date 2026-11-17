@@ -594,7 +594,7 @@ export const tr: Messages = {
     'Auroreel artık 17 dil konuşuyor. Dilinizi yukarıdan seçin ya da Chrome’un dilini izlemesine izin verin.',
   'whatsNew.2': 'Auroreel’i Chrome’un yan panelinde, videonun hemen yanında açık tutun.',
   'whatsNew.3': 'Yeni sürüm hazır olduğunda araç çubuğu simgesinde bir işaret ve “Şimdi güncelle” düğmesi.',
-  'whatsNew.4': 'YouTube ilerleme çubuğunda tutamaç olarak kalpler, yıldızlar, roket ya da herhangi bir emoji.',
+  'whatsNew.4': 'Her temayla YouTube ve Twitch’te daha okunaklı: bağlantılar, kartlar, sohbet ve menüler.',
   'panel.title': 'Yan panel',
   'panel.hint':
     'Chrome’un yan panelindeki Auroreel denetimleri videonun yanında açık kalır ve bulunduğunuz sekmeyi izler.',

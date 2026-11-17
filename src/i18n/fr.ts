@@ -602,8 +602,7 @@ export const fr: Messages = {
   'whatsNew.2': 'Gardez Auroreel ouvert dans le panneau latéral de Chrome, juste à côté de la vidéo.',
   'whatsNew.3':
     'Une pastille sur l’icône de la barre d’outils quand une nouvelle version est prête, avec « Mettre à jour ».',
-  'whatsNew.4':
-    'Des cœurs, des étoiles, une fusée ou n’importe quel emoji comme curseur de la barre de progression YouTube.',
+  'whatsNew.4': 'Plus lisible sur YouTube et Twitch avec tous les thèmes : liens, cartes, chat et menus.',
   'panel.title': 'Panneau latéral',
   'panel.hint':
     'Les commandes d’Auroreel dans le panneau latéral de Chrome restent ouvertes à côté de la vidéo et suivent l’onglet actif.',

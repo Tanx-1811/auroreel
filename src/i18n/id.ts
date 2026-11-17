@@ -591,7 +591,7 @@ export const id: Messages = {
   'whatsNew.1': 'Auroreel kini tersedia dalam 17 bahasa. Pilih bahasa Anda di atas, atau biarkan mengikuti Chrome.',
   'whatsNew.2': 'Biarkan Auroreel terbuka di panel samping Chrome, tepat di sebelah video.',
   'whatsNew.3': 'Tanda di ikon toolbar saat versi baru siap, lengkap dengan tombol “Perbarui sekarang”.',
-  'whatsNew.4': 'Hati, bintang, roket, atau emoji apa pun sebagai titik geser di bilah progres YouTube.',
+  'whatsNew.4': 'Lebih mudah dibaca di YouTube dan Twitch dengan tema apa pun: link, kartu, chat, dan menu.',
   'panel.title': 'Panel samping',
   'panel.hint':
     'Kontrol Auroreel di panel samping Chrome tetap terbuka di sebelah video dan mengikuti tab yang sedang Anda buka.',

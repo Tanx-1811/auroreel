@@ -595,7 +595,7 @@ export const pl: Messages = {
   'whatsNew.1': 'Auroreel mówi teraz w 17 językach. Wybierz swój powyżej albo zostaw język Chrome.',
   'whatsNew.2': 'Trzymaj Auroreel otwarty w panelu bocznym Chrome, tuż obok filmu.',
   'whatsNew.3': 'Znaczek na ikonie na pasku narzędzi, gdy nowa wersja jest gotowa, z przyciskiem „Aktualizuj teraz”.',
-  'whatsNew.4': 'Serca, gwiazdy, rakieta lub dowolne emoji jako znacznik paska postępu YouTube.',
+  'whatsNew.4': 'Lepsza czytelność w serwisach YouTube i Twitch przy każdym motywie: linki, karty, czat i menu.',
   'panel.title': 'Panel boczny',
   'panel.hint':
     'Elementy sterujące Auroreel w panelu bocznym Chrome pozostają otwarte obok filmu i podążają za bieżącą kartą.',

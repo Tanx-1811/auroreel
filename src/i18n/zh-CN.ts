@@ -581,7 +581,7 @@ export const zhCN: Messages = {
   'whatsNew.1': 'Auroreel 现已支持 17 种语言。可在上方选择，或跟随 Chrome 的语言。',
   'whatsNew.2': '让 Auroreel 常驻 Chrome 侧边栏，就在视频旁边。',
   'whatsNew.3': '有新版本时，工具栏图标上会显示标记，并提供“立即更新”。',
-  'whatsNew.4': '用爱心、星星、火箭或任意表情符号作为 YouTube 进度条的滑块。',
+  'whatsNew.4': '任何主题下，YouTube 和 Twitch 上的链接、卡片、聊天和菜单都更易读。',
   'panel.title': '侧边栏',
   'panel.hint': 'Chrome 侧边栏中的 Auroreel 控件会一直显示在视频旁，并跟随你当前所在的标签页。',
   'panel.open': '打开侧边栏',

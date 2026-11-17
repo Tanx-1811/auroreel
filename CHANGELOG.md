@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.1.0 — 2026-11-17
+
+- 17 languages: English, Vietnamese, Spanish, Brazilian Portuguese, French, German, Italian, Polish, Turkish, Russian,
+  Hindi, Thai, Indonesian, Japanese, Korean, Simplified and Traditional Chinese — the popup, side panel, studio, the
+  toolbar on videos, built-in theme names, the extension's name in Chrome and the Store descriptions. "Automatic"
+  follows Chrome's language (pt-PT → Portuguese, zh-HK → Traditional Chinese…); About → Language picks one. Dates
+  follow the language; Polish and Turkish letters are in the bundled font, other scripts use the system's UI font.
+  The content script carries only the strings it shows, so video pages don't load the whole studio in 17 languages.
+- Side panel: the popup's controls in Chrome's side panel, kept open beside the video; they follow the tab you switch
+  to and keep the video's state (speed, cinema, loop, timer) current. Open it from the popup's header, or have the
+  toolbar icon (and its shortcut) open it instead of the popup (About → Side panel).
+- New versions: a mark on the toolbar icon and a note in the popup, side panel and studio when Chrome has a new version
+  ready, with "Update now"; "Check for updates" on the About page (copies loaded from source look up the newest
+  version tag on GitHub, only when asked); after an update, "What's new" with the release highlights and the full
+  changelog. The notices can be turned off.
+- Theme audit (all 24 themes on YouTube, Twitch and the streaming sites, both looks of each site): links in YouTube
+  descriptions and comments keep the theme's link colour; secondary text and links reach 4.5:1 on cards, chips and
+  hover tones, not only on the page; accent-coloured labels (Twitch's active tab) stay readable on light themes;
+  Twitch's chat, right column and side bar no longer stay white in its light look, floating chat cards (hype train)
+  and drop-down menus are solid, the streamer's own channel colour no longer shows behind the channel info, chatters'
+  name colours and the live viewer count stay readable when the theme's mode differs from Twitch's, and callouts,
+  highlighted messages and mentions follow the theme; brand-coloured icons stay readable with a pale accent; the
+  chapters bar under YouTube search results keeps the theme's colours; theme fonts leave icon fonts alone (VieON's
+  icons turned into bars); chat widgets and other embedded frames no longer get a white box behind them.
+
 ## 1.0.0 — 2026-11-12
 
 First release, as **Auroreel** (working name Reelskin).
@@ -62,25 +87,3 @@ First release, as **Auroreel** (working name Reelskin).
   pictures and every dashboard field to paste into `release/auroreel-<version>-store/`. Listing copy follows Google's
   trademark guidance (YouTube™ plus the attribution line); the third screenshot now shows the lively progress bar;
   test instructions for the reviewers.
-- Theme audit (all 24 themes on YouTube, Twitch and the streaming sites, both looks of each site): links in YouTube
-  descriptions and comments keep the theme's link colour; secondary text and links reach 4.5:1 on cards, chips and
-  hover tones, not only on the page; accent-coloured labels (Twitch's active tab) stay readable on light themes;
-  Twitch's chat, right column and side bar no longer stay white in its light look, floating chat cards (hype train)
-  and drop-down menus are solid, the streamer's own channel colour no longer shows behind the channel info, chatters'
-  name colours and the live viewer count stay readable when the theme's mode differs from Twitch's, and callouts,
-  highlighted messages and mentions follow the theme; brand-coloured icons stay readable with a pale accent; the
-  chapters bar under YouTube search results keeps the theme's colours; theme fonts leave icon fonts alone (VieON's
-  icons turned into bars); chat widgets and other embedded frames no longer get a white box behind them.
-- 17 languages: English, Vietnamese, Spanish, Brazilian Portuguese, French, German, Italian, Polish, Turkish, Russian,
-  Hindi, Thai, Indonesian, Japanese, Korean, Simplified and Traditional Chinese — the popup, side panel, studio, the
-  toolbar on videos, built-in theme names, the extension's name in Chrome and the Store descriptions. "Automatic"
-  follows Chrome's language (pt-PT → Portuguese, zh-HK → Traditional Chinese…); About → Language picks one. Dates
-  follow the language; Polish and Turkish letters are in the bundled font, other scripts use the system's UI font.
-  The content script carries only the strings it shows, so video pages don't load the whole studio in 17 languages.
-- Side panel: the popup's controls in Chrome's side panel, kept open beside the video; they follow the tab you switch
-  to and keep the video's state (speed, cinema, loop, timer) current. Open it from the popup's header, or have the
-  toolbar icon (and its shortcut) open it instead of the popup (About → Side panel).
-- New versions: a mark on the toolbar icon and a note in the popup, side panel and studio when Chrome has a new version
-  ready, with "Update now"; "Check for updates" on the About page (copies loaded from source look up the newest
-  version tag on GitHub, only when asked); after an update, "What's new" with the release highlights and the full
-  changelog. The notices can be turned off.

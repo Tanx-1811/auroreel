@@ -586,7 +586,7 @@ export const ko: Messages = {
   'whatsNew.1': '이제 Auroreel이 17개 언어를 지원합니다. 위에서 언어를 고르거나 Chrome 설정을 따르게 하세요.',
   'whatsNew.2': 'Chrome 사이드 패널에서 Auroreel을 동영상 바로 옆에 열어 둘 수 있습니다.',
   'whatsNew.3': '새 버전이 준비되면 툴바 아이콘에 표시가 생기고 “지금 업데이트” 버튼이 나타납니다.',
-  'whatsNew.4': 'YouTube 진행률 표시줄의 핸들을 하트, 별, 로켓 또는 원하는 이모지로 바꿀 수 있습니다.',
+  'whatsNew.4': '모든 테마에서 YouTube와 Twitch의 링크, 카드, 채팅, 메뉴가 더 잘 보입니다.',
   'panel.title': '사이드 패널',
   'panel.hint': 'Chrome 사이드 패널의 Auroreel 컨트롤은 동영상 옆에 계속 열려 있고 현재 탭에 맞춰 바뀝니다.',
   'panel.open': '사이드 패널 열기',

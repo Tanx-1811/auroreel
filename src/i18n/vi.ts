@@ -574,7 +574,7 @@ export const vi: Messages = {
   'whatsNew.1': 'Auroreel nói được 17 ngôn ngữ. Chọn ở trên, hoặc để tự theo ngôn ngữ của Chrome.',
   'whatsNew.2': 'Mở Auroreel trong thanh bên của Chrome, ngay cạnh video.',
   'whatsNew.3': 'Dấu báo trên biểu tượng khi có phiên bản mới, kèm nút “Cập nhật ngay”.',
-  'whatsNew.4': 'Trái tim, ngôi sao, tên lửa hay emoji bất kỳ làm nút kéo của thanh tiến độ YouTube.',
+  'whatsNew.4': 'Dễ đọc hơn trên YouTube và Twitch với mọi chủ đề: liên kết, thẻ, khung chat và menu.',
   'panel.title': 'Thanh bên',
   'panel.hint': 'Bảng điều khiển Auroreel trong thanh bên của Chrome luôn mở cạnh video và theo tab bạn đang xem.',
   'panel.open': 'Mở thanh bên',

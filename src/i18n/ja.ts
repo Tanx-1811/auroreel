@@ -594,7 +594,7 @@ export const ja: Messages = {
   'whatsNew.1': 'Auroreel が 17 言語に対応しました。上で言語を選ぶか、Chrome の設定に合わせることができます。',
   'whatsNew.2': 'Chrome のサイドパネルで、Auroreel を動画のすぐ横に開いたままにできます。',
   'whatsNew.3': '新しいバージョンの準備ができると、ツールバーのアイコンに印が付き、「今すぐ更新」が表示されます。',
-  'whatsNew.4': 'YouTube のプログレスバーのつまみを、ハート、星、ロケット、好きな絵文字にできます。',
+  'whatsNew.4': 'どのテーマでも、YouTube と Twitch のリンク・カード・チャット・メニューが読みやすくなりました。',
   'panel.title': 'サイドパネル',
   'panel.hint':
     'Chrome のサイドパネルに表示した Auroreel のコントロールは、動画の横に開いたまま、表示中のタブに合わせて切り替わります。',

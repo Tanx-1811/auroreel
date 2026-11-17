@@ -598,7 +598,7 @@ export const de: Messages = {
   'whatsNew.2': 'Lass Auroreel in der Seitenleiste von Chrome geöffnet, direkt neben dem Video.',
   'whatsNew.3':
     'Eine Markierung am Symbol in der Symbolleiste, wenn eine neue Version bereitsteht – mit „Jetzt aktualisieren“.',
-  'whatsNew.4': 'Herzen, Sterne, eine Rakete oder ein beliebiges Emoji als Regler des YouTube-Fortschrittsbalkens.',
+  'whatsNew.4': 'Besser lesbar auf YouTube und Twitch mit jedem Design: Links, Karten, Chat und Menüs.',
   'panel.title': 'Seitenleiste',
   'panel.hint':
     'In der Seitenleiste von Chrome bleiben die Steuerelemente von Auroreel neben dem Video offen und folgen dem aktuellen Tab.',

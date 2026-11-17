@@ -580,7 +580,7 @@ export const zhTW: Messages = {
   'whatsNew.1': 'Auroreel 現在支援 17 種語言。可在上方選擇，或跟隨 Chrome 的語言。',
   'whatsNew.2': '讓 Auroreel 開在 Chrome 側邊面板中，就在影片旁邊。',
   'whatsNew.3': '有新版本時，工具列圖示上會顯示標記，並提供「立即更新」。',
-  'whatsNew.4': '用愛心、星星、火箭或任何表情符號當作 YouTube 進度條的拖曳點。',
+  'whatsNew.4': '任何主題下，YouTube 和 Twitch 上的連結、資訊卡、聊天室和選單都更容易閱讀。',
   'panel.title': '側邊面板',
   'panel.hint': 'Chrome 側邊面板中的 Auroreel 控制項會一直開在影片旁，並跟著你目前所在的分頁。',
   'panel.open': '開啟側邊面板',

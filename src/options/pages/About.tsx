@@ -10,7 +10,7 @@ import { Card, PageHead } from '../PageHead.tsx';
 import type { PageProps } from '../types.ts';
 
 /** The highlights `whatsNew.*` describe; for another version the card shows only the changelog link. */
-export const WHATS_NEW_VERSION = '1.0.0';
+export const WHATS_NEW_VERSION = '1.1.0';
 const WHATS_NEW: MessageKey[] = ['whatsNew.1', 'whatsNew.2', 'whatsNew.3', 'whatsNew.4'];
 
 export function AboutPage({ settings, update }: PageProps) {

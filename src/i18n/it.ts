@@ -597,7 +597,7 @@ export const it: Messages = {
   'whatsNew.2': 'Tieni Auroreel aperto nel riquadro laterale di Chrome, proprio accanto al video.',
   'whatsNew.3':
     'Un indicatore sull’icona nella barra degli strumenti quando è pronta una nuova versione, con “Aggiorna ora”.',
-  'whatsNew.4': 'Cuori, stelle, un razzo o qualsiasi emoji come cursore della barra di avanzamento di YouTube.',
+  'whatsNew.4': 'Più leggibile su YouTube e Twitch con ogni tema: link, schede, chat e menu.',
   'panel.title': 'Riquadro laterale',
   'panel.hint':
     'I controlli di Auroreel nel riquadro laterale di Chrome restano aperti accanto al video e seguono la scheda in cui ti trovi.',

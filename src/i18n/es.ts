@@ -600,7 +600,7 @@ export const es: Messages = {
   'whatsNew.2': 'Mantén Auroreel abierto en el panel lateral de Chrome, justo al lado del video.',
   'whatsNew.3':
     'Una marca en el icono de la barra de herramientas cuando hay una versión nueva lista, con “Actualizar ahora”.',
-  'whatsNew.4': 'Corazones, estrellas, un cohete o cualquier emoji como indicador de la barra de progreso de YouTube.',
+  'whatsNew.4': 'Más fácil de leer en YouTube y Twitch con cualquier tema: enlaces, tarjetas, chat y menús.',
   'panel.title': 'Panel lateral',
   'panel.hint':
     'Los controles de Auroreel en el panel lateral de Chrome siguen abiertos junto al video y acompañan a la pestaña en la que estás.',

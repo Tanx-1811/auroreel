@@ -586,7 +586,7 @@ export const en = {
   'whatsNew.1': 'Auroreel now speaks 17 languages. Pick yours above, or let it follow Chrome.',
   'whatsNew.2': 'Keep Auroreel open in Chrome’s side panel, right beside the video.',
   'whatsNew.3': 'A mark on the toolbar icon when a new version is ready, with “Update now”.',
-  'whatsNew.4': 'Hearts, stars, a rocket or any emoji as the knob of the YouTube progress bar.',
+  'whatsNew.4': 'Easier to read on YouTube and Twitch with every theme: links, cards, chat and menus.',
   'panel.title': 'Side panel',
   'panel.hint': 'Auroreel’s controls in Chrome’s side panel stay open beside the video and follow the tab you’re on.',
   'panel.open': 'Open side panel',

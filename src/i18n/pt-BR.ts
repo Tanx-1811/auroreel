@@ -598,7 +598,7 @@ export const ptBR: Messages = {
   'whatsNew.1': 'O Auroreel agora fala 17 idiomas. Escolha o seu acima ou deixe que ele siga o idioma do Chrome.',
   'whatsNew.2': 'Deixe o Auroreel aberto no painel lateral do Chrome, bem ao lado do vídeo.',
   'whatsNew.3': 'Uma marca no ícone da barra de ferramentas quando uma nova versão está pronta, com “Atualizar agora”.',
-  'whatsNew.4': 'Corações, estrelas, um foguete ou qualquer emoji como indicador da barra de progresso do YouTube.',
+  'whatsNew.4': 'Mais fácil de ler no YouTube e na Twitch com qualquer tema: links, cards, chat e menus.',
   'panel.title': 'Painel lateral',
   'panel.hint':
     'Os controles do Auroreel no painel lateral do Chrome ficam abertos ao lado do vídeo e acompanham a guia em que você está.',
