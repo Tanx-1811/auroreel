@@ -51,8 +51,6 @@ export type BackdropKind = Backdrop['kind'];
 export interface Theme {
   id: string;
   name: string;
-  /** Vietnamese name of a built-in theme. */
-  nameVi?: string;
   mode: ThemeMode;
   colors: ThemeColors;
   backdrop: Backdrop;
@@ -97,7 +95,6 @@ export const BUILT_IN_THEMES: Theme[] = [
   preset({
     id: 'midnight-velvet',
     name: 'Midnight Velvet',
-    nameVi: 'Nhung nửa đêm',
     mode: 'dark',
     colors: { bg: '#0d0b1e', surface: '#18152f', text: '#ecebff', accent: '#8b5cf6', link: '#a5b4fc' },
     backdrop: aurora(['#6d28d9', '#db2777', '#2563eb'], 55),
@@ -105,7 +102,6 @@ export const BUILT_IN_THEMES: Theme[] = [
   preset({
     id: 'aurora',
     name: 'Aurora',
-    nameVi: 'Cực quang',
     mode: 'dark',
     colors: { bg: '#06141a', surface: '#0e232c', text: '#e3fbf6', accent: '#2dd4bf', link: '#7dd3fc' },
     backdrop: aurora(['#14b8a6', '#22c55e', '#6366f1'], 60),
@@ -113,7 +109,6 @@ export const BUILT_IN_THEMES: Theme[] = [
   preset({
     id: 'neon-drive',
     name: 'Neon Drive',
-    nameVi: 'Phố đêm neon',
     mode: 'dark',
     colors: { bg: '#12051f', surface: '#1e0c31', text: '#fbe8ff', accent: '#ff2fb3', link: '#22d3ee' },
     backdrop: aurora(['#ff2fb3', '#7c3aed', '#22d3ee'], 70),
@@ -122,7 +117,6 @@ export const BUILT_IN_THEMES: Theme[] = [
   preset({
     id: 'crimson-theatre',
     name: 'Crimson Theatre',
-    nameVi: 'Rạp nhung đỏ',
     mode: 'dark',
     colors: { bg: '#120607', surface: '#200d0f', text: '#fbe9e9', accent: '#f5a524', link: '#fcd34d' },
     backdrop: aurora(['#991b1b', '#7f1d1d', '#b45309'], 50),
@@ -130,7 +124,6 @@ export const BUILT_IN_THEMES: Theme[] = [
   preset({
     id: 'deep-ocean',
     name: 'Deep Ocean',
-    nameVi: 'Đại dương sâu',
     mode: 'dark',
     colors: { bg: '#050d1f', surface: '#0c1831', text: '#e2ecff', accent: '#38bdf8', link: '#93c5fd' },
     backdrop: aurora(['#0ea5e9', '#1d4ed8', '#0891b2'], 50),
@@ -138,7 +131,6 @@ export const BUILT_IN_THEMES: Theme[] = [
   preset({
     id: 'sakura-night',
     name: 'Sakura Night',
-    nameVi: 'Anh đào đêm',
     mode: 'dark',
     colors: { bg: '#1a0f17', surface: '#2a1926', text: '#fde7f3', accent: '#f472b6', link: '#f9a8d4' },
     backdrop: aurora(['#db2777', '#a855f7', '#f43f5e'], 50),
@@ -146,7 +138,6 @@ export const BUILT_IN_THEMES: Theme[] = [
   preset({
     id: 'ember',
     name: 'Ember',
-    nameVi: 'Than hồng',
     mode: 'dark',
     colors: { bg: '#140d0a', surface: '#231713', text: '#fbeee6', accent: '#f97316', link: '#fdba74' },
     backdrop: aurora(['#ea580c', '#b91c1c', '#f59e0b'], 40),
@@ -154,7 +145,6 @@ export const BUILT_IN_THEMES: Theme[] = [
   preset({
     id: 'galaxy',
     name: 'Galaxy',
-    nameVi: 'Thiên hà',
     mode: 'dark',
     colors: { bg: '#070611', surface: '#14122b', text: '#ecebff', accent: '#a78bfa', link: '#67e8f9' },
     backdrop: aurora(['#4c1d95', '#1e3a8a', '#831843'], 75),
@@ -162,7 +152,6 @@ export const BUILT_IN_THEMES: Theme[] = [
   preset({
     id: 'forest-night',
     name: 'Forest Night',
-    nameVi: 'Rừng đêm',
     mode: 'dark',
     colors: { bg: '#0a140f', surface: '#13231a', text: '#e6f4ea', accent: '#4ade80', link: '#86efac' },
     backdrop: aurora(['#15803d', '#65a30d', '#0f766e'], 35),
@@ -170,7 +159,6 @@ export const BUILT_IN_THEMES: Theme[] = [
   preset({
     id: 'lavender-dusk',
     name: 'Lavender Dusk',
-    nameVi: 'Hoàng hôn oải hương',
     mode: 'dark',
     colors: { bg: '#17142a', surface: '#24203e', text: '#eeeaff', accent: '#c4b5fd', link: '#a5b4fc' },
     backdrop: aurora(['#7c3aed', '#4f46e5', '#c026d3'], 40),
@@ -178,7 +166,6 @@ export const BUILT_IN_THEMES: Theme[] = [
   preset({
     id: 'mocha',
     name: 'Mocha',
-    nameVi: 'Cà phê sữa đá',
     mode: 'dark',
     colors: { bg: '#1c1512', surface: '#2a201b', text: '#f3e9e2', accent: '#d6a26b', link: '#e8c39e' },
     backdrop: aurora(['#92400e', '#78350f'], 30),
@@ -187,7 +174,6 @@ export const BUILT_IN_THEMES: Theme[] = [
   preset({
     id: 'fjord',
     name: 'Fjord',
-    nameVi: 'Vịnh băng',
     mode: 'dark',
     colors: { bg: '#1f2430', surface: '#2a303d', text: '#e5e9f0', accent: '#88c0d0', link: '#81a1c1' },
     backdrop: { kind: 'none' },
@@ -196,7 +182,6 @@ export const BUILT_IN_THEMES: Theme[] = [
   preset({
     id: 'slate-sky',
     name: 'Slate Sky',
-    nameVi: 'Trời đá phiến',
     mode: 'dark',
     colors: { bg: '#0f172a', surface: '#1e293b', text: '#e2e8f0', accent: '#60a5fa', link: '#93c5fd' },
     backdrop: { kind: 'none' },
@@ -205,7 +190,6 @@ export const BUILT_IN_THEMES: Theme[] = [
   preset({
     id: 'cyber-lime',
     name: 'Cyber Lime',
-    nameVi: 'Chanh điện tử',
     mode: 'dark',
     colors: { bg: '#0b0d08', surface: '#171b11', text: '#f0f7e4', accent: '#a3e635', link: '#d9f99d' },
     backdrop: { kind: 'gradient', angle: 160, stops: ['#0b0d08', '#1a2410', '#0b0d08'], veil: 0 },
@@ -214,7 +198,6 @@ export const BUILT_IN_THEMES: Theme[] = [
   preset({
     id: 'oled-noir',
     name: 'OLED Noir',
-    nameVi: 'Đen tuyền OLED',
     mode: 'dark',
     colors: { bg: '#000000', surface: '#111112', text: '#f5f5f5', accent: '#fafafa', link: '#d4d4d8' },
     backdrop: { kind: 'none' },
@@ -225,7 +208,6 @@ export const BUILT_IN_THEMES: Theme[] = [
   preset({
     id: 'paper',
     name: 'Paper',
-    nameVi: 'Giấy dó',
     mode: 'light',
     colors: { bg: '#f7f4ee', surface: '#ffffff', text: '#1f1d1a', accent: '#2f5bd3', link: '#2f5bd3' },
     backdrop: { kind: 'none' },
@@ -234,7 +216,6 @@ export const BUILT_IN_THEMES: Theme[] = [
   preset({
     id: 'latte',
     name: 'Latte',
-    nameVi: 'Bạc xỉu',
     mode: 'light',
     colors: { bg: '#f5ede4', surface: '#fffaf5', text: '#3b2a20', accent: '#b4652d', link: '#9a4d1c' },
     backdrop: aurora(['#f4c7a1', '#e9b384'], 50),
@@ -243,7 +224,6 @@ export const BUILT_IN_THEMES: Theme[] = [
   preset({
     id: 'mint-breeze',
     name: 'Mint Breeze',
-    nameVi: 'Gió bạc hà',
     mode: 'light',
     colors: { bg: '#eefaf5', surface: '#ffffff', text: '#10302a', accent: '#0d9488', link: '#0f766e' },
     backdrop: aurora(['#99f6e4', '#bae6fd'], 60),
@@ -251,7 +231,6 @@ export const BUILT_IN_THEMES: Theme[] = [
   preset({
     id: 'peach',
     name: 'Peach',
-    nameVi: 'Đào hồng',
     mode: 'light',
     colors: { bg: '#fff3ee', surface: '#ffffff', text: '#3a1f17', accent: '#f0603f', link: '#c2410c' },
     backdrop: aurora(['#fecdd3', '#fed7aa'], 70),
@@ -259,7 +238,6 @@ export const BUILT_IN_THEMES: Theme[] = [
   preset({
     id: 'clear-sky',
     name: 'Clear Sky',
-    nameVi: 'Trời trong',
     mode: 'light',
     colors: { bg: '#f0f6ff', surface: '#ffffff', text: '#0f2341', accent: '#2563eb', link: '#1d4ed8' },
     backdrop: aurora(['#bfdbfe', '#c7d2fe', '#a5f3fc'], 60),
@@ -267,7 +245,6 @@ export const BUILT_IN_THEMES: Theme[] = [
   preset({
     id: 'blossom',
     name: 'Blossom',
-    nameVi: 'Hoa đào',
     mode: 'light',
     colors: { bg: '#fff1f6', surface: '#ffffff', text: '#3d1028', accent: '#e11d74', link: '#be185d' },
     backdrop: aurora(['#fbcfe8', '#e9d5ff'], 70),
@@ -275,7 +252,6 @@ export const BUILT_IN_THEMES: Theme[] = [
   preset({
     id: 'lilac',
     name: 'Lilac',
-    nameVi: 'Tử đinh hương',
     mode: 'light',
     colors: { bg: '#f5f3ff', surface: '#ffffff', text: '#231942', accent: '#7c3aed', link: '#6d28d9' },
     backdrop: aurora(['#ddd6fe', '#fbcfe8'], 60),
@@ -284,7 +260,6 @@ export const BUILT_IN_THEMES: Theme[] = [
   preset({
     id: 'sand-dune',
     name: 'Sand Dune',
-    nameVi: 'Đồi cát',
     mode: 'light',
     colors: { bg: '#f6efe3', surface: '#fffaf1', text: '#2e2618', accent: '#c2410c', link: '#9a3412' },
     backdrop: { kind: 'none' },
@@ -293,7 +268,6 @@ export const BUILT_IN_THEMES: Theme[] = [
   preset({
     id: 'mono-light',
     name: 'Mono',
-    nameVi: 'Đơn sắc',
     mode: 'light',
     colors: { bg: '#ffffff', surface: '#f3f4f6', text: '#111318', accent: '#111318', link: '#111318' },
     backdrop: { kind: 'none' },
@@ -501,16 +475,12 @@ export function allThemes(custom: Theme[]): Theme[] {
   return [...custom, ...BUILT_IN_THEMES];
 }
 
-export function themeName(theme: Pick<Theme, 'name' | 'nameVi'>, lang: 'en' | 'vi'): string {
-  return lang === 'vi' && theme.nameVi ? theme.nameVi : theme.name;
-}
-
 export function newThemeId(): string {
   return `custom-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
 }
 
 /** A copy of any theme the user can edit. */
 export function duplicateTheme(theme: Theme, name: string): Theme {
-  const { builtIn: _b, nameVi: _v, ...rest } = theme;
+  const { builtIn: _b, ...rest } = theme;
   return { ...structuredClone(rest), id: newThemeId(), name: name.slice(0, 40), createdAt: Date.now() };
 }

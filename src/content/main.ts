@@ -4,6 +4,8 @@
  * from the settings and the active theme, runs the recolouring engine and the
  * player tools, and follows storage changes live.
  */
+// Every language's page strings, registered before anything shows text.
+import '../shared/allStrings.ts';
 import { formatColor } from '../core/color.ts';
 import { buildPageCss, sitePalette } from '../core/css/index.ts';
 import { progressCss, scrollbarCss } from '../core/css/decor.ts';

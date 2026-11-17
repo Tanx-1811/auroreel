@@ -5,7 +5,8 @@ Category: **Functionality & UI** (Make Chrome Yours), like the closest player-to
 Descriptions name at most five sites and say "YouTube" at most four times (with ™ and Google's attribution line): the
 store counts longer brand lists and repeated keywords as spam. `npm run store` checks both.
 
-Languages: English (default) and Vietnamese (`public/_locales/vi`).
+Languages: 17 — English (default), Vietnamese and the 15 in `docs/store/` (one Store description per file, plain text
+to paste whole; name and summary come from `public/_locales/<locale>`). `npm run store` checks every one.
 
 ## Name (≤ 75)
 
@@ -65,6 +66,14 @@ you always wanted.
 🌗 AUTO SWITCH
 • Light theme by day, dark at night — by time or with your system
 
+🧭 SIDE PANEL
+• Keep Auroreel open in Chrome's side panel beside the video: themes and player tools always at hand
+• Tells you when a new version is ready, with what's new
+
+🌍 17 LANGUAGES
+• English, Tiếng Việt, Español, Português, Français, Deutsch, Italiano, Русский, Polski, Türkçe, 日本語, 한국어, 简体中文,
+繁體中文, Bahasa Indonesia, ไทย, हिन्दी
+
 🔒 PRIVATE BY DESIGN
 No account, no tracking, no server. Everything stays on your computer.
 
@@ -123,6 +132,14 @@ mong có.
 🌗 TỰ ĐỔI THEO GIỜ
 • Ban ngày chủ đề sáng, ban đêm chủ đề tối — theo giờ hoặc theo hệ thống
 
+🧭 THANH BÊN
+• Mở Auroreel trong thanh bên của Chrome, cạnh video: chủ đề và công cụ trình phát luôn trong tầm tay
+• Báo khi có phiên bản mới, kèm những điểm mới
+
+🌍 17 NGÔN NGỮ
+• English, Tiếng Việt, Español, Português, Français, Deutsch, Italiano, Русский, Polski, Türkçe, 日本語, 한국어, 简体中文,
+繁體中文, Bahasa Indonesia, ไทย, हिन्दी
+
 🔒 RIÊNG TƯ
 Không tài khoản, không theo dõi, không máy chủ. Mọi thứ nằm trên máy bạn.
 
@@ -144,13 +161,16 @@ to their video players (ambient light, cinema mode, speed, picture filters).
 
 ## Permission justifications
 
-The Privacy tab has one box per permission (≤ 1000 characters each): storage, scripting, and one "Host permission"
-box for every match pattern (the sites, `*.vieon.vn` and the optional all-sites access).
+The Privacy tab has one box per permission (≤ 1000 characters each): storage, scripting, sidePanel, and one "Host
+permission" box for every match pattern (the sites, `*.vieon.vn` and the optional all-sites access).
 
 - **storage:** Keeps the user's settings and themes on this computer (chrome.storage.local), and in Chrome Sync only if
   the user turns sync on. Nothing is sent to the developer or anyone else.
 - **scripting:** Registers the player-tools content script on other sites only after the user grants the optional
   "all sites" permission from Auroreel's settings, and removes it when that permission is withdrawn.
+- **sidePanel:** Shows Auroreel's controls (themes, player tools) in Chrome's side panel, next to the video, when the
+  user opens it there from the popup or chooses to open the side panel from the toolbar icon. It shows only
+  Auroreel's own settings page; it reads no page content.
 - **Host permission:** Auroreel applies the user's chosen theme and player tools on the supported video sites (YouTube,
   YouTube Music, Twitch, Netflix, Prime Video, Disney+, Vimeo, FPT Play, VieON). On those pages it reads the
   stylesheets to learn the site's colours and uses the video element for speed, picture filters, ambient light and
@@ -175,8 +195,9 @@ No account or sign-in is needed.
 3. Hover the video: a toolbar appears at the top right (speed, picture filters, ambient light, cinema mode, loop,
    capture, picture in picture). Alt+Shift+C toggles cinema mode.
 4. Open Auroreel's settings (the "Open Studio" button in the popup) to try the theme maker, the Decorations page
-   (progress-bar knob) and the other options.
-5. Twitch (https://www.twitch.tv) and Vimeo (https://vimeo.com) work the same way without signing in. Netflix, Prime
+   (progress-bar knob) and the other options. About → Language switches between the 17 languages.
+5. The side-panel button at the top of the popup keeps the same controls open in Chrome's side panel.
+6. Twitch (https://www.twitch.tv) and Vimeo (https://vimeo.com) work the same way without signing in. Netflix, Prime
    Video, Disney+, FPT Play and VieON need a subscription for playback; their public pages already show the theme.
 
 ## Assets

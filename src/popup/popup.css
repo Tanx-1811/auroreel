@@ -4,6 +4,24 @@ body {
   max-height: 600px;
   overflow: hidden;
 }
+/* The same controls in Chrome's side panel: as wide and tall as the panel. */
+:root[data-surface='panel'] body {
+  width: auto;
+  min-height: 0;
+  max-height: none;
+  height: 100vh;
+}
+:root[data-surface='panel'] .popup,
+:root[data-surface='panel'] .popup.loading {
+  height: 100vh;
+  max-height: none;
+}
+.pop-update {
+  margin: 0 12px 10px;
+}
+.pop-update:empty {
+  display: none;
+}
 .popup {
   display: flex;
   flex-direction: column;
@@ -27,7 +45,7 @@ body {
   line-height: 1.2;
 }
 .pop-title strong {
-  font-family: var(--display);
+  font-family: var(--brand);
   font-style: italic;
   font-weight: 600;
   font-size: 18px;
@@ -193,6 +211,7 @@ body {
 }
 .pop-foot {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   justify-content: space-between;
   padding: 10px 14px 12px;

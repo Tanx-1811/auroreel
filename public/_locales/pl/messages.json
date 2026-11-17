@@ -1,0 +1,23 @@
+{
+  "extName": {
+    "message": "Auroreel — Motywy, poświata i tryb kinowy dla serwisów wideo"
+  },
+  "extDescription": {
+    "message": "Piękne motywy dla YouTube™, Twitcha i serwisów streamingowych, a do tego poświata, tryb kinowy, szybkość i filtry obrazu."
+  },
+  "actionTitle": {
+    "message": "Auroreel"
+  },
+  "commandOpen": {
+    "message": "Otwórz Auroreel"
+  },
+  "commandCinema": {
+    "message": "Tryb kinowy wł./wył."
+  },
+  "commandSkin": {
+    "message": "Wstrzymaj motyw w tej karcie"
+  },
+  "commandNextTheme": {
+    "message": "Następny motyw"
+  }
+}

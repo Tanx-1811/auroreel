@@ -26,12 +26,18 @@ src/
     player/          floating toolbar, ambient light, cinema mode, capture, A–B loop, sleep timer, volume boost,
                      theme from video, shortcuts
     youtube-main.ts  page-world script for YouTube's default quality
-  background/      service worker: welcome page, commands, "every site" script registration, CSS fetch, sync.ts
-  popup/           toolbar popup (themes / player / layout tabs)
+  background/      service worker: welcome page, commands, "every site" script registration, CSS fetch, new-version
+                   badge, what the toolbar icon opens, sync.ts
+  popup/           toolbar popup (themes / player / layout tabs); the same component runs in the side panel
+  sidepanel/       Chrome side panel entry (Popup with surface="panel": follows the active tab, polls the video)
   options/         the studio (themes, theme maker, sites, player, auto switch, shortcuts, backup, about, welcome)
   ui/              shared React components, store hook, previews
-  shared/          storage, i18n, messages, permission helpers
-  i18n/            en.ts, vi.ts (vi must define every key — typed)
+  shared/          storage, i18n (translate, themeName), updates (check / install), messages, permission helpers
+  i18n/            one table per language in core/langs.ts (en.ts is the source; every other one is typed
+                   `Messages`, so it must define every key). The content script's build keeps only the
+                   PAGE_KEY_PREFIXES keys of each table (vite.config.ts `pageStringsPlugin`) and
+                   registers them all (`shared/allStrings.ts`); the popup, side panel and studio load only the
+                   language in use, one chunk each (`ui/langs.ts`).
 ```
 
 ## 1. Styling a page
@@ -161,13 +167,14 @@ tombstones so a theme deleted on one computer doesn't come back. Changes from ot
 
 ## 5. Permissions
 
-| Permission                           | Why                                                                                                                                                      |
-| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Host access to the supported sites   | The content script restyles them and adds the player tools.                                                                                              |
-| `storage`                            | Settings, themes and pictures on this device; Chrome Sync only when the user turns it on.                                                                |
-| `*.vieon.vn` (`CSS_HOSTS`)           | The service worker re-downloads VieON's public stylesheets (its CDN blocks cross-origin reads) so the engine can read their colours.                     |
-| `scripting`                          | Registers the content script for "player tools on every site", only after the user grants it.                                                            |
-| Optional `https://*/*`, `http://*/*` | "Player tools on every site". Requested from a click; the service worker sets `anySite` and (un)registers the script on `permissions.onAdded/onRemoved`. |
+| Permission                           | Why                                                                                                                                                                        |
+| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Host access to the supported sites   | The content script restyles them and adds the player tools.                                                                                                                |
+| `storage`                            | Settings, themes and pictures on this device; Chrome Sync only when the user turns it on.                                                                                  |
+| `*.vieon.vn` (`CSS_HOSTS`)           | The service worker re-downloads VieON's public stylesheets (its CDN blocks cross-origin reads) so the engine can read their colours.                                       |
+| `scripting`                          | Registers the content script for "player tools on every site", only after the user grants it.                                                                              |
+| Optional `https://*/*`, `http://*/*` | "Player tools on every site". Requested from a click; the service worker sets `anySite` and (un)registers the script on `permissions.onAdded/onRemoved`.                   |
+| `sidePanel`                          | The popup's controls in Chrome's side panel (`sidepanel/sidepanel.html`). With `panelOnClick` the worker unsets the popup so the icon opens the panel. No install warning. |
 
 New permission? Update `src/manifest.ts`, `docs/PRIVACY.md`, `docs/STORE_LISTING.md` and this table.
 

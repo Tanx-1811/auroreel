@@ -1,0 +1,23 @@
+{
+  "extName": {
+    "message": "Auroreel — 동영상 사이트용 테마, 앰비언트 라이트, 시네마 모드"
+  },
+  "extDescription": {
+    "message": "YouTube™, Twitch, 스트리밍 사이트를 위한 아름다운 테마와 앰비언트 라이트, 시네마 모드, 재생 속도 및 영상 조절 기능."
+  },
+  "actionTitle": {
+    "message": "Auroreel"
+  },
+  "commandOpen": {
+    "message": "Auroreel 열기"
+  },
+  "commandCinema": {
+    "message": "시네마 모드 켜기/끄기"
+  },
+  "commandSkin": {
+    "message": "이 탭에서 테마 일시중지"
+  },
+  "commandNextTheme": {
+    "message": "다음 테마"
+  }
+}

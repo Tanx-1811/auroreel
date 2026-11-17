@@ -160,6 +160,8 @@ export class PlayerTools {
     const first = !this.cfg;
     const prev = this.cfg;
     this.cfg = cfg;
+    // The right glyphs for the toolbar's language (Japanese vs Chinese forms), whatever the page's own language.
+    this.host.lang = cfg.lang;
     this.host.style.setProperty('--acc', cfg.accent);
     this.host.style.setProperty('--acc-text', cfg.accentText);
     this.host.style.setProperty('--mini-fill', playedFill(cfg.progress, cfg.accent) ?? cfg.accent);

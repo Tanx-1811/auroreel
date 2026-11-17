@@ -5,6 +5,7 @@
  * clamps every value.
  */
 import { DEFAULT_LIGHT_THEME_ID, DEFAULT_THEME_ID } from './themes.ts';
+import { LANGS, type Lang } from './langs.ts';
 import { GENERIC, PLATFORMS, layoutDefaults, platformById, type PlatformId } from './platforms.ts';
 import { DEFAULT_FILTERS, parseFilters, type FilterValues } from './filters.ts';
 import { DEFAULT_SHORTCUTS, parseShortcut, type ActionId, ACTION_IDS } from './shortcuts.ts';
@@ -129,7 +130,11 @@ export interface Settings {
   shortcuts: Record<ActionId, string | null>;
   /** Player tools on every other site (needs the optional all-sites permission). */
   anySite: boolean;
-  language: 'auto' | 'en' | 'vi';
+  language: 'auto' | Lang;
+  /** Badge and a note in the popup when Chrome has a new version ready, and what's new after an update. */
+  updateNotices: boolean;
+  /** Clicking Auroreel's toolbar icon opens it in Chrome's side panel instead of the popup. */
+  panelOnClick: boolean;
   onboarded: boolean;
   /** Keep settings and themes in step across computers through Chrome Sync. */
   sync: boolean;
@@ -186,6 +191,8 @@ export function defaultSettings(): Settings {
     shortcuts: { ...DEFAULT_SHORTCUTS },
     anySite: false,
     language: 'auto',
+    updateNotices: true,
+    panelOnClick: false,
     onboarded: false,
     sync: false,
     subtitles: { on: false, size: 120, color: '#ffffff', background: 55, bold: false },
@@ -323,7 +330,9 @@ export function parseSettings(raw: unknown): Settings {
     shortcutsOn: bool(raw.shortcutsOn, d.shortcutsOn),
     shortcuts,
     anySite: bool(raw.anySite, d.anySite),
-    language: oneOf(raw.language, ['auto', 'en', 'vi'] as const, d.language),
+    language: oneOf(raw.language, ['auto', ...LANGS] as const, d.language),
+    updateNotices: bool(raw.updateNotices, d.updateNotices),
+    panelOnClick: bool(raw.panelOnClick, d.panelOnClick),
     onboarded: bool(raw.onboarded, d.onboarded),
     sync: bool(raw.sync, d.sync),
     subtitles: {

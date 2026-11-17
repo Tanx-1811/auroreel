@@ -1,8 +1,10 @@
 import { copyFileSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import react from '@vitejs/plugin-react';
 import { build, defineConfig, type Plugin } from 'vite';
 import { FONT_ASSETS } from './src/core/css/common.ts';
+import { PAGE_KEY_PREFIXES } from './src/core/langs.ts';
 import { createManifest } from './src/manifest.ts';
 
 const src = resolve(import.meta.dirname, 'src');
@@ -37,8 +39,8 @@ function manifestPlugin(mode: string): Plugin {
 }
 
 /**
- * Bundled UI fonts from @fontsource: keep only the Latin and Vietnamese subsets
- * and drop the WOFF fallbacks — Chrome always takes the WOFF2.
+ * Bundled UI fonts from @fontsource: keep the Latin, Latin Extended (Polish, Turkish) and Vietnamese subsets
+ * and drop the WOFF fallbacks — Chrome always takes the WOFF2. Other scripts use the system's UI font.
  */
 function fontSubsetsPlugin(): Plugin {
   return {
@@ -48,7 +50,7 @@ function fontSubsetsPlugin(): Plugin {
       if (!/[\\/]@fontsource[\\/].+\.css$/.test(id)) return null;
       const kept = code
         .split(/(?=\/\* [\w-]+ \*\/)/)
-        .filter((block) => /^\/\* [\w-]+-(latin|vietnamese)-\d+-(normal|italic) \*\//.test(block));
+        .filter((block) => /^\/\* [\w-]+-(latin|latin-ext|vietnamese)-\d+-(normal|italic) \*\//.test(block));
       return { code: kept.join('').replace(/,\s*url\([^)]+\.woff\)\s*format\(["']woff["']\)/g, ''), map: null };
     },
   };
@@ -73,6 +75,28 @@ function pageFontsPlugin(outDir: string): Plugin {
 }
 
 /**
+ * The content script carries only the strings it shows on video pages (PAGE_KEY_PREFIXES) of each language,
+ * not the whole studio in seventeen languages.
+ */
+function pageStringsPlugin(): Plugin {
+  return {
+    name: 'auroreel:page-strings',
+    async transform(_code, id) {
+      if (!/[\\/]src[\\/]i18n[\\/][\w-]+\.ts$/.test(id)) return null;
+      // A fresh copy each time, so watch mode picks up edits.
+      const mod: Record<string, unknown> = await import(`${pathToFileURL(id).href}?v=${Date.now()}`);
+      const page = (table: object) =>
+        Object.fromEntries(Object.entries(table).filter(([k]) => PAGE_KEY_PREFIXES.some((p) => k.startsWith(p))));
+      const code = Object.entries(mod)
+        .filter(([, v]) => v && typeof v === 'object')
+        .map(([name, table]) => `export const ${name} = ${JSON.stringify(page(table as object))};`)
+        .join('\n');
+      return { code, map: null };
+    },
+  };
+}
+
+/**
  * The service worker (ES module) and the content script (classic script:
  * Chrome doesn't load content scripts as modules) are bundled on their own
  * after the main build, also on every rebuild in watch mode.
@@ -84,6 +108,7 @@ function scriptsPlugin(mode: string, outDir: string): Plugin {
       logLevel: 'warn',
       mode,
       publicDir: false,
+      plugins: entry === 'content/main.ts' ? [pageStringsPlugin()] : [],
       define: defines(mode),
       build: {
         outDir,
@@ -130,6 +155,7 @@ export default defineConfig(({ mode }) => ({
       input: {
         popup: resolve(src, 'popup/popup.html'),
         options: resolve(src, 'options/options.html'),
+        sidepanel: resolve(src, 'sidepanel/sidepanel.html'),
       },
       output: {
         codeSplitting: {

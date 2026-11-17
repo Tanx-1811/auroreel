@@ -33,6 +33,9 @@ máy bạn.
 | 🧘 **YouTube gọn gàng**         | Ẩn Shorts, bảng tin trang chủ, video liên quan, bình luận, màn hình kết thúc…; số video mỗi hàng; làm mờ video đã xem; **chất lượng mặc định** (480p–4K).                                                                                 |
 | 🌗 **Tự đổi theo giờ**          | Ban ngày chủ đề sáng, ban đêm chủ đề tối — theo giờ hoặc theo hệ thống.                                                                                                                                                                   |
 | ☁️ **Đồng bộ & sao lưu**        | Đồng bộ qua tài khoản Chrome (tuỳ chọn), xuất/nhập toàn bộ ra file.                                                                                                                                                                       |
+| 🧭 **Thanh bên**                | Mở Auroreel trong thanh bên của Chrome, luôn cạnh video và theo tab đang xem; có thể đặt biểu tượng mở thẳng thanh bên.                                                                                                                   |
+| 🌍 **17 ngôn ngữ**              | Tiếng Việt, English, Español, Português, Français, Deutsch, Italiano, Polski, Türkçe, Русский, हिन्दी, ไทย, Bahasa Indonesia, 日本語, 한국어, 简体中文, 繁體中文 — tự theo Chrome hoặc tự chọn.                                           |
+| 🔔 **Báo phiên bản mới**        | Dấu trên biểu tượng khi có bản mới, nút "Cập nhật ngay", kiểm tra cập nhật và "Có gì mới" sau mỗi lần cập nhật.                                                                                                                           |
 
 ## Trang được hỗ trợ
 
@@ -116,8 +119,8 @@ Kiến trúc: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · Nộp Store: [docs
 picture or the video you're watching), a recolouring engine that follows each site's own palette, ambient light,
 cinema mode, a floating player toolbar (speed, picture filters, volume boost up to 300 %, A–B loop, frame capture,
 picture in picture — pick its buttons and size), a lively YouTube progress bar (16 drawn knobs, any emoji or your own
-picture, with motion, colours and an always-on thin bar), scrollbar styles, a sleep timer, subtitle styling, a tidier YouTube (hide Shorts and more, default quality) and
-optional Chrome Sync. Full support on YouTube and Twitch; every colour recoloured on Netflix, Prime Video, Disney+,
+picture, with motion, colours and an always-on thin bar), scrollbar styles, a sleep timer, subtitle styling, a tidier YouTube (hide Shorts and more, default quality),
+optional Chrome Sync, Chrome's side panel and new-version notices — in 17 languages. Full support on YouTube and Twitch; every colour recoloured on Netflix, Prime Video, Disney+,
 YouTube Music, FPT Play and VieON; player tools anywhere once allowed. No account, no tracking, no server.
 
 Install from source: `npm install && npm run build`, then load `dist/` unpacked in `chrome://extensions`.

@@ -20,6 +20,8 @@ import { LangProvider, useT } from '../ui/i18n.tsx';
 import { LogoMark } from '../ui/Logo.tsx';
 import { useStore } from '../ui/store.ts';
 import { ToastProvider } from '../ui/toast.tsx';
+import { UpdateNote } from '../ui/UpdateNote.tsx';
+import { useLoadedLang } from '../ui/langs.ts';
 import { AboutPage } from './pages/About.tsx';
 import { HomePage } from './pages/Home.tsx';
 import { BackupPage } from './pages/Backup.tsx';
@@ -31,7 +33,7 @@ import { ShortcutsPage } from './pages/Shortcuts.tsx';
 import { SitesPage } from './pages/Sites.tsx';
 import { ThemesPage } from './pages/Themes.tsx';
 import { WelcomePage } from './pages/Welcome.tsx';
-import { useRoute, type Route } from './router.ts';
+import { go, useRoute, type Route } from './router.ts';
 import type { PageProps } from './types.ts';
 
 const NAV: { page: Route['page']; icon: typeof Palette; key: MessageKey }[] = [
@@ -50,9 +52,9 @@ const NAV: { page: Route['page']; icon: typeof Palette; key: MessageKey }[] = [
 export function App() {
   const store = useStore();
   const route = useRoute();
-  const lang = store.state ? resolveLang(store.state.settings.language) : 'en';
+  const lang = useLoadedLang(store.state ? resolveLang(store.state.settings.language) : null);
   useEffect(() => {
-    document.documentElement.lang = lang;
+    if (lang) document.documentElement.lang = lang;
   }, [lang]);
   const appearance = store.state?.settings.appearance ?? 'auto';
   useEffect(() => {
@@ -61,7 +63,7 @@ export function App() {
   useEffect(() => {
     if (store.state) document.documentElement.dataset.ready = '';
   }, [store.state]);
-  if (!store.state) return null;
+  if (!store.state || !lang) return null;
   const props: PageProps = {
     settings: store.state.settings,
     themes: store.state.themes,
@@ -134,6 +136,11 @@ function Shell({ route, props }: { route: Route; props: PageProps }) {
         </div>
       </aside>
       <main className="content">
+        {route.page !== 'about' ? (
+          <div className="studio-update">
+            <UpdateNote enabled={props.settings.updateNotices} onWhatsNew={() => go('about')} />
+          </div>
+        ) : null}
         {route.page === 'home' ? <HomePage {...props} /> : null}
         {route.page === 'themes' ? <ThemesPage {...props} /> : null}
         {route.page === 'editor' ? <EditorPage key={route.id ?? 'new'} id={route.id} {...props} /> : null}

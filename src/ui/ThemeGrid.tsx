@@ -1,13 +1,20 @@
 import { Check, Heart, Moon, Sun } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { NO_THEME, themeName, type Theme } from '../core/themes.ts';
+import { NO_THEME, type Theme } from '../core/themes.ts';
+import { themeName, type Lang } from '../shared/i18n.ts';
 import { useLang, useT } from './i18n.tsx';
 import { MiniPreview } from './ThemePreview.tsx';
 
 export type ThemeFilter = 'all' | 'fav' | 'dark' | 'light' | 'mine';
 
 /** Filters by tab and search text (English and Vietnamese names); favourites come first. */
-export function filterThemes(themes: Theme[], filter: ThemeFilter, favorites: string[] = [], query = ''): Theme[] {
+export function filterThemes(
+  themes: Theme[],
+  filter: ThemeFilter,
+  favorites: string[] = [],
+  query = '',
+  lang: Lang = 'en',
+): Theme[] {
   const fav = new Set(favorites);
   const q = query.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
   const plain = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
@@ -15,7 +22,8 @@ export function filterThemes(themes: Theme[], filter: ThemeFilter, favorites: st
     if (filter === 'fav' && !fav.has(t.id)) return false;
     if (filter === 'mine' && t.builtIn) return false;
     if ((filter === 'dark' || filter === 'light') && t.mode !== filter) return false;
-    if (q && !plain(`${t.name} ${t.nameVi ?? ''}`).includes(q)) return false;
+    // The name in the UI language or the English one.
+    if (q && !plain(`${t.name} ${themeName(t, lang)}`).includes(q)) return false;
     return true;
   });
   if (fav.size) list = [...list.filter((t) => fav.has(t.id)), ...list.filter((t) => !fav.has(t.id))];

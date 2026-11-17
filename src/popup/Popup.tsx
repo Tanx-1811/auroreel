@@ -5,6 +5,7 @@ import {
   Keyboard,
   LayoutGrid,
   MoonStar,
+  PanelRight,
   Palette,
   Plus,
   RefreshCw,
@@ -12,13 +13,13 @@ import {
   Repeat1,
   SlidersHorizontal,
 } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { GENERIC, isWebUrl, platformForUrl, type Platform } from '../core/platforms.ts';
 import { activeThemeId, isDaytime } from '../core/schedule.ts';
 import { patchSite, type Settings } from '../core/settings.ts';
-import { allThemes, findTheme, themeName, type Theme } from '../core/themes.ts';
+import { allThemes, findTheme, type Theme } from '../core/themes.ts';
 import { hasAnySitePermission, requestAnySitePermission } from '../shared/anySite.ts';
-import { resolveLang, type MessageKey } from '../shared/i18n.ts';
+import { resolveLang, themeName, type Lang, type MessageKey } from '../shared/i18n.ts';
 import { sendToTab, type PageAction, type PageStatus, type SleepRequest } from '../shared/messages.ts';
 import { Segmented, Switch } from '../ui/controls.tsx';
 import { LangProvider, useLang, useT } from '../ui/i18n.tsx';
@@ -36,13 +37,18 @@ import { useStore } from '../ui/store.ts';
 import { filterThemes, ThemeGrid, toggleFavorite, type ThemeFilter } from '../ui/ThemeGrid.tsx';
 import { MiniPreview } from '../ui/ThemePreview.tsx';
 import { ProgressQuick } from '../ui/ProgressQuick.tsx';
+import { UpdateNote } from '../ui/UpdateNote.tsx';
+import { useLoadedLang } from '../ui/langs.ts';
 import { adapterFor } from '../core/sites/index.ts';
 
 type Tab = 'themes' | 'player' | 'layout';
+/** The toolbar popup, or the same controls in Chrome's side panel (stays open, follows the active tab). */
+export type Surface = 'popup' | 'panel';
 type Update = (fn: (s: Settings) => Settings) => Promise<unknown>;
 
 interface TabInfo {
   id: number | null;
+  windowId: number | null;
   url: string | undefined;
   platform: Platform | null;
 }
@@ -57,12 +63,17 @@ const readTab = (): Tab => {
   }
 };
 
+/** The popup closes once its job is done; the side panel stays. */
+const closePopup = () => {
+  if (document.documentElement.dataset.surface !== 'panel') window.close();
+};
+
 function openStudio(hash = '') {
   void chrome.tabs.create({ url: chrome.runtime.getURL(`options/options.html${hash}`) });
-  window.close();
+  closePopup();
 }
 
-export function Popup() {
+export function Popup({ surface = 'popup' }: { surface?: Surface }) {
   const { state, update } = useStore();
   useEffect(() => {
     if (state) document.documentElement.dataset.ready = '';
@@ -71,33 +82,77 @@ export function Popup() {
   useEffect(() => {
     document.documentElement.dataset.ui = appearance;
   }, [appearance]);
-  if (!state) return <div className="popup loading" />;
-  const lang = resolveLang(state.settings.language);
+  const lang = useLoadedLang(state ? resolveLang(state.settings.language) : null);
+  useEffect(() => {
+    if (lang) document.documentElement.lang = lang;
+  }, [lang]);
+  if (!state || !lang) return <div className="popup loading" />;
   return (
     <LangProvider lang={lang}>
-      <PopupBody settings={state.settings} themes={state.themes} update={update} />
+      <PopupBody settings={state.settings} themes={state.themes} update={update} surface={surface} />
     </LangProvider>
   );
 }
 
-function PopupBody({ settings, themes, update }: { settings: Settings; themes: Theme[]; update: Update }) {
+function PopupBody({
+  settings,
+  themes,
+  update,
+  surface,
+}: {
+  settings: Settings;
+  themes: Theme[];
+  update: Update;
+  surface: Surface;
+}) {
   const t = useT();
   const lang = useLang();
   const [tab, setTab] = useState<Tab>(readTab);
-  const [info, setInfo] = useState<TabInfo>({ id: null, url: undefined, platform: null });
+  const [info, setInfo] = useState<TabInfo>({ id: null, windowId: null, url: undefined, platform: null });
   const [status, setStatus] = useState<PageStatus | null | 'pending'>('pending');
   const [anySiteGranted, setAnySiteGranted] = useState(false);
 
-  useEffect(() => {
-    void (async () => {
-      const [active] = await chrome.tabs.query({ active: true, currentWindow: true });
-      const url = active?.url;
-      const platform = platformForUrl(url) ?? (isWebUrl(url) ? GENERIC : null);
-      setInfo({ id: active?.id ?? null, url, platform });
-      setAnySiteGranted(await hasAnySitePermission());
-      setStatus(active?.id != null && platform ? await sendToTab<PageStatus>(active.id, { type: 'rs:status' }) : null);
-    })();
+  const panel = surface === 'panel';
+  const tabRef = useRef<number | null>(null);
+  const readTabInfo = useCallback(async () => {
+    const [active] = await chrome.tabs.query({ active: true, currentWindow: true });
+    const url = active?.url;
+    const platform = platformForUrl(url) ?? (isWebUrl(url) ? GENERIC : null);
+    tabRef.current = active?.id ?? null;
+    setInfo({ id: active?.id ?? null, windowId: active?.windowId ?? null, url, platform });
+    setAnySiteGranted(await hasAnySitePermission());
+    const next = active?.id != null && platform ? await sendToTab<PageStatus>(active.id, { type: 'rs:status' }) : null;
+    // Another tab may have become active meanwhile.
+    if (tabRef.current === (active?.id ?? null)) setStatus(next);
   }, []);
+  useEffect(() => {
+    void Promise.resolve().then(readTabInfo);
+    if (!panel) return;
+    // The side panel stays open: follow the active tab, its page changes and the video's state.
+    const onActivated = () => {
+      setStatus('pending');
+      void readTabInfo();
+    };
+    const onUpdated = (id: number, change: chrome.tabs.OnUpdatedInfo) => {
+      if (id === tabRef.current && (change.url || change.status === 'complete')) void readTabInfo();
+    };
+    const poll = setInterval(() => {
+      const id = tabRef.current;
+      if (id === null || document.visibilityState !== 'visible') return;
+      void sendToTab<PageStatus>(id, { type: 'rs:status' }).then((next) => {
+        if (tabRef.current === id) setStatus(next);
+      });
+    }, 2500);
+    chrome.tabs.onActivated.addListener(onActivated);
+    chrome.tabs.onUpdated.addListener(onUpdated);
+    chrome.windows.onFocusChanged.addListener(onActivated);
+    return () => {
+      clearInterval(poll);
+      chrome.tabs.onActivated.removeListener(onActivated);
+      chrome.tabs.onUpdated.removeListener(onUpdated);
+      chrome.windows.onFocusChanged.removeListener(onActivated);
+    };
+  }, [panel, readTabInfo]);
 
   const chooseTab = (v: Tab) => {
     setTab(v);
@@ -152,12 +207,30 @@ function PopupBody({ settings, themes, update }: { settings: Settings; themes: T
           <strong>Auroreel</strong>
           <span className="muted small">{settings.enabled ? t('popup.on') : t('popup.off')}</span>
         </div>
+        {!panel && info.windowId !== null ? (
+          <button
+            type="button"
+            className="icon-btn"
+            aria-label={t('popup.openPanel')}
+            title={t('popup.openPanel')}
+            onClick={() => {
+              // Straight from the click: Chrome opens the side panel only in response to one.
+              void chrome.sidePanel.open({ windowId: info.windowId! }).then(closePopup);
+            }}
+          >
+            <PanelRight size={17} />
+          </button>
+        ) : null}
         <Switch
           checked={settings.enabled}
           onChange={(v) => update((s) => ({ ...s, enabled: v }))}
           label={t('popup.master')}
         />
       </header>
+
+      <div className="pop-update">
+        <UpdateNote enabled={settings.updateNotices} onWhatsNew={() => openStudio('#/about')} />
+      </div>
 
       <SiteCard
         info={info}
@@ -168,7 +241,7 @@ function PopupBody({ settings, themes, update }: { settings: Settings; themes: T
         update={update}
         onReload={() => {
           if (info.id != null) void chrome.tabs.reload(info.id);
-          window.close();
+          closePopup();
         }}
         onResume={() => void act('toggleSkin')}
       />
@@ -463,7 +536,7 @@ function ThemesTab({
   themes: Theme[];
   platform: Platform | null;
   update: Update;
-  lang: 'en' | 'vi';
+  lang: Lang;
 }) {
   const t = useT();
   const [filter, setFilter] = useState<ThemeFilter>('all');
@@ -480,8 +553,8 @@ function ThemesTab({
   const globalActive = sched.mode === 'off' ? settings.themeId : nightNow ? sched.darkThemeId : sched.lightThemeId;
   const activeId = siteOnly && platform ? (siteTheme ?? globalActive) : globalActive;
   const list = useMemo(
-    () => filterThemes(allThemes(themes), filter, settings.favorites, query),
-    [themes, filter, settings.favorites, query],
+    () => filterThemes(allThemes(themes), filter, settings.favorites, query, lang),
+    [themes, filter, settings.favorites, query, lang],
   );
   const activeTheme = findTheme(activeId, themes);
 

@@ -14,7 +14,6 @@ import { BUILT_IN_THEMES, type Theme } from '../../src/core/themes';
 const theme = (id: string, extra: Partial<Theme> = {}): Theme => ({
   ...BUILT_IN_THEMES[0]!,
   builtIn: undefined,
-  nameVi: undefined,
   id,
   name: id,
   ...extra,

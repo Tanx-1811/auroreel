@@ -26,9 +26,14 @@ chromium` once). Local test pages in `tests/e2e/site/`; `?rs-platform=<id>` maps
 
 ## Conventions
 
-- Every UI string goes in `src/i18n/en.ts` **and** `src/i18n/vi.ts` (typed: vi must define every key). Manifest
-  strings in `public/_locales/{en,vi}/messages.json` (description ≤ 132 chars). VI wording: "chủ đề" (theme),
-  "ánh sáng nền" (ambient light), "chế độ rạp" (cinema mode), "bộ lọc màu hình" (picture filters), "màu nhấn" (accent).
+- 17 UI languages (`src/core/langs.ts`). Every UI string goes in `src/i18n/en.ts` **and every other table**
+  (`vi.ts`, `ja.ts`, `zh-CN.ts`… — typed `Messages`, so each must define every key, with the same `{placeholders}`).
+  Manifest strings in `public/_locales/<locale>/messages.json` (name ≤ 75, description ≤ 132 chars), Store
+  descriptions in `docs/STORE_LISTING.md` (EN, VI) and `docs/store/<lang>.md`. `node scripts/check-locale.mjs [lang…]`
+  checks a translation. Put the app name in a string as a placeholder rather than next to it (word order differs).
+  Strings the content script shows must start with `PAGE_KEY_PREFIXES` (its build drops the rest). VI wording: "chủ
+  đề" (theme), "ánh sáng nền" (ambient light), "chế độ rạp" (cinema mode), "bộ lọc màu hình" (picture filters), "màu
+  nhấn" (accent), "thanh bên" (side panel).
 - Pure logic lives in `src/core/` (no DOM, no `chrome.*`) and is unit-tested. Core imports use `.ts` extensions so Node
   scripts can import them with type stripping.
 - Page CSS: everything `!important`; html-level rules use `ROOT` (`html:not(#rs-root)`) because sites style
@@ -57,9 +62,12 @@ chromium` once). Local test pages in `tests/e2e/site/`; `?rs-platform=<id>` maps
   backdrops (aurora/gradient) are user content and stay. Animations respect `prefers-reduced-motion`. Settings that only
   matter while a feature is on go in `<fieldset className="dep" disabled={!on}>` (shown dimmed and locked, not hidden);
   card titles carry no icons; group labels are plain uppercase text; drop-downs in a row share one width.
+- The popup also runs in Chrome's side panel (`sidepanel/`, `<Popup surface="panel">`): never `window.close()` there
+  (use `closePopup`), and anything tied to the active tab must follow tab switches. New versions: the worker records
+  them in `rs:update` (`shared/updates.ts`); bump `WHATS_NEW_VERSION` (`options/pages/About.tsx`) and the `whatsNew.*` strings with each release.
 - Progress-bar decorations: site selectors go in the adapter's `progressBar`; knob drawings in `progressIcons.ts`
   (32×32, flat, facing right, `decor.icon.<id>` strings); the knob picture never goes to Chrome Sync.
-- New built-in theme: add it to `BUILT_IN_THEMES` with `nameVi`; the unit tests check contrast (text ≥ 7:1, muted and
+- New built-in theme: add it to `BUILT_IN_THEMES` and its name as `theme.<id>` in every string table; the unit tests check contrast (text ≥ 7:1, muted and
   links ≥ 4.5:1) and that the count in the tests/welcome copy still holds.
 
 ## CI / release

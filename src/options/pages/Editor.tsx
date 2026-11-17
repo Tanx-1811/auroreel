@@ -12,7 +12,6 @@ import {
   resolvePalette,
   textContrast,
   themeFromSeed,
-  themeName,
   type Backdrop,
   type BackdropKind,
   type FontId,
@@ -20,7 +19,7 @@ import {
   type ThemeColors,
   type ThemeMode,
 } from '../../core/themes.ts';
-import type { MessageKey } from '../../shared/i18n.ts';
+import { themeName, type MessageKey } from '../../shared/i18n.ts';
 import { ColorField, Segmented, Select, Slider } from '../../ui/controls.tsx';
 import { useLang, useT } from '../../ui/i18n.tsx';
 import { LargePreview } from '../../ui/ThemePreview.tsx';

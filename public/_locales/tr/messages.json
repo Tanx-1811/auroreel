@@ -1,0 +1,23 @@
+{
+  "extName": {
+    "message": "Auroreel — Video siteleri için temalar, ortam ışığı ve sinema modu"
+  },
+  "extDescription": {
+    "message": "YouTube™, Twitch ve yayın siteleri için güzel temalar; ayrıca ortam ışığı, sinema modu, hız ve görüntü ayarları."
+  },
+  "actionTitle": {
+    "message": "Auroreel"
+  },
+  "commandOpen": {
+    "message": "Auroreel’i aç"
+  },
+  "commandCinema": {
+    "message": "Sinema modunu aç/kapat"
+  },
+  "commandSkin": {
+    "message": "Bu sekmede temayı duraklat"
+  },
+  "commandNextTheme": {
+    "message": "Sonraki tema"
+  }
+}

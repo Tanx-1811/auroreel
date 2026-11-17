@@ -6,11 +6,13 @@
 //   2 - Ảnh/                               icon, screenshots (EN, VI) and promo tiles
 //   3 - Điền từng ô trên Store.txt         every dashboard field with the text to paste (from docs/STORE_LISTING.md)
 //   3a, 3b                                 the English and Vietnamese descriptions alone, to copy whole
+//   3c - Mô tả các ngôn ngữ khác/          the other 15 languages' descriptions (docs/store/<lang>.md)
 //   4 - Chính sách quyền riêng tư.md       docs/PRIVACY.md, for the public privacy-policy page
 //
 //   npm run store        (= npm run package + this script)
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { LANG_NAMES, LANGS } from '../src/core/langs.ts';
 
 const root = resolve(import.meta.dirname, '..');
 const { version } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
@@ -104,6 +106,15 @@ const names = items(section('Name (≤ 75)'));
 const summaries = items(section('Summary (≤ 132)'));
 const descEn = unwrap(section('Description — English'));
 const descVi = unwrap(section('Mô tả — Tiếng Việt'));
+// The other languages: one file each, already one line per paragraph.
+const others = LANGS.filter((l) => l !== 'en' && l !== 'vi').map((lang) => {
+  const file = join(root, 'docs/store', `${lang}.md`);
+  if (!existsSync(file)) {
+    problems.push(`docs/store/${lang}.md is missing (the store needs a description per language in the package)`);
+    return { lang, text: '' };
+  }
+  return { lang, text: readFileSync(file, 'utf8').trim() };
+});
 const single = plain(section('Single purpose')).split(/\s+/).join(' ');
 const permissions = items(section('Permission justifications'));
 const test = unwrap(plain(section('Test instructions')));
@@ -111,19 +122,17 @@ const pick = (list, label) => list.find((i) => i.label === label)?.text ?? '';
 
 for (const n of names) if ([...n.text].length > 75) problems.push(`name (${n.label}) > 75 characters`);
 for (const s of summaries) if ([...s.text].length > 132) problems.push(`summary (${s.label}) > 132 characters`);
-for (const [label, d] of [
-  ['EN', descEn],
-  ['VI', descVi],
-])
+const allDescs = [['EN', descEn], ['VI', descVi], ...others.map((o) => [o.lang, o.text])];
+for (const [label, d] of allDescs) {
   if ([...d].length > 16_000) problems.push(`${label} description > 16,000 characters`);
+  if (d && !d.includes('YouTube™')) problems.push(`${label} description lost "YouTube™"`);
+  if (d && !d.includes('Google LLC')) problems.push(`${label} description lost Google's trademark line`);
+}
 for (const [label, text] of [['Single purpose', single], ...permissions.map((p) => [p.label, p.text])])
   if ([...text].length > 1000) problems.push(`${label} is ${[...text].length} characters (the box takes 1000)`);
 // Keyword spam: no more than five supported sites named, no brand five times or more.
 const BRANDS = ['YouTube', 'Twitch', 'Netflix', 'Prime Video', 'Disney+', 'Vimeo', 'FPT Play', 'VieON'];
-for (const [label, d] of [
-  ['EN', descEn],
-  ['VI', descVi],
-]) {
+for (const [label, d] of allDescs) {
   const named = BRANDS.filter((b) => d.includes(b));
   if (named.length > 5)
     problems.push(`${label} description names ${named.length} sites (${named.join(', ')}); keep it to 5`);
@@ -140,6 +149,16 @@ for (const [i, l] of ['en', 'vi'].entries()) {
     problems.push(`${l} name in STORE_LISTING.md differs from _locales/${l}/messages.json`);
   if (locales[i].extDescription.message !== pick(summaries, l.toUpperCase()))
     problems.push(`${l} summary in STORE_LISTING.md differs from _locales/${l}/messages.json`);
+}
+for (const lang of LANGS) {
+  const file = join(root, 'public/_locales', lang.replace('-', '_'), 'messages.json');
+  if (!existsSync(file)) {
+    problems.push(`public/_locales/${lang.replace('-', '_')} is missing`);
+    continue;
+  }
+  const m = JSON.parse(readFileSync(file, 'utf8'));
+  if ([...(m.extName?.message ?? '')].length > 75) problems.push(`${lang} name > 75 characters`);
+  if ([...(m.extDescription?.message ?? '')].length > 132) problems.push(`${lang} summary > 132 characters`);
 }
 
 if (problems.length) {
@@ -197,6 +216,11 @@ Dán nguyên văn các khối chữ bên dưới vào đúng ô. Bấm "Save dra
    Tên và tóm tắt tự lấy từ gói. Ảnh quảng bá dùng chung cho mọi ngôn ngữ (Store không cho bản địa hoá);
    bộ đuôi -vi chỉ dùng khi muốn trang Store ưu tiên tiếng Việt.
 
+   Rồi lần lượt đổi "Current editing language" sang từng ngôn ngữ dưới đây, mỗi lần dán Description từ tệp
+   tương ứng trong thư mục "3c - Mô tả các ngôn ngữ khác" (mở tệp, ⌘A, ⌘C) rồi Save draft. Ảnh chụp để trống
+   (dùng ảnh Global tiếng Anh).
+${others.map((o, i) => `   • ${o.lang.padEnd(6)} ${LANG_NAMES[o.lang]} → 3c/${String(i + 1).padStart(2, '0')} - ${o.lang}.txt`).join('\n')}
+
 3) PRIVACY PRACTICES
    • Single purpose description:
      ${single}
@@ -236,4 +260,9 @@ writeFileSync(join(out, '3 - Điền từng ô trên Store.txt'), guide);
 // The two long descriptions on their own, to open and copy whole (⌘A, ⌘C).
 writeFileSync(join(out, '3a - Description (English).txt'), `${descEn}\n`);
 writeFileSync(join(out, '3b - Mô tả (Tiếng Việt).txt'), `${descVi}\n`);
+const othersDir = join(out, '3c - Mô tả các ngôn ngữ khác');
+mkdirSync(othersDir, { recursive: true });
+others.forEach((o, i) =>
+  writeFileSync(join(othersDir, `${String(i + 1).padStart(2, '0')} - ${o.lang}.txt`), `${o.text}\n`),
+);
 console.log(`Store bundle: ${out}`);

@@ -1,0 +1,23 @@
+{
+  "extName": {
+    "message": "Auroreel — 動画サイトのテーマ、アンビエントライト、シネマモード"
+  },
+  "extDescription": {
+    "message": "YouTube™、Twitch、動画配信サイトを美しいテーマで。アンビエントライト、シネマモード、再生速度や映像の調整も。"
+  },
+  "actionTitle": {
+    "message": "Auroreel"
+  },
+  "commandOpen": {
+    "message": "Auroreel を開く"
+  },
+  "commandCinema": {
+    "message": "シネマモードのオン／オフ"
+  },
+  "commandSkin": {
+    "message": "このタブのテーマを一時停止"
+  },
+  "commandNextTheme": {
+    "message": "次のテーマ"
+  }
+}

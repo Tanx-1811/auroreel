@@ -1,0 +1,23 @@
+{
+  "extName": {
+    "message": "Auroreel — Designs, Umgebungslicht & Kinomodus für Videoseiten"
+  },
+  "extDescription": {
+    "message": "Schöne Designs für YouTube™, Twitch und Streaming-Seiten, dazu Umgebungslicht, Kinomodus, Tempo- und Bildregler."
+  },
+  "actionTitle": {
+    "message": "Auroreel"
+  },
+  "commandOpen": {
+    "message": "Auroreel öffnen"
+  },
+  "commandCinema": {
+    "message": "Kinomodus an/aus"
+  },
+  "commandSkin": {
+    "message": "Design in diesem Tab pausieren"
+  },
+  "commandNextTheme": {
+    "message": "Nächstes Design"
+  }
+}

@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { formatColor } from '../../src/core/color.ts';
 import { backdropLayers, glassOpacity } from '../../src/core/css/common.ts';
 import { BUILT_IN_THEMES, resolvePalette } from '../../src/core/themes.ts';
+import { vi } from '../../src/i18n/vi.ts';
 
 export const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 export const NAME = 'Auroreel';
@@ -123,7 +124,7 @@ export function previewVars(t) {
 /** A mini theme preview (MiniPreview), framed as a floating card with the theme's name. */
 export function previewCard(id, { lang = 'en', label = true } = {}) {
   const t = theme(id);
-  const name = lang === 'vi' && t.nameVi ? t.nameVi : t.name;
+  const name = lang === 'vi' ? (vi[`theme.${t.id}`] ?? t.name) : t.name;
   const cards = SCENES.map(
     (scene, i) =>
       `<div class="tp-card"><div class="tp-thumb" style="--thumb:${scene}">${

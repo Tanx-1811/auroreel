@@ -71,3 +71,16 @@ First release, as **Auroreel** (working name Reelskin).
   highlighted messages and mentions follow the theme; brand-coloured icons stay readable with a pale accent; the
   chapters bar under YouTube search results keeps the theme's colours; theme fonts leave icon fonts alone (VieON's
   icons turned into bars); chat widgets and other embedded frames no longer get a white box behind them.
+- 17 languages: English, Vietnamese, Spanish, Brazilian Portuguese, French, German, Italian, Polish, Turkish, Russian,
+  Hindi, Thai, Indonesian, Japanese, Korean, Simplified and Traditional Chinese — the popup, side panel, studio, the
+  toolbar on videos, built-in theme names, the extension's name in Chrome and the Store descriptions. "Automatic"
+  follows Chrome's language (pt-PT → Portuguese, zh-HK → Traditional Chinese…); About → Language picks one. Dates
+  follow the language; Polish and Turkish letters are in the bundled font, other scripts use the system's UI font.
+  The content script carries only the strings it shows, so video pages don't load the whole studio in 17 languages.
+- Side panel: the popup's controls in Chrome's side panel, kept open beside the video; they follow the tab you switch
+  to and keep the video's state (speed, cinema, loop, timer) current. Open it from the popup's header, or have the
+  toolbar icon (and its shortcut) open it instead of the popup (About → Side panel).
+- New versions: a mark on the toolbar icon and a note in the popup, side panel and studio when Chrome has a new version
+  ready, with "Update now"; "Check for updates" on the About page (copies loaded from source look up the newest
+  version tag on GitHub, only when asked); after an update, "What's new" with the release highlights and the full
+  changelog. The notices can be turned off.

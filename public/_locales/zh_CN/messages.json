@@ -1,0 +1,23 @@
+{
+  "extName": {
+    "message": "Auroreel — 视频网站主题、氛围光与观影模式"
+  },
+  "extDescription": {
+    "message": "为 YouTube™、Twitch 和流媒体网站换上精美主题，另有氛围光、观影模式、播放速度和画面调节。"
+  },
+  "actionTitle": {
+    "message": "Auroreel"
+  },
+  "commandOpen": {
+    "message": "打开 Auroreel"
+  },
+  "commandCinema": {
+    "message": "开启/关闭观影模式"
+  },
+  "commandSkin": {
+    "message": "在此标签页暂停主题"
+  },
+  "commandNextTheme": {
+    "message": "下一个主题"
+  }
+}

@@ -11,17 +11,18 @@ import {
   parseTheme,
   resolvePalette,
   themeFromSeed,
-  themeName,
 } from '../../src/core/themes';
+import { en } from '../../src/i18n/en';
+import { themeName } from '../../src/shared/i18n';
 
 describe('built-in themes', () => {
-  it('are valid, unique and named in both languages', () => {
+  it('are valid, unique and named in the string tables', () => {
     const ids = new Set<string>();
     for (const t of BUILT_IN_THEMES) {
       expect(ids.has(t.id)).toBe(false);
       ids.add(t.id);
       expect(parseTheme(t)).toMatchObject({ id: t.id, colors: t.colors, backdrop: t.backdrop });
-      expect(t.nameVi).toBeTruthy();
+      expect(en, t.id).toHaveProperty(`theme.${t.id}`);
     }
     expect(BUILT_IN_THEMES.length).toBe(24);
     expect(ids.has(DEFAULT_THEME_ID) && ids.has(DEFAULT_LIGHT_THEME_ID)).toBe(true);
@@ -111,7 +112,6 @@ describe('theme helpers', () => {
     const copy = duplicateTheme(BUILT_IN_THEMES[0]!, 'Mine');
     expect(copy.id).not.toBe(BUILT_IN_THEMES[0]!.id);
     expect(copy.builtIn).toBeUndefined();
-    expect(copy.nameVi).toBeUndefined();
     expect(copy.name).toBe('Mine');
   });
 
@@ -121,5 +121,7 @@ describe('theme helpers', () => {
     const t = findTheme('aurora', [])!;
     expect(themeName(t, 'vi')).toBe('Cực quang');
     expect(themeName(t, 'en')).toBe('Aurora');
+    // The user's own themes keep the name they were given.
+    expect(themeName({ ...t, builtIn: undefined, name: 'Mine' }, 'vi')).toBe('Mine');
   });
 });

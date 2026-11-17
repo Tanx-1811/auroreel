@@ -13,6 +13,7 @@ import { ALL_MATCHES, CSS_HOSTS } from './core/platforms.ts';
  * - storage: settings and custom themes stay on this device.
  * - scripting: registers the content script for "player tools on every site",
  *   only after the user grants the optional all-sites permission.
+ * - sidePanel: Auroreel's controls in Chrome's side panel, next to the video (no warning shown).
  * Nothing is sent anywhere; there is no server.
  */
 export function createManifest(mode: string): chrome.runtime.ManifestV3 {
@@ -41,8 +42,9 @@ export function createManifest(mode: string): chrome.runtime.ManifestV3 {
       default_icon: { 16: 'icons/icon-16.png', 32: 'icons/icon-32.png' },
     },
     options_ui: { page: 'options/options.html', open_in_tab: true },
+    side_panel: { default_path: 'sidepanel/sidepanel.html' },
     background: { service_worker: 'service-worker.js', type: 'module' },
-    permissions: ['storage', 'scripting'],
+    permissions: ['storage', 'scripting', 'sidePanel'],
     host_permissions: [...matches, ...CSS_HOSTS],
     optional_host_permissions: ['https://*/*', 'http://*/*'],
     content_scripts: [

@@ -129,7 +129,7 @@ function SyncCard({ settings, themes, update }: Pick<PageProps, 'settings' | 'th
     return () => chrome.storage.onChanged.removeListener(on);
   }, []);
   const skipped = themes.length - syncableThemes(themes).length;
-  const when = status ? new Date(status.at).toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-US') : '';
+  const when = status ? new Date(status.at).toLocaleString(lang) : '';
   return (
     <Card
       title={t('backup.sync')}

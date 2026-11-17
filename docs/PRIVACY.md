@@ -1,6 +1,6 @@
 # Auroreel — Privacy policy / Chính sách quyền riêng tư
 
-_Last updated / Cập nhật: 2026-11-11_
+_Last updated / Cập nhật: 2026-11-17_
 
 ## English
 
@@ -13,6 +13,7 @@ Auroreel is a browser extension that restyles video sites and adds player tools.
 - A picture you choose for the progress-bar knob (shrunk to 96 px; stored on this computer only).
 - The last playback speed per site, if you turn on "Remember the last speed".
 - A cache of the colours a supported site uses, so the next visit is recoloured immediately.
+- Whether a new version of Auroreel is waiting to install or has just been installed (for the update note).
 
 All of this is kept in Chrome's extension storage on this device (`chrome.storage.local`). It is removed when you
 uninstall Auroreel or use **Backup → Reset Auroreel**.
@@ -33,9 +34,13 @@ option off stops syncing.
 
 ### Network requests
 
-Auroreel makes no requests of its own, with one exception: to read the colours of a supported site whose stylesheets
-are hosted on another domain, it downloads those same public stylesheets again (for example VieON's
-`static2.vieon.vn`). No personal data or cookies are sent with these requests.
+Auroreel makes no requests of its own, with two exceptions. No personal data or cookies are sent with them.
+
+- To read the colours of a supported site whose stylesheets are hosted on another domain, it downloads those same
+  public stylesheets again (for example VieON's `static2.vieon.vn`).
+- Only on a copy loaded from source code (not installed from the Chrome Web Store), and only when you press **About →
+  Check for updates**, it asks GitHub's public API (`api.github.com`) for the list of Auroreel's version numbers.
+  Copies from the Chrome Web Store are updated by Chrome itself.
 
 ### Permissions
 
@@ -45,6 +50,7 @@ are hosted on another domain, it downloads those same public stylesheets again (
 | \*.vieon.vn                                                                                                                                 | Read the colours in VieON's stylesheets, which live on its own CDN.                                                               |
 | Storage                                                                                                                                     | Keep your settings and themes (and sync them, if you turn that on).                                                               |
 | Scripting                                                                                                                                   | Turn on the player tools for every other site — only if you allow it.                                                             |
+| Side panel                                                                                                                                  | Show Auroreel's controls in Chrome's side panel when you open it there.                                                           |
 | Optional: all sites                                                                                                                         | Asked only when you choose "Allow on all sites"; you can withdraw it any time (Sites → Turn off, or Chrome's extension settings). |
 
 ### Backups
@@ -63,7 +69,7 @@ duyệt của bạn.
 
 **Auroreel lưu gì:** cài đặt; chủ đề bạn tạo (kể cả ảnh nền bạn chọn, đã thu nhỏ); ảnh bạn chọn cho nút kéo trên thanh
 tiến độ (thu về 96 px, chỉ lưu trên máy này); tốc độ gần nhất trên từng trang
-(nếu bạn bật); bộ nhớ đệm màu của các trang được hỗ trợ. Tất cả nằm trong bộ nhớ tiện ích trên máy này và bị xoá khi
+(nếu bạn bật); bộ nhớ đệm màu của các trang được hỗ trợ; việc có phiên bản mới đang chờ cài hay vừa cài xong. Tất cả nằm trong bộ nhớ tiện ích trên máy này và bị xoá khi
 gỡ Auroreel hoặc chọn **Sao lưu → Đặt lại Auroreel**.
 
 **Đồng bộ qua Chrome (tuỳ chọn, mặc định tắt):** khi bật, cài đặt và các chủ đề không có ảnh nền được lưu thêm vào
@@ -75,7 +81,10 @@ phân tích, theo dõi hay quảng cáo; không đọc, ghi lại hay gửi đi 
 các trang được hỗ trợ, Auroreel chỉ đọc bảng CSS (để biết màu) và phần tử video (để chỉnh tốc độ, màu hình, vẽ ánh sáng
 nền và lưu khung hình khi bạn yêu cầu).
 
-**Kết nối mạng:** Auroreel không tự gửi yêu cầu nào, trừ việc tải lại chính các tệp CSS công khai của trang được hỗ
-trợ khi chúng nằm ở tên miền khác (ví dụ `static2.vieon.vn` của VieON), không kèm dữ liệu cá nhân hay cookie.
+**Kết nối mạng:** Auroreel không tự gửi yêu cầu nào, trừ hai trường hợp (không kèm dữ liệu cá nhân hay cookie): tải
+lại chính các tệp CSS công khai của trang được hỗ trợ khi chúng nằm ở tên miền khác (ví dụ `static2.vieon.vn` của
+VieON); và chỉ với bản cài từ mã nguồn (không phải từ Chrome Web Store), khi bạn bấm **Giới thiệu → Kiểm tra cập nhật**,
+hỏi API công khai của GitHub (`api.github.com`) danh sách số phiên bản của Auroreel. Bản từ Chrome Web Store do Chrome
+tự cập nhật.
 
 **Liên hệ:** <https://github.com/Tanx-1811/auroreel/issues>.

@@ -1,0 +1,23 @@
+{
+  "extName": {
+    "message": "Auroreel — ธีม แสงรอบจอ และโหมดโรงหนังสำหรับเว็บวิดีโอ"
+  },
+  "extDescription": {
+    "message": "ธีมสวยๆ สำหรับ YouTube™, Twitch และเว็บสตรีมมิง พร้อมแสงรอบจอ โหมดโรงหนัง ปรับความเร็ว และปรับแต่งภาพ"
+  },
+  "actionTitle": {
+    "message": "Auroreel"
+  },
+  "commandOpen": {
+    "message": "เปิด Auroreel"
+  },
+  "commandCinema": {
+    "message": "เปิด/ปิดโหมดโรงหนัง"
+  },
+  "commandSkin": {
+    "message": "หยุดธีมชั่วคราวในแท็บนี้"
+  },
+  "commandNextTheme": {
+    "message": "ธีมถัดไป"
+  }
+}

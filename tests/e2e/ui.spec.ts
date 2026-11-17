@@ -129,3 +129,56 @@ test('studio look can be forced light', async ({ openExtensionPage, setSettings 
     .poll(() => page.evaluate(() => getComputedStyle(document.body).backgroundColor))
     .toBe('rgb(246, 244, 251)');
 });
+
+test('every language: the studio, popup and side panel speak it', async ({ openExtensionPage, setSettings }) => {
+  await setSettings({ language: 'ja' });
+  const studio = await openExtensionPage('options/options.html#/about');
+  await expect(studio.locator('html')).toHaveAttribute('lang', 'ja');
+  // The picker lists each language in its own words.
+  const picker = studio.getByRole('combobox').first();
+  await expect(picker.locator('option')).toHaveCount(18);
+  await expect(picker.locator('option[value="vi"]')).toHaveText('Tiếng Việt');
+  await picker.selectOption('de');
+  await expect(studio.locator('html')).toHaveAttribute('lang', 'de');
+  const panel = await openExtensionPage('sidepanel/sidepanel.html');
+  await expect(panel.locator('html')).toHaveAttribute('lang', 'de');
+  await expect(panel.locator('html')).toHaveAttribute('data-surface', 'panel');
+  await expect(panel.locator('.theme-card').first()).toBeVisible();
+});
+
+test('a waiting version shows "Update now"; after an update, what\'s new until seen', async ({
+  openExtensionPage,
+  setSettings,
+  worker,
+}) => {
+  await setSettings({ language: 'en' });
+  await worker.evaluate(() => chrome.storage.local.set({ 'rs:update': { ready: '9.9.9' } }));
+  const popup = await openExtensionPage('popup/popup.html');
+  await expect(popup.getByText('Version 9.9.9 is ready')).toBeVisible();
+  await expect(popup.getByRole('button', { name: 'Update now' })).toBeVisible();
+  await expect.poll(() => worker.evaluate(() => chrome.action.getBadgeText({}))).toBe('↑');
+
+  await worker.evaluate(() => chrome.storage.local.set({ 'rs:update': { updated: { from: '0.9.0', to: '1.0.0' } } }));
+  await expect(popup.getByText('Updated to version 1.0.0')).toBeVisible();
+  await expect.poll(() => worker.evaluate(() => chrome.action.getBadgeText({}))).toBe('•');
+  // Turning the notices off hides the note and the badge.
+  await setSettings({ updateNotices: false });
+  await expect(popup.getByText('Updated to version 1.0.0')).toHaveCount(0);
+  await expect.poll(() => worker.evaluate(() => chrome.action.getBadgeText({}))).toBe('');
+  await setSettings({ updateNotices: true });
+
+  // Reading the About page counts as seen.
+  const studio = await openExtensionPage('options/options.html#/about');
+  await expect(studio.getByRole('heading', { name: /What’s new in/ })).toBeVisible();
+  await expect
+    .poll(() => worker.evaluate(async () => (await chrome.storage.local.get('rs:update'))['rs:update']))
+    .toEqual({});
+  await expect.poll(() => worker.evaluate(() => chrome.action.getBadgeText({}))).toBe('');
+});
+
+test('the toolbar icon can open the side panel instead of the popup', async ({ setSettings, worker }) => {
+  await setSettings({ panelOnClick: true });
+  await expect.poll(() => worker.evaluate(() => chrome.action.getPopup({}))).toBe('');
+  await setSettings({ panelOnClick: false });
+  await expect.poll(() => worker.evaluate(() => chrome.action.getPopup({}))).toMatch(/popup\/popup\.html$/);
+});

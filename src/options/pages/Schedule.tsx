@@ -1,6 +1,7 @@
 import { Clock, Monitor, Moon, Sun, SunMoon } from 'lucide-react';
 import type { ScheduleMode } from '../../core/settings.ts';
-import { allThemes, findTheme, themeName, type Theme } from '../../core/themes.ts';
+import { allThemes, findTheme, type Theme } from '../../core/themes.ts';
+import { themeName } from '../../shared/i18n.ts';
 import { Field, Select } from '../../ui/controls.tsx';
 import { useLang, useT } from '../../ui/i18n.tsx';
 import { MiniPreview } from '../../ui/ThemePreview.tsx';

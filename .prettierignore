@@ -8,3 +8,4 @@ brand/**/*.svg
 brand/**/*.png
 public/icons
 .claude/worktrees
+docs/store

@@ -1,0 +1,23 @@
+{
+  "extName": {
+    "message": "Auroreel — Tema, Cahaya Ambien & Mode Bioskop untuk Situs Video"
+  },
+  "extDescription": {
+    "message": "Tema cantik untuk YouTube™, Twitch, dan situs streaming, plus cahaya ambien, mode bioskop, kecepatan, dan kontrol gambar."
+  },
+  "actionTitle": {
+    "message": "Auroreel"
+  },
+  "commandOpen": {
+    "message": "Buka Auroreel"
+  },
+  "commandCinema": {
+    "message": "Mode bioskop aktif/nonaktif"
+  },
+  "commandSkin": {
+    "message": "Jeda tema di tab ini"
+  },
+  "commandNextTheme": {
+    "message": "Tema berikutnya"
+  }
+}

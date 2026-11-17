@@ -1,0 +1,23 @@
+{
+  "extName": {
+    "message": "Auroreel — वीडियो साइटों के लिए थीम, ऐंबियंट लाइट और सिनेमा मोड"
+  },
+  "extDescription": {
+    "message": "YouTube™, Twitch और स्ट्रीमिंग साइटों के लिए सुंदर थीम, साथ में ऐंबियंट लाइट, सिनेमा मोड, स्पीड और पिक्चर कंट्रोल।"
+  },
+  "actionTitle": {
+    "message": "Auroreel"
+  },
+  "commandOpen": {
+    "message": "Auroreel खोलें"
+  },
+  "commandCinema": {
+    "message": "सिनेमा मोड चालू/बंद"
+  },
+  "commandSkin": {
+    "message": "इस टैब में थीम रोकें"
+  },
+  "commandNextTheme": {
+    "message": "अगली थीम"
+  }
+}

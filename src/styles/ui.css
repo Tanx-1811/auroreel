@@ -25,6 +25,8 @@
   --shadow: 0 12px 34px rgba(0, 0, 0, 0.4);
   --font: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --display: 'Fraunces', Georgia, serif;
+  /* The "Auroreel" wordmark: Latin letters in every language. */
+  --brand: 'Fraunces', Georgia, serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
   color-scheme: dark;
 }
@@ -75,6 +77,16 @@
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+/* Scripts the bundled fonts don't cover (Cyrillic, CJK, Thai, Devanagari): the system's own UI font, upright —
+   a serif italic fallback would look like a different app. */
+:root:is(:lang(ru), :lang(hi), :lang(th), :lang(ja), :lang(ko), :lang(zh)) {
+  --display: var(--font);
+}
+:root:is(:lang(ru), :lang(hi), :lang(th), :lang(ja), :lang(ko), :lang(zh)) .display {
+  font-style: normal;
+  letter-spacing: 0;
 }
 
 html,
@@ -1425,4 +1437,43 @@ h4 {
 .emoji-ideas .chip {
   font-size: 17px;
   padding: 0 9px;
+}
+
+/* ——— New-version note (popup, side panel, studio) ——— */
+.update-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 8px 8px 12px;
+  border-radius: var(--r);
+  border: 1px solid var(--line-2);
+  background: var(--card);
+  font-size: 13px;
+  font-weight: 600;
+}
+.update-note > svg {
+  flex: none;
+  color: var(--acc);
+}
+.update-note .grow {
+  flex: 1;
+  min-width: 0;
+}
+.update-note .icon-btn {
+  width: 28px;
+  height: 28px;
+}
+
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation: none;
+  }
 }

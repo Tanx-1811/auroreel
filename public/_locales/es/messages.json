@@ -1,0 +1,23 @@
+{
+  "extName": {
+    "message": "Auroreel — Temas, luz ambiental y modo cine para sitios de video"
+  },
+  "extDescription": {
+    "message": "Temas elegantes para YouTube™, Twitch y sitios de streaming, con luz ambiental, modo cine, velocidad y ajustes de imagen."
+  },
+  "actionTitle": {
+    "message": "Auroreel"
+  },
+  "commandOpen": {
+    "message": "Abrir Auroreel"
+  },
+  "commandCinema": {
+    "message": "Activar/desactivar modo cine"
+  },
+  "commandSkin": {
+    "message": "Pausar el tema en esta pestaña"
+  },
+  "commandNextTheme": {
+    "message": "Tema siguiente"
+  }
+}

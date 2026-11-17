@@ -472,7 +472,7 @@ export const en = {
     'Auroreel is an independent project and is not affiliated with YouTube, Google, Twitch, Netflix, Amazon, Disney, Vimeo, FPT Play or VieON. All trademarks belong to their owners.',
 
   // ——— Welcome ———
-  'welcome.title': 'Welcome to',
+  'welcome.title': 'Welcome to {app}',
   'welcome.subtitle':
     'Themes, ambient light and cinema mode for YouTube, Twitch and your favourite streaming sites. Three quick choices and you’re set.',
   'welcome.step1': 'Pick a look',
@@ -558,6 +558,67 @@ export const en = {
   'popup.decorMore': 'More in Decorations',
   'home.decorTitle': 'Progress bar & decorations',
   'home.decorHint': 'Hearts, stars, a rocket or your own emoji on the YouTube progress bar.',
+
+  // ——— Updates, what's new, side panel ———
+  'update.title': 'Updates',
+  'update.auto': 'Chrome keeps Auroreel up to date by itself.',
+  'update.sourceHint':
+    'This copy was loaded from source, so it doesn’t update by itself. Checking looks up the newest version on GitHub.',
+  'update.check': 'Check for updates',
+  'update.checking': 'Checking…',
+  'update.latest': 'You have the latest version.',
+  'update.throttled': 'Checked a moment ago. Try again in a few minutes.',
+  'update.error': 'Couldn’t check right now. Try again later.',
+  'update.ready': 'Version {v} is ready',
+  'update.readyHint':
+    'It installs by itself when Auroreel is idle, or now. Open video pages keep playing; reload them to use the new version there.',
+  'update.now': 'Update now',
+  'update.sourceReady': 'Version {v} is out',
+  'update.sourceHow': 'Get the new code from GitHub, then reload Auroreel in chrome://extensions.',
+  'update.sourceOpen': 'Open on GitHub',
+  'update.notify': 'Tell me about new versions',
+  'update.notifyHint':
+    'A mark on the toolbar icon and a note here when a new version is ready or has just been installed.',
+  'update.updated': 'Updated to version {v}',
+  'update.whatsNew': 'What’s new',
+  'update.whatsNewTitle': 'What’s new in {v}',
+  'update.changelog': 'Full changelog',
+  'whatsNew.1': 'Auroreel now speaks 17 languages. Pick yours above, or let it follow Chrome.',
+  'whatsNew.2': 'Keep Auroreel open in Chrome’s side panel, right beside the video.',
+  'whatsNew.3': 'A mark on the toolbar icon when a new version is ready, with “Update now”.',
+  'whatsNew.4': 'Hearts, stars, a rocket or any emoji as the knob of the YouTube progress bar.',
+  'panel.title': 'Side panel',
+  'panel.hint': 'Auroreel’s controls in Chrome’s side panel stay open beside the video and follow the tab you’re on.',
+  'panel.open': 'Open side panel',
+  'panel.onClick': 'Toolbar icon opens the side panel',
+  'panel.onClickHint': 'Instead of the popup. The keyboard shortcut that opens Auroreel does the same.',
+  'popup.openPanel': 'Open in side panel',
+
+  // Built-in theme names (by theme id).
+  'theme.midnight-velvet': 'Midnight Velvet',
+  'theme.aurora': 'Aurora',
+  'theme.neon-drive': 'Neon Drive',
+  'theme.crimson-theatre': 'Crimson Theatre',
+  'theme.deep-ocean': 'Deep Ocean',
+  'theme.sakura-night': 'Sakura Night',
+  'theme.ember': 'Ember',
+  'theme.galaxy': 'Galaxy',
+  'theme.forest-night': 'Forest Night',
+  'theme.lavender-dusk': 'Lavender Dusk',
+  'theme.mocha': 'Mocha',
+  'theme.fjord': 'Fjord',
+  'theme.slate-sky': 'Slate Sky',
+  'theme.cyber-lime': 'Cyber Lime',
+  'theme.oled-noir': 'OLED Noir',
+  'theme.paper': 'Paper',
+  'theme.latte': 'Latte',
+  'theme.mint-breeze': 'Mint Breeze',
+  'theme.peach': 'Peach',
+  'theme.clear-sky': 'Clear Sky',
+  'theme.blossom': 'Blossom',
+  'theme.lilac': 'Lilac',
+  'theme.sand-dune': 'Sand Dune',
+  'theme.mono-light': 'Mono',
 } as const;
 
 export type MessageKey = keyof typeof en;

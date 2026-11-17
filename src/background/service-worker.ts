@@ -1,13 +1,15 @@
 /**
- * Service worker: first-run welcome page, keyboard commands, and the
- * run-time content script for "player tools on every site" (registered only
- * while the user has granted the optional all-sites permission).
+ * Service worker: first-run welcome page, keyboard commands, the run-time content script for "player tools on every
+ * site" (registered only while the user has granted the optional all-sites permission), new-version notices and
+ * what the toolbar icon opens (popup or side panel).
  */
 import { ALL_MATCHES, isCssHost } from '../core/platforms.ts';
 import { allThemes, NO_THEME } from '../core/themes.ts';
 import { sendToTab, type PageAction } from '../shared/messages.ts';
 import { ANY_SITE_ORIGINS } from '../shared/anySite.ts';
 import { loadState, SETTINGS_KEY, updateSettings } from '../shared/storage.ts';
+import { newerVersion } from '../core/version.ts';
+import { readUpdate, UPDATE_KEY, writeUpdate } from '../shared/updates.ts';
 import { initSync } from './sync.ts';
 
 const ANY_SITE_ID = 'auroreel-any-site';
@@ -36,14 +38,50 @@ async function syncAnySite(): Promise<void> {
   }
 }
 
+/** The toolbar badge: ↑ while a downloaded version waits to install, a dot until what's new has been seen. */
+async function syncBadge(): Promise<void> {
+  const [{ settings }, update] = await Promise.all([loadState(), readUpdate()]);
+  const text = !settings.updateNotices ? '' : update.ready ? '↑' : update.updated ? '•' : '';
+  await chrome.action.setBadgeText({ text });
+  if (text) await chrome.action.setBadgeBackgroundColor({ color: '#7c3aed' });
+}
+
+/** The toolbar icon opens the popup, or Auroreel in Chrome's side panel (the popup must be unset for that). */
+async function syncPanel(): Promise<void> {
+  if (!chrome.sidePanel) return;
+  const { settings } = await loadState();
+  await chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: settings.panelOnClick });
+  await chrome.action.setPopup({ popup: settings.panelOnClick ? '' : 'popup/popup.html' });
+}
+
+const syncAll = () => Promise.all([syncAnySite(), syncBadge(), syncPanel()].map((p) => p.catch(() => undefined)));
+
 chrome.runtime.onInstalled.addListener((details) => {
-  if (details.reason === 'install') {
-    void chrome.tabs.create({ url: chrome.runtime.getURL('options/options.html#/welcome') });
-  }
-  void syncAnySite().catch(() => undefined);
+  void (async () => {
+    if (details.reason === 'install') {
+      await chrome.tabs.create({ url: chrome.runtime.getURL('options/options.html#/welcome') });
+    }
+    if (details.reason === 'update') {
+      const to = chrome.runtime.getManifest().version;
+      const from = details.previousVersion;
+      // The waiting version is installed now; a real step up gets a "what's new" note.
+      await writeUpdate((u) => {
+        const { ready: _r, ...rest } = u;
+        return from && newerVersion(to, from) ? { ...rest, updated: { from, to } } : rest;
+      });
+    }
+    await syncAll();
+  })().catch(() => undefined);
 });
 
-chrome.runtime.onStartup.addListener(() => void syncAnySite().catch(() => undefined));
+chrome.runtime.onStartup.addListener(() => void syncAll());
+
+// Chrome has downloaded a new version; it installs once Auroreel is idle, or now from "Update now".
+chrome.runtime.onUpdateAvailable.addListener(({ version }) => {
+  void writeUpdate((u) => ({ ...u, ready: version }))
+    .then(syncBadge)
+    .catch(() => undefined);
+});
 chrome.permissions.onAdded.addListener((added) => {
   void (async () => {
     // Granted from the popup or the studio: the popup may close before it hears back.
@@ -61,7 +99,9 @@ chrome.permissions.onRemoved.addListener(() => {
   })().catch(() => undefined);
 });
 chrome.storage.onChanged.addListener((changes, area) => {
-  if (area === 'local' && changes[SETTINGS_KEY]) void syncAnySite().catch(() => undefined);
+  if (area !== 'local') return;
+  if (changes[SETTINGS_KEY]) void syncAll();
+  else if (changes[UPDATE_KEY]) void syncBadge().catch(() => undefined);
 });
 
 async function activeTabId(): Promise<number | null> {

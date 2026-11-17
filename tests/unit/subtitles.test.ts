@@ -16,9 +16,11 @@ describe('subtitle CSS', () => {
 });
 
 describe('theme search and favourites', () => {
-  it('finds themes by English or Vietnamese name, without accents, favourites first', () => {
-    expect(filterThemes(BUILT_IN_THEMES, 'all', [], 'cuc quang').map((t) => t.id)).toEqual(['aurora']);
-    expect(filterThemes(BUILT_IN_THEMES, 'all', [], 'Nhung Đỏ').map((t) => t.id)).toEqual(['crimson-theatre']);
+  it('finds themes by their English name or the one in the UI language, without accents, favourites first', () => {
+    expect(filterThemes(BUILT_IN_THEMES, 'all', [], 'cuc quang', 'vi').map((t) => t.id)).toEqual(['aurora']);
+    expect(filterThemes(BUILT_IN_THEMES, 'all', [], 'Nhung Đỏ', 'vi').map((t) => t.id)).toEqual(['crimson-theatre']);
+    expect(filterThemes(BUILT_IN_THEMES, 'all', [], 'aurora', 'ja').map((t) => t.id)).toEqual(['aurora']);
+    expect(filterThemes(BUILT_IN_THEMES, 'all', [], 'オーロラ', 'ja').map((t) => t.id)).toEqual(['aurora']);
     expect(filterThemes(BUILT_IN_THEMES, 'all', ['paper'])[0]!.id).toBe('paper');
     expect(
       filterThemes(BUILT_IN_THEMES, 'fav', ['paper', 'aurora'])

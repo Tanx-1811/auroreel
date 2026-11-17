@@ -1,7 +1,8 @@
 import { Copy, Download, ImagePlus, Pencil, Plus, Search, Trash2, Upload } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
 import { makeThemeFile, mergeThemes, parseImport } from '../../core/backup.ts';
-import { allThemes, duplicateTheme, newThemeId, themeName, type Theme } from '../../core/themes.ts';
+import { allThemes, duplicateTheme, newThemeId, type Theme } from '../../core/themes.ts';
+import { themeName } from '../../shared/i18n.ts';
 import { saveThemes } from '../../shared/storage.ts';
 import { Segmented } from '../../ui/controls.tsx';
 import { useLang, useT } from '../../ui/i18n.tsx';
@@ -20,8 +21,8 @@ export function ThemesPage({ settings, themes, update, saveTheme, removeTheme }:
   const [query, setQuery] = useState('');
   const fileRef = useRef<HTMLInputElement>(null);
   const list = useMemo(
-    () => filterThemes(allThemes(themes), filter, settings.favorites, query),
-    [themes, filter, settings.favorites, query],
+    () => filterThemes(allThemes(themes), filter, settings.favorites, query, lang),
+    [themes, filter, settings.favorites, query, lang],
   );
   const scheduled = settings.schedule.mode !== 'off';
 

@@ -1,0 +1,23 @@
+{
+  "extName": {
+    "message": "Auroreel — темы, фоновая подсветка и режим кинотеатра для видеосайтов"
+  },
+  "extDescription": {
+    "message": "Красивые темы для YouTube™, Twitch и стриминговых сервисов, а ещё фоновая подсветка, режим кинотеатра, скорость и цвет видео."
+  },
+  "actionTitle": {
+    "message": "Auroreel"
+  },
+  "commandOpen": {
+    "message": "Открыть Auroreel"
+  },
+  "commandCinema": {
+    "message": "Вкл./выкл. режим кинотеатра"
+  },
+  "commandSkin": {
+    "message": "Приостановить тему на этой вкладке"
+  },
+  "commandNextTheme": {
+    "message": "Следующая тема"
+  }
+}

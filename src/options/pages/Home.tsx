@@ -2,7 +2,8 @@ import { ArrowRight, Cloud, MoonStar, Palette, PenTool, Sparkles, SunMoon } from
 import { PLATFORMS } from '../../core/platforms.ts';
 import { patchSite } from '../../core/settings.ts';
 import { formatShortcut } from '../../core/shortcuts.ts';
-import { allThemes, duplicateTheme, findTheme, themeName } from '../../core/themes.ts';
+import { allThemes, duplicateTheme, findTheme } from '../../core/themes.ts';
+import { themeName } from '../../shared/i18n.ts';
 import type { MessageKey } from '../../shared/i18n.ts';
 import { Switch } from '../../ui/controls.tsx';
 import { useLang, useT } from '../../ui/i18n.tsx';
