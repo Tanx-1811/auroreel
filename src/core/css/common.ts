@@ -142,7 +142,8 @@ export function fontCss(font: FontId, assetUrl: (p: string) => string, exclude: 
   // Icon fonts keep theirs: an empty element has no text of its own (icons drawn by ::before, like
   // VieON's <i class="vie vie-search">), plus the usual icon markup (ligature fonts hold text).
   const icons = [
-    ':empty',
+    // Inputs are always :empty, but their text is text: they take the theme's font.
+    ':empty:not(input,textarea)',
     'i',
     '[class*="icon" i]',
     '.material-icons',

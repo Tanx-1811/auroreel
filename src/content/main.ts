@@ -53,7 +53,7 @@ function main() {
   const styles = new Styles();
   const player = new PlayerTools();
   const fx = new PageFx();
-  const engine = adapter.engine ? new Engine(adapter.engine, styles, platform.id) : null;
+  const engine = adapter.engine ? new Engine(adapter.engine, styles, platform.id, window.top !== window) : null;
   const darkQuery = matchMedia('(prefers-color-scheme: dark)');
   let settings: Settings | null = null;
   let themes: Theme[] = [];

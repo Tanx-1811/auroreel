@@ -38,7 +38,9 @@ describe('page CSS', () => {
     const css = fontCss('lexend', assetUrl, ['.ytp-caption-segment']);
     expect(css).toContain('chrome-extension://abc/fonts/lexend-vietnamese-400-normal.woff2');
     expect(css).toContain('U+1EA0-1EF9');
-    expect(css).toMatch(/:not\(svg,svg \*,code,pre,kbd,samp,:empty,i,\[class\*="icon" i\].*,\.ytp-caption-segment\)/);
+    expect(css).toMatch(
+      /:not\(svg,svg \*,code,pre,kbd,samp,:empty:not\(input,textarea\),i,\[class\*="icon" i\].*,\.ytp-caption-segment\)/,
+    );
     expect(fontCss('site', assetUrl)).toBe('');
     expect(FONT_ASSETS).toHaveLength(18);
   });

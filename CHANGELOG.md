@@ -23,6 +23,13 @@
   on; the filters panel stayed floating after leaving the video; volume boost could silence a video whose source came
   later, or report "unsupported" while its slider moved; the mouse wheel over the filters panel changed the volume;
   YouTube's default quality stayed locked after going back to Auto.
+- Fixed on Twitch: a black slab behind a live channel's name, title and "About" under glass themes (a layer Twitch
+  keeps behind the player, scaled ×2, used to be covered by the page background); a category's title in its dark
+  header was dark on dark with light themes; the top bar and side bar were frosted twice (nearly solid); "Hide the
+  chat leaderboard" works again with the 2026 top-gifters strip.
+- Fixed on YouTube: "Hide Shorts" also hides the Shorts menu entry in every language (it matched English only), and
+  "Hide Explore" hides Explore instead of "More from YouTube". The theme font now also reaches search boxes and text
+  fields. The live chat frame keeps its own colour cache instead of overwriting the page's.
 - Fixed: Chrome Sync no longer replaces a theme that has a picture with an older copy without it, keeps settings a
   computer on an older version doesn't know (side panel, update notices…), keeps the order of themes, and keeps
   syncing after an error. Deleting a theme (here or on another computer) also resets the day/night pair, per-site

@@ -272,7 +272,10 @@ function layoutCss(l: Record<string, boolean | string>, strings: LayoutStrings):
       'grid-shelf-view-model:has(ytm-shorts-lockup-view-model)',
       'ytd-guide-entry-renderer:has(a[title="Shorts"])',
       'ytd-guide-entry-renderer:has(a[href^="/shorts"])',
+      // In every language: the full menu's Shorts link is the only main entry without an address (checked 2026-11).
+      'ytd-guide-entry-renderer[is-primary]:has(a#endpoint:not([href]))',
       'ytd-mini-guide-entry-renderer:has(a[title="Shorts"])',
+      'ytd-mini-guide-entry-renderer:has(a[href^="/shorts"])',
       'ytd-mini-guide-entry-renderer[aria-label="Shorts"]',
       ...items.map((s) => `${s}:has(a[href^="/shorts/"])`),
     );
@@ -299,10 +302,8 @@ function layoutCss(l: Record<string, boolean | string>, strings: LayoutStrings):
   if (l.hideChips) hidden.push('ytd-feed-filter-chip-bar-renderer', 'yt-related-chip-cloud-renderer');
   if (l.hideMerch) hidden.push('ytd-merch-shelf-renderer', 'ytd-ticket-shelf-renderer');
   if (l.hideExplore) {
-    hidden.push(
-      'ytd-guide-section-renderer:has(a[href^="/gaming"])',
-      'ytd-guide-section-renderer:has(a[href*="music.youtube.com"])',
-    );
+    // Only Explore (Music, Gaming…), not "More from YouTube" (which links to music.youtube.com).
+    hidden.push('ytd-guide-section-renderer:has(a[href^="/gaming"])');
   }
   return css + hide(hidden);
 }

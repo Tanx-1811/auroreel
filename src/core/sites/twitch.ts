@@ -61,6 +61,18 @@ function themeCss({ theme, palette }: CssContext): string {
       ['.side-nav', '[data-a-target="side-nav-bar"]', '.side-bar-contents'],
       'background:var(--rs-glass-bg)!important;backdrop-filter:blur(20px)',
     );
+    // The inner layers sit inside the outer ones: frosted twice (79 % over 79 %), the bars came out ~96 % solid.
+    css += rule(
+      ['nav[data-a-target="top-nav-container"] .top-nav__menu', '.side-nav .side-bar-contents'],
+      'background:transparent!important;backdrop-filter:none!important',
+    );
+    // Behind a live channel's player Twitch keeps a black layer scaled ×2 (inline style), which reaches far below
+    // the player; the page background used to cover it. See-through, it was a black slab behind the channel name,
+    // title and "About" (unreadable on light themes).
+    css += rule(
+      '.channel-root__player div[style*="scale(2)"][style*="background-color"]',
+      'background-color:transparent!important',
+    );
   }
   css += rule(
     ['.tw-image', '.preview-card-image-link img', 'article img.tw-image', '[class*="ScCoreLink"] .tw-aspect img'],
@@ -133,6 +145,13 @@ function themeCss({ theme, palette }: CssContext): string {
     ['#twilight-sticky-footer-root article', '#twilight-sticky-footer-root article :is(p, strong, span):not(button *)'],
     'color:var(--rs-accent-text)!important',
   );
+  // A category's header keeps Twitch's dark gradient over the box art (hard-coded): its text stays light, whatever
+  // the theme (dark brown on near-black with a light theme).
+  css += rule(
+    '.directory-header-new__banner-cover',
+    // The title inherits its colour (already computed above the banner), so the colour is set here too.
+    'color:#efeff1!important;--color-text-base:#efeff1!important;--color-text-alt:#dedee3!important;--color-text-alt-2:#adadb8!important',
+  );
   // Category tiles sit on the accent: their text follows the accent's own text colour.
   css += rule(['.vertical-selector', '.vertical-selector *'], 'color:var(--rs-accent-text)!important');
   css += rule(
@@ -153,7 +172,13 @@ function layoutCss(l: Record<string, boolean | string>): string {
   }
   if (l.hideCarousel) hidden.push('.front-page-carousel', '[data-a-target="front-page-carousel"]');
   if (l.hideLeaderboard) {
-    hidden.push('.channel-leaderboard', '[data-test-selector="channel-leaderboard-container"]');
+    hidden.push(
+      '.channel-leaderboard',
+      '[data-test-selector="channel-leaderboard-container"]',
+      // 2026: a marquee or rotating "top gifters" strip, inside one button at the top of the chat.
+      'button:has([class*="bitsLeaderboard"])',
+      'button:has([class*="channelLeaderboard"])',
+    );
   }
   return hide(hidden);
 }

@@ -82,11 +82,18 @@ export class Engine {
   private cfg: EngineConfig;
   private styles: Styles;
   private platform: PlatformId;
+  /** In a frame (YouTube's live chat): its own cache — it sees only part of the site's palette. */
+  private frame: boolean;
 
-  constructor(cfg: EngineConfig, styles: Styles, platform: PlatformId) {
+  constructor(cfg: EngineConfig, styles: Styles, platform: PlatformId, frame = false) {
     this.cfg = cfg;
     this.styles = styles;
     this.platform = platform;
+    this.frame = frame;
+  }
+
+  private get cacheKey() {
+    return engineKey(this.platform, this.frame ? `${this.mode}:frame` : this.mode);
   }
 
   private accept = (name: string) => this.cfg.accept.test(name) && !this.cfg.exclude?.test(name);
@@ -179,7 +186,7 @@ export class Engine {
   }
 
   private async loadCache() {
-    const key = engineKey(this.platform, this.mode);
+    const key = this.cacheKey;
     try {
       const got = await chrome.storage.local.get(key);
       const snap = got[key] as Snapshot | undefined;
@@ -379,7 +386,7 @@ export class Engine {
     ) {
       this.savedJson = json;
       this.lastSave = now;
-      void chrome.storage.local.set({ [engineKey(this.platform, this.mode)]: cached }).catch(() => undefined);
+      void chrome.storage.local.set({ [this.cacheKey]: cached }).catch(() => undefined);
     }
   }
 
