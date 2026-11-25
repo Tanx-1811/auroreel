@@ -36,6 +36,21 @@ describe('settings sync', () => {
     expect(applied.sync).toBe(true);
     expect(applySynced(other, null)).toBe(other);
   });
+
+  it("keeps settings an older version doesn't send", () => {
+    const here = { ...defaultSettings(), panelOnClick: true, updateNotices: false, scrollbar: 'thin' as const };
+    const {
+      panelOnClick: _p,
+      updateNotices: _u,
+      scrollbar: _s,
+      ...older
+    } = toSynced({ ...defaultSettings(), themeId: 'ember' }, 'old-device', 1).settings;
+    const applied = applySynced(here, { from: 'old-device', at: 1, settings: older });
+    expect(applied.themeId).toBe('ember');
+    expect(applied.panelOnClick).toBe(true);
+    expect(applied.updateNotices).toBe(false);
+    expect(applied.scrollbar).toBe('thin');
+  });
 });
 
 describe('theme sync', () => {
@@ -62,7 +77,14 @@ describe('theme sync', () => {
     const merged = mergeSyncedThemes(local, [theme('a', { name: 'new' }), theme('c'), { broken: true }], {
       deleted: 5,
     });
-    expect(merged.map((t) => `${t.id}:${t.name}`)).toEqual(['a:new', 'c:c', 'pic:pic']);
+    // Local order kept, themes new to this device first.
+    expect(merged.map((t) => `${t.id}:${t.name}`)).toEqual(['c:c', 'a:new', 'pic:pic']);
+  });
+
+  it('keeps a theme that got a picture here when another computer sends its older copy back', () => {
+    const older = theme('pic', { name: 'before the picture' });
+    const merged = mergeSyncedThemes([picture], [older], {});
+    expect(merged).toEqual([picture]);
   });
 
   it('forgets old tombstones', () => {

@@ -56,8 +56,20 @@ export class Ambient {
   }
 
   setVideo(video: HTMLVideoElement | null) {
+    if (video === this.video) return;
     this.video = video;
-    if (this.on) this.clearBackgrounds();
+    if (!this.on) return;
+    // Containers cleared for the previous video (another page of a single-page site) get their colour back.
+    this.restoreBackgrounds();
+    this.clearBackgrounds();
+    cancelAnimationFrame(this.raf);
+    if (video) this.loop();
+    else this.canvas.style.width = '0';
+  }
+
+  /** The picture is shown mirrored: so is its glow. */
+  setMirror(on: boolean) {
+    this.canvas.style.transform = on ? 'scaleX(-1)' : '';
   }
 
   /** In cinema mode the glow sits above the dimmed page, with a hole for the video. */
@@ -76,7 +88,8 @@ export class Ambient {
     // Single-page sites re-render their containers; keep them see-through.
     this.clearTimer = window.setInterval(() => this.clearBackgrounds(), 2500);
     requestAnimationFrame(() => (this.canvas.style.opacity = String(this.opts.intensity / 100)));
-    this.loop();
+    // No video: nothing to draw every frame (setVideo starts the loop when one comes).
+    if (this.video) this.loop();
   }
 
   disable() {
@@ -166,7 +179,8 @@ export class Ambient {
       const r = node.getBoundingClientRect();
       if (r.width * r.height < videoArea * 1.6) continue;
       if (this.cleared.some((c) => c.el === node)) continue;
-      pageColor ??= bg;
+      // The outermost one is the page's colour; the nearest is often a black player box.
+      pageColor = bg;
       this.cleared.push({
         el: node,
         value: node.style.getPropertyValue('background-color'),

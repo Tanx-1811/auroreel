@@ -1,6 +1,9 @@
 import {
   Camera,
   ExternalLink,
+  ArrowLeftRight,
+  PictureInPicture2,
+  ZoomIn,
   Search,
   Keyboard,
   LayoutGrid,
@@ -40,6 +43,7 @@ import { ProgressQuick } from '../ui/ProgressQuick.tsx';
 import { UpdateNote } from '../ui/UpdateNote.tsx';
 import { useLoadedLang } from '../ui/langs.ts';
 import { adapterFor } from '../core/sites/index.ts';
+import { FxQuick } from '../ui/Effects.tsx';
 
 type Tab = 'themes' | 'player' | 'layout';
 /** The toolbar popup, or the same controls in Chrome's side panel (stays open, follows the active tab). */
@@ -319,6 +323,28 @@ function PopupBody({
                     <span className="speed-num">{status.speed}×</span>
                     {t('popup.qSpeed')}
                   </button>
+                  <button
+                    type="button"
+                    className="quick-btn"
+                    aria-pressed={status.mirror}
+                    onClick={() => void act('mirror')}
+                  >
+                    <ArrowLeftRight size={17} />
+                    {t('popup.qMirror')}
+                  </button>
+                  <button
+                    type="button"
+                    className="quick-btn"
+                    aria-pressed={status.zoom !== 100}
+                    onClick={() => void act('zoom')}
+                  >
+                    {status.zoom !== 100 ? <span className="speed-num">{status.zoom}%</span> : <ZoomIn size={17} />}
+                    {t('popup.qZoom')}
+                  </button>
+                  <button type="button" className="quick-btn" onClick={() => void act('pip')}>
+                    <PictureInPicture2 size={17} />
+                    {t('popup.qPip')}
+                  </button>
                 </div>
                 {note ? <p className="pop-note">{note}</p> : null}
                 <h4 className="group-title">{t('popup.sleep')}</h4>
@@ -350,6 +376,9 @@ function PopupBody({
                   <p className="muted small">{t('popup.sleepLeftEnd')}</p>
                 ) : null}
               </>
+            ) : status !== 'pending' && platform ? (
+              // No video here (yet): say where the quick actions went instead of showing nothing.
+              <p className="notice small">{t('popup.noVideo')}</p>
             ) : null}
             <h4 className="group-title">{t('player.ambient')}</h4>
             <AmbientPanel settings={settings} update={update} compact />
@@ -379,6 +408,12 @@ function PopupBody({
                       update={update}
                       onMore={() => openStudio('#/decor')}
                     />
+                  </>
+                ) : null}
+                {adapterFor(platform.id).backdrop ? (
+                  <>
+                    <h4 className="group-title">{t('decor.fx')}</h4>
+                    <FxQuick settings={settings} themes={themes} platform={platform.id} update={update} />
                   </>
                 ) : null}
                 <LayoutPanel platform={platform} settings={settings} update={update} />

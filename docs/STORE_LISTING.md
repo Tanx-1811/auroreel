@@ -161,11 +161,17 @@ to their video players (ambient light, cinema mode, speed, picture filters).
 
 ## Permission justifications
 
-The Privacy tab has one box per permission (≤ 1000 characters each): storage, scripting, sidePanel, and one "Host
+The Privacy tab has one box per permission (≤ 1000 characters each): storage, unlimitedStorage, activeTab, scripting,
+sidePanel, and one "Host
 permission" box for every match pattern (the sites, `*.vieon.vn` and the optional all-sites access).
 
 - **storage:** Keeps the user's settings and themes on this computer (chrome.storage.local), and in Chrome Sync only if
   the user turns sync on. Nothing is sent to the developer or anyone else.
+- **unlimitedStorage:** Themes the user makes can carry a backdrop picture (and "theme from this video" saves a frame
+  of the video as one). Those pictures stay in chrome.storage.local on this computer; without this permission Chrome
+  refuses every write, settings included, once 10 MB is used. Nothing is sent anywhere.
+- **activeTab:** When the user opens Auroreel's popup, it reads which site the current tab is on, so it can show that
+  site's options or offer the player tools on a site that isn't supported out of the box. It reads no page content.
 - **scripting:** Registers the player-tools content script on other sites only after the user grants the optional
   "all sites" permission from Auroreel's settings, and removes it when that permission is withdrawn.
 - **sidePanel:** Shows Auroreel's controls (themes, player tools) in Chrome's side panel, next to the video, when the

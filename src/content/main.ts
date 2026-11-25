@@ -6,7 +6,7 @@
  */
 // Every language's page strings, registered before anything shows text.
 import '../shared/allStrings.ts';
-import { formatColor } from '../core/color.ts';
+import { formatColor, toHex } from '../core/color.ts';
 import { buildPageCss, sitePalette } from '../core/css/index.ts';
 import { progressCss, scrollbarCss } from '../core/css/decor.ts';
 import { subtitleCss } from '../core/css/subtitles.ts';
@@ -20,6 +20,7 @@ import { resolveLang, translate } from '../shared/i18n.ts';
 import type { PageStatus, ToPage } from '../shared/messages.ts';
 import { loadState, SETTINGS_KEY, THEMES_KEY } from '../shared/storage.ts';
 import { Engine } from './engine.ts';
+import { PageFx } from './fx.ts';
 import { PlayerTools } from './player/index.ts';
 import { Styles } from './styles.ts';
 
@@ -51,6 +52,7 @@ function main() {
   const adapter = window.top !== window && base.backdrop ? { ...base, backdrop: false } : base;
   const styles = new Styles();
   const player = new PlayerTools();
+  const fx = new PageFx();
   const engine = adapter.engine ? new Engine(adapter.engine, styles, platform.id) : null;
   const darkQuery = matchMedia('(prefers-color-scheme: dark)');
   let settings: Settings | null = null;
@@ -99,6 +101,13 @@ function main() {
       if (subtitles) styles.setMain(subtitles);
     }
 
+    // Backdrop effects show only where the page is see-through over the theme's backdrop.
+    fx.set(
+      theme && palette && adapter.backdrop && hasBackdrop(theme)
+        ? { effect: s.effects, mode: palette.mode, accent: toHex(palette.accent) }
+        : null,
+    );
+
     if (engine) {
       if (theme && palette) {
         const engineTheme = { palette, glass: adapter.backdrop && hasBackdrop(theme) ? theme.glass : null };
@@ -121,6 +130,7 @@ function main() {
       progress: s.progress,
       progressBar: on && !skinPaused ? adapter.progressBar : undefined,
       hideIn: adapter.toolbarHideIn,
+      ignoreIn: adapter.ignoreVideosIn,
     });
 
     // YouTube's default quality is applied by youtube-main.js (page world), which reads this attribute.

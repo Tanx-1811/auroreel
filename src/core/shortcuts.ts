@@ -20,7 +20,9 @@ export type ActionId =
   | 'abEnd'
   | 'abClear'
   | 'themeFromVideo'
-  | 'toggleSkin';
+  | 'toggleSkin'
+  | 'mirror'
+  | 'zoom';
 
 export const ACTION_IDS: ActionId[] = [
   'speedUp',
@@ -39,6 +41,8 @@ export const ACTION_IDS: ActionId[] = [
   'abClear',
   'themeFromVideo',
   'toggleSkin',
+  'mirror',
+  'zoom',
 ];
 
 export type ActionGroup = 'speed' | 'view' | 'loop' | 'theme';
@@ -46,7 +50,7 @@ export type ActionGroup = 'speed' | 'view' | 'loop' | 'theme';
 /** The actions grouped for the studio's list; every action is in exactly one group. */
 export const ACTION_GROUPS: { id: ActionGroup; actions: ActionId[] }[] = [
   { id: 'speed', actions: ['speedUp', 'speedDown', 'speedReset', 'rewind', 'advance'] },
-  { id: 'view', actions: ['cinema', 'ambient', 'filters', 'pip'] },
+  { id: 'view', actions: ['cinema', 'ambient', 'filters', 'pip', 'mirror', 'zoom'] },
   { id: 'loop', actions: ['loop', 'abStart', 'abEnd', 'abClear', 'screenshot'] },
   { id: 'theme', actions: ['themeFromVideo', 'toggleSkin'] },
 ];
@@ -74,6 +78,8 @@ export const DEFAULT_SHORTCUTS: Record<ActionId, string | null> = {
   abClear: 'Backslash',
   themeFromVideo: 'Alt+KeyV',
   toggleSkin: 'Alt+KeyT',
+  mirror: 'Alt+KeyM',
+  zoom: 'Alt+KeyZ',
 };
 
 const MODS = ['Ctrl', 'Alt', 'Shift', 'Meta'] as const;

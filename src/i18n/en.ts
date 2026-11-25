@@ -619,6 +619,33 @@ export const en = {
   'theme.lilac': 'Lilac',
   'theme.sand-dune': 'Sand Dune',
   'theme.mono-light': 'Mono',
+  'decor.fx': 'Backdrop effects',
+  'decor.fx.none': 'None',
+  'decor.fx.snow': 'Snow',
+  'decor.fx.stars': 'Starry sky',
+  'decor.fx.sakura': 'Cherry blossoms',
+  'decor.fx.fireflies': 'Fireflies',
+  'decor.fx.bubbles': 'Bubbles',
+  'decor.fx.leaves': 'Autumn leaves',
+  'decor.fxAmount': 'Amount',
+  'decor.fxSpeed': 'Speed',
+  'decor.fxHint':
+    'Drifts behind the page on YouTube and Twitch, with themes that have a backdrop. Pauses in full screen and stays still when your system asks for less motion.',
+  'decor.fxNoBackdrop':
+    'The theme in use has no backdrop, so the effect stays hidden. Pick one with an aurora, gradient or picture backdrop.',
+  'editor.saveFailed': 'Couldn’t save the theme. Try a smaller picture.',
+  'page.framing': 'Framing',
+  'page.mirror': 'Mirror',
+  'page.mirrorOn': 'Picture mirrored',
+  'page.mirrorOff': 'Mirror off',
+  'page.zoom': 'Zoom',
+  'popup.noVideo':
+    'No video playing on this page yet. Start one for the quick actions: cinema, capture, loop, mirror, sleep timer…',
+  'popup.qMirror': 'Mirror',
+  'popup.qZoom': 'Zoom',
+  'popup.qPip': 'Pop out',
+  'action.mirror': 'Mirror the picture',
+  'action.zoom': 'Zoom in (100 → 110 → 125 → 133 %)',
 } as const;
 
 export type MessageKey = keyof typeof en;

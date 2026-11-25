@@ -5,8 +5,8 @@ import { expect, test } from './fixtures';
 
 test('the store build asks only for the streaming sites', () => {
   const manifest = JSON.parse(readFileSync(resolve(import.meta.dirname, '../../dist/manifest.json'), 'utf8'));
-  // sidePanel shows no install warning.
-  expect(manifest.permissions).toEqual(['storage', 'scripting', 'sidePanel']);
+  // sidePanel, unlimitedStorage and activeTab show no install warning.
+  expect(manifest.permissions).toEqual(['storage', 'unlimitedStorage', 'activeTab', 'scripting', 'sidePanel']);
   expect(manifest.side_panel).toEqual({ default_path: 'sidepanel/sidepanel.html' });
   expect(manifest.host_permissions).toEqual([...ALL_MATCHES, ...CSS_HOSTS]);
   expect(manifest.content_scripts[0].matches).toEqual(ALL_MATCHES);

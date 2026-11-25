@@ -5,7 +5,7 @@
  * every page and tab picks them up as usual. Each push carries this device's
  * id so its own echo is ignored. Pure merge rules: src/core/sync.ts.
  */
-import { parseSettings } from '../core/settings.ts';
+import { forgetThemes, parseSettings } from '../core/settings.ts';
 import {
   applySynced,
   mergeSyncedThemes,
@@ -75,15 +75,17 @@ async function pull() {
   const id = await deviceId();
   const all = await chrome.storage.sync.get(null);
   const remote = all[SYNC_SETTINGS] as SyncedSettings | undefined;
-  if (remote && remote.from !== id) {
-    const next = applySynced(settings, remote);
-    if (JSON.stringify(next) !== JSON.stringify(settings)) await saveSettings(next);
-  }
   const merged = mergeSyncedThemes(
     themes,
     remoteThemes(all).map(([, v]) => v),
     (all[SYNC_DELETED] as Tombstones | undefined) ?? {},
   );
+  // Themes deleted on another computer: nothing here may keep pointing at them (schedule, per-site themes).
+  const keptIds = new Set(merged.map((t) => t.id));
+  const gone = themes.filter((t) => !keptIds.has(t.id)).map((t) => t.id);
+  const base = remote && remote.from !== id ? applySynced(settings, remote) : settings;
+  const next = forgetThemes(base, gone);
+  if (JSON.stringify(next) !== JSON.stringify(settings)) await saveSettings(next);
   if (JSON.stringify(merged) !== JSON.stringify(themes)) await saveThemes(merged);
 }
 
@@ -92,14 +94,17 @@ let chain: Promise<void> = Promise.resolve();
 
 /** Runs sync steps one at a time and records the outcome for the studio. */
 function run(step: () => Promise<void>) {
-  chain = chain.then(async () => {
-    try {
-      await step();
-      await status(true);
-    } catch (e) {
-      await status(false, e);
-    }
-  });
+  chain = chain
+    .then(async () => {
+      try {
+        await step();
+        await status(true);
+      } catch (e) {
+        await status(false, e);
+      }
+    })
+    // Even when the status can't be written (storage full), later steps must still run.
+    .catch(() => undefined);
   return chain;
 }
 

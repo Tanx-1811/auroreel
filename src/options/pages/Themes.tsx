@@ -1,6 +1,7 @@
 import { Copy, Download, ImagePlus, Pencil, Plus, Search, Trash2, Upload } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
 import { makeThemeFile, mergeThemes, parseImport } from '../../core/backup.ts';
+import { forgetThemes } from '../../core/settings.ts';
 import { allThemes, duplicateTheme, newThemeId, type Theme } from '../../core/themes.ts';
 import { themeName } from '../../shared/i18n.ts';
 import { saveThemes } from '../../shared/storage.ts';
@@ -41,7 +42,7 @@ export function ThemesPage({ settings, themes, update, saveTheme, removeTheme }:
   const remove = async (theme: Theme) => {
     if (!confirm(t('themes.deleteConfirm', { name: theme.name }))) return;
     await removeTheme(theme.id);
-    if (settings.themeId === theme.id) void update((s) => ({ ...s, themeId: 'midnight-velvet' }));
+    void update((s) => forgetThemes(s, [theme.id]));
     toast(t('themes.deleted'));
   };
 

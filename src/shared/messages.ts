@@ -18,7 +18,9 @@ export type PageAction =
   | 'abClear'
   | 'abCycle'
   | 'themeFromVideo'
-  | 'toggleSkin';
+  | 'toggleSkin'
+  | 'mirror'
+  | 'zoom';
 
 /** Sleep timer: minutes from now, 'end' (pause when this video ends) or null (cancel). */
 export type SleepRequest = number | 'end' | null;
@@ -37,6 +39,10 @@ export interface PageStatus {
   abB: number | null;
   /** Sleep timer: time it fires (ms since epoch), or 'end' of the current video. */
   sleep: number | 'end' | null;
+  /** The picture is flipped left to right (this tab only). */
+  mirror: boolean;
+  /** Zoom of the picture, % (100 = as the site shows it). */
+  zoom: number;
   /** Theme temporarily switched off in this tab (Alt+T). */
   skinPaused: boolean;
   /** Result of the last action, already translated (shown by the popup). */

@@ -32,6 +32,9 @@ button[aria-pressed="true"]{background:var(--acc);color:var(--acc-text)}
 .chip[aria-pressed="true"]{background:var(--acc);color:var(--acc-text)}
 .row{display:grid;grid-template-columns:86px 1fr 44px;align-items:center;gap:8px;margin:7px 0}
 .row label{font-size:12px;color:rgba(255,255,255,.75)}
+.frame-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.frame-row .lbl{font-size:12px;color:rgba(255,255,255,.75);min-width:52px}
+.frame-row .chips{margin:0}
 .row output{font:600 11.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;text-align:right;color:rgba(255,255,255,.8)}
 input[type=range]{all:unset;height:18px;cursor:pointer;width:100%}
 input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--acc) var(--pct,50%),rgba(255,255,255,.18) var(--pct,50%))}

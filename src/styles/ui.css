@@ -1477,3 +1477,38 @@ h4 {
     animation: none;
   }
 }
+
+/* ——— Backdrop effects (studio Decorations, popup Layout tab) ——— */
+.fx-card {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(240px, 1.2fr);
+  gap: 18px;
+  align-items: start;
+}
+@media (max-width: 760px) {
+  .fx-card {
+    grid-template-columns: 1fr;
+  }
+}
+.fx-preview {
+  position: relative;
+  height: 168px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background-size: cover;
+}
+.fx-preview canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.fx-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.fx-chips {
+  margin: 2px 0 4px;
+}

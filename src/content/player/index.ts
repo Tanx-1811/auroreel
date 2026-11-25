@@ -56,9 +56,13 @@ export interface PlayerConfig {
   progressBar?: ProgressBarConfig;
   /** The toolbar stays hidden for videos inside these (the site's ads, short-form players…). */
   hideIn?: string[];
+  /** Videos inside these never become the one the tools work on (hover previews on thumbnails). */
+  ignoreIn?: string[];
 }
 
 const IS_MAC = /Mac|iPhone|iPad/.test(navigator.platform);
+/** Zoom steps: 133 % fills a 21:9 screen with a 16:9 picture. */
+export const ZOOM_STEPS = [100, 110, 125, 133] as const;
 /** Media events that move or show/hide the mini progress bar. */
 const MINI_EVENTS = ['timeupdate', 'seeked', 'play', 'pause', 'durationchange', 'emptied'] as const;
 const round2 = (n: number) => Math.round(n * 100) / 100;
@@ -97,9 +101,17 @@ export class PlayerTools {
   private hideTimer = 0;
   private toastTimer = 0;
   private pickTimer = 0;
+  /** A pick is due by then at the latest, however busy the page is (0: none pending). */
+  private pickDeadline = 0;
   private saveTimer = 0;
   private sourceSeen = new WeakMap<HTMLVideoElement, string>();
   private filtered = new WeakSet<HTMLVideoElement>();
+  /** Mirror and zoom (this tab only, not saved): a transform plus a clip that keeps the zoom inside the player. */
+  private mirrored = false;
+  private zoom = 100;
+  private framed = new WeakSet<HTMLVideoElement>();
+  private mirrorSwitch = el('button', { class: 'switch', role: 'switch' }, el('i'));
+  private zoomChips = new Map<number, HTMLButtonElement>();
   private speeds: Partial<Record<PlatformId, number>> = {};
   private panelOpen = false;
   private followFrame = 0;
@@ -173,11 +185,13 @@ export class PlayerTools {
       this.teardown();
       return;
     }
-    if (!this.started) this.start();
+    const starting = !this.started;
+    if (starting) this.start();
     const keysChanged =
       prev?.shortcutsOn !== cfg.shortcutsOn || JSON.stringify(prev?.shortcuts) !== JSON.stringify(cfg.shortcuts);
     const buttonsChanged = prev?.settings.toolbarButtons.join() !== cfg.settings.toolbarButtons.join();
-    if (first || prev?.lang !== cfg.lang || keysChanged || buttonsChanged) this.buildBar();
+    // Also when the tools are switched on after the page loaded with them off: the bar was never built.
+    if (first || starting || prev?.lang !== cfg.lang || keysChanged || buttonsChanged) this.buildBar();
     this.buildPanel();
     this.applyFilters();
     void this.applyBoost(false);
@@ -191,7 +205,8 @@ export class PlayerTools {
   }
 
   status(): Omit<PageStatus, 'platform' | 'skinPaused'> {
-    this.pick();
+    // Tools off for this site: report, but don't pick a video (that would filter and speed it up again).
+    if (this.started) this.pick();
     return {
       hasVideo: !!this.video,
       speed: this.video ? round2(this.video.playbackRate) : 1,
@@ -200,6 +215,8 @@ export class PlayerTools {
       abA: this.ab.a,
       abB: this.ab.b,
       sleep: this.sleep.state,
+      mirror: this.mirrored,
+      zoom: this.zoom,
     };
   }
 
@@ -221,9 +238,18 @@ export class PlayerTools {
     window.addEventListener('scroll', this.onViewport, { passive: true, capture: true });
     window.addEventListener('resize', this.onViewport, { passive: true });
     document.addEventListener('fullscreenchange', this.onFullscreen);
+    // Re-pick once the page settles — but at most 1.5 s later, as some pages (a loading feed, a busy chat) never do.
     this.observer = new MutationObserver(() => {
       clearTimeout(this.pickTimer);
-      this.pickTimer = window.setTimeout(() => this.pick(), 600);
+      const now = Date.now();
+      this.pickDeadline ||= now + 1500;
+      this.pickTimer = window.setTimeout(
+        () => {
+          this.pickDeadline = 0;
+          this.pick();
+        },
+        Math.max(0, Math.min(600, this.pickDeadline - now)),
+      );
     });
     this.observer.observe(document.documentElement, { childList: true, subtree: true });
     this.pick();
@@ -246,12 +272,24 @@ export class PlayerTools {
     document.removeEventListener('fullscreenchange', this.onFullscreen);
     cancelAnimationFrame(this.followFrame);
     cancelAnimationFrame(this.miniFrame);
+    clearTimeout(this.pickTimer);
+    clearTimeout(this.hideTimer);
+    this.pickDeadline = 0;
     this.miniFrame = 0;
     this.followFrame = 0;
     this.observer?.disconnect();
     this.ambient.disable();
     this.setCinema(false, true);
-    for (const v of document.querySelectorAll('video')) this.clearFilter(v);
+    this.togglePanel(false);
+    this.showBar(false);
+    this.boost.reset();
+    this.mirrored = false;
+    this.zoom = 100;
+    this.ambient.setMirror(false);
+    for (const v of document.querySelectorAll('video')) {
+      this.clearFilter(v);
+      this.clearFrame(v);
+    }
     this.host.remove();
     this.ab.attach(null);
     this.sleep.set(null);
@@ -261,11 +299,17 @@ export class PlayerTools {
   // ——— Choosing the video ———
 
   private pick() {
-    if (this.video?.isConnected && this.visible(this.video)) return;
+    // Keep the current video while it is still on the page, even scrolled out of view (comments): dropping it
+    // would clear its A–B loop and filters, leave cinema mode and miss "pause at the end of this video".
+    const cur = this.video;
+    if (cur?.isConnected) {
+      const b = elementBox(cur);
+      if (b.w > 0 && b.h > 0) return;
+    }
     let best: HTMLVideoElement | null = null;
     let area = 0;
     for (const v of document.querySelectorAll('video')) {
-      if (!this.visible(v)) continue;
+      if (!this.visible(v) || this.ignored(v)) continue;
       const b = elementBox(v);
       const a = b.w * b.h;
       if (a > area) {
@@ -276,6 +320,10 @@ export class PlayerTools {
     this.setVideo(best);
   }
 
+  private ignored(v: HTMLVideoElement) {
+    return !!this.cfg?.ignoreIn?.some((s) => v.closest(s));
+  }
+
   private visible(v: HTMLVideoElement) {
     const b = elementBox(v);
     return b.w >= 200 && b.h >= 112 && b.y + b.h > 0 && b.y < innerHeight;
@@ -283,17 +331,22 @@ export class PlayerTools {
 
   private setVideo(v: HTMLVideoElement | null) {
     if (v === this.video) return;
-    if (this.video) this.clearFilter(this.video);
+    if (this.video) {
+      this.clearFilter(this.video);
+      this.clearFrame(this.video);
+    }
     this.video = v;
     this.ambient.setVideo(v);
     this.cinema.setVideo(v);
     this.ab.attach(v);
     if (v) {
       this.applyFilters();
+      this.applyFrame();
       this.applyStartSpeed(v);
       void this.applyBoost(false);
     } else {
       this.showBar(false);
+      if (this.panelOpen) this.togglePanel(false);
       if (this.cinema.on) this.setCinema(false);
     }
     this.refreshButtons();
@@ -306,15 +359,22 @@ export class PlayerTools {
       v.pause();
       return;
     }
-    if (!this.visible(v)) return;
+    if (!this.visible(v) || this.ignored(v)) return;
+    // A muted clip starting by itself (a hover preview, a feed's autoplay) doesn't take over from a video
+    // that is playing (the miniplayer), nor dim the page.
+    const cur = this.video;
+    if (v.muted && cur && cur !== v && cur.isConnected && !cur.paused) return;
     this.setVideo(v);
     void this.applyBoost(false);
-    if (this.cfg?.settings.cinema.auto && !this.cinema.on) this.setCinema(true, true);
+    if (this.cfg?.settings.cinema.auto && !this.cinema.on && !v.muted) this.setCinema(true, true);
   };
 
   private onMeta = (e: Event) => {
     const v = e.target;
-    if (v instanceof HTMLVideoElement && v === this.video) this.applyStartSpeed(v);
+    if (!(v instanceof HTMLVideoElement) || v !== this.video) return;
+    this.applyStartSpeed(v);
+    // Its source is known now: the volume boost can tell whether the sound is readable.
+    void this.applyBoost(false);
   };
 
   private onRate = (e: Event) => {
@@ -662,6 +722,16 @@ export class PlayerTools {
         boostInput,
         boostOut,
       );
+      this.mirrorSwitch = el('button', { class: 'switch', role: 'switch' }, el('i'), this.t('page.mirror'));
+      this.mirrorSwitch.addEventListener('click', () => void this.run('mirror'));
+      const zoomChips = el('div', { class: 'chips' });
+      this.zoomChips.clear();
+      for (const z of ZOOM_STEPS) {
+        const chip = el('button', { class: 'chip', text: `${z}%` });
+        chip.addEventListener('click', () => this.setZoom(z));
+        this.zoomChips.set(z, chip);
+        zoomChips.append(chip);
+      }
       const reset = el('button', { class: 'text-btn', text: this.t('common.reset') });
       reset.addEventListener('click', () => this.persist((s) => ({ ...s, filters: { ...FILTER_PRESETS.natural } }), 0));
       this.panel.append(
@@ -669,10 +739,14 @@ export class PlayerTools {
         chips,
         ...rows,
         el('div', { class: 'foot' }, this.filterSwitch, reset),
+        el('h4', { text: this.t('page.framing') }),
+        el('div', { class: 'row frame-row' }, this.mirrorSwitch),
+        el('div', { class: 'row frame-row' }, el('span', { class: 'lbl', text: this.t('page.zoom') }), zoomChips),
         el('h4', { text: this.t('page.sound') }),
         boostRow,
       );
     }
+    this.refreshFrame();
     const f = cfg.settings.filters;
     for (const k of FILTER_KEYS) this.setSlider(k, f[k]);
     const preset = matchPreset(f);
@@ -750,6 +824,42 @@ export class PlayerTools {
     this.filtered.delete(v);
   }
 
+  /**
+   * Mirror and zoom on the video element. The zoom is cropped back to the element's own box (clip-path is applied
+   * before the transform, so an inset of (1 − 1/z)/2 scales back up to exactly the box): nothing spills over the page.
+   */
+  private applyFrame() {
+    const v = this.video;
+    if (!v) return;
+    this.ambient.setMirror(this.mirrored);
+    if (!this.mirrored && this.zoom === 100) return this.clearFrame(v);
+    const z = this.zoom / 100;
+    v.style.setProperty('transform', `scale(${this.mirrored ? -z : z},${z})`, 'important');
+    const inset = +(((1 - 1 / z) / 2) * 100).toFixed(3);
+    if (inset > 0) v.style.setProperty('clip-path', `inset(${inset}%)`, 'important');
+    else v.style.removeProperty('clip-path');
+    this.framed.add(v);
+  }
+
+  private clearFrame(v: HTMLVideoElement) {
+    if (!this.framed.has(v)) return;
+    v.style.removeProperty('transform');
+    v.style.removeProperty('clip-path');
+    this.framed.delete(v);
+  }
+
+  private refreshFrame() {
+    this.mirrorSwitch.setAttribute('aria-checked', String(this.mirrored));
+    for (const [z, chip] of this.zoomChips) chip.setAttribute('aria-pressed', String(z === this.zoom));
+  }
+
+  private setZoom(z: number) {
+    this.zoom = z;
+    this.applyFrame();
+    this.refreshFrame();
+    this.toast(this.t('page.zoom'), `${z}%`);
+  }
+
   // ——— Actions ———
 
   async run(action: PageAction | ActionId): Promise<void> {
@@ -759,6 +869,8 @@ export class PlayerTools {
       this.toast(this.t(this.skinPaused() ? 'page.skinOff' : 'page.skinOn'));
       return;
     }
+    // Player tools off for this site (Chrome's own shortcuts still reach here): nothing to do.
+    if (!this.started) return;
     this.pick();
     const v = this.video;
     if (!v) return;
@@ -804,6 +916,15 @@ export class PlayerTools {
         return this.screenshot();
       case 'pip':
         return this.pip();
+      case 'mirror':
+        this.mirrored = !this.mirrored;
+        this.applyFrame();
+        this.refreshFrame();
+        return this.toast(this.t(this.mirrored ? 'page.mirrorOn' : 'page.mirrorOff'));
+      case 'zoom': {
+        const i = ZOOM_STEPS.indexOf(this.zoom as (typeof ZOOM_STEPS)[number]);
+        return this.setZoom(ZOOM_STEPS[(i + 1) % ZOOM_STEPS.length]!);
+      }
     }
   }
 
@@ -828,6 +949,8 @@ export class PlayerTools {
   private onWheel = (e: WheelEvent) => {
     const v = this.video;
     if (!v || !this.cfg?.settings.wheelVolume || e.ctrlKey || e.metaKey) return;
+    // Scrolling Auroreel's own panel, not the volume.
+    if (e.composedPath().includes(this.host)) return;
     if (!inside(elementBox(v), e.clientX, e.clientY)) return;
     e.preventDefault();
     e.stopPropagation();
@@ -893,6 +1016,7 @@ export class PlayerTools {
 
   setCinema(on: boolean, quiet = false) {
     if (!this.cfg) return;
+    if (on && !this.started) return;
     if (on) {
       this.pick();
       if (!this.video) return;

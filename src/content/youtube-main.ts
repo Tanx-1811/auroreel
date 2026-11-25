@@ -20,10 +20,24 @@ const LABEL: Record<string, string> = {
   '480': 'large',
 };
 
+/** A quality range was set on this page: going back to "Auto" must release it. */
+let locked = false;
+
 function apply() {
   const want = LABEL[document.documentElement.dataset.rsQuality ?? ''];
-  if (!want) return;
   const player = document.getElementById('movie_player') as YtPlayer | null;
+  if (!want) {
+    if (locked && player) {
+      locked = false;
+      try {
+        player.setPlaybackQualityRange?.('auto', 'auto');
+        player.setPlaybackQuality?.('auto');
+      } catch {
+        // Unknown player API: the next video starts on YouTube's own choice anyway.
+      }
+    }
+    return;
+  }
   const levels = (player?.getAvailableQualityLevels?.() ?? []).filter((l) => ORDER.includes(l));
   if (!player || !levels.length) return;
   // The best available quality that isn't above the choice (or the lowest there is).
@@ -31,6 +45,7 @@ function apply() {
   const pick = levels.find((l) => ORDER.indexOf(l) >= target) ?? levels[levels.length - 1]!;
   if (player.getPlaybackQuality?.() === pick) return;
   try {
+    locked = true;
     player.setPlaybackQualityRange?.(pick, pick);
     player.setPlaybackQuality?.(pick);
   } catch {

@@ -82,4 +82,6 @@ export interface SiteAdapter {
    * a video inside any of these never shows it. Shortcuts and the popup still work there.
    */
   toolbarHideIn?: string[];
+  /** Videos inside these are never the one the player tools work on (hover previews on thumbnails). */
+  ignoreVideosIn?: string[];
 }

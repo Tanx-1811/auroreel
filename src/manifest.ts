@@ -11,6 +11,10 @@ import { ALL_MATCHES, CSS_HOSTS } from './core/platforms.ts';
  * - CSS_HOSTS (a site's stylesheet CDN that blocks cross-origin reads, e.g. *.vieon.vn):
  *   the service worker fetches those stylesheets so the theme engine can read their colours.
  * - storage: settings and custom themes stay on this device.
+ * - unlimitedStorage: themes keep their backdrop pictures (and "theme from this video" frames) in local storage;
+ *   without it Chrome stops every write — settings included — once 10 MB is used. No warning shown.
+ * - activeTab: when the user opens the popup, it can tell which site the current tab is on (e.g. to offer the player
+ *   tools on an unsupported site). No warning shown; nothing is read from the page.
  * - scripting: registers the content script for "player tools on every site",
  *   only after the user grants the optional all-sites permission.
  * - sidePanel: Auroreel's controls in Chrome's side panel, next to the video (no warning shown).
@@ -44,7 +48,7 @@ export function createManifest(mode: string): chrome.runtime.ManifestV3 {
     options_ui: { page: 'options/options.html', open_in_tab: true },
     side_panel: { default_path: 'sidepanel/sidepanel.html' },
     background: { service_worker: 'service-worker.js', type: 'module' },
-    permissions: ['storage', 'scripting', 'sidePanel'],
+    permissions: ['storage', 'unlimitedStorage', 'activeTab', 'scripting', 'sidePanel'],
     host_permissions: [...matches, ...CSS_HOSTS],
     optional_host_permissions: ['https://*/*', 'http://*/*'],
     content_scripts: [

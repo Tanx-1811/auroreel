@@ -20,12 +20,17 @@ export class ABLoop {
     if (v.currentTime >= this.b || v.currentTime < this.a - 0.5) v.currentTime = this.a;
   };
 
+  private onSource = () => this.clear();
+
   attach(v: HTMLVideoElement | null) {
     if (v === this.video) return;
     this.video?.removeEventListener('timeupdate', this.onTime);
+    this.video?.removeEventListener('loadstart', this.onSource);
     this.clear();
     this.video = v;
     v?.addEventListener('timeupdate', this.onTime);
+    // Sites reuse one <video> for the next video and for ads: the points belonged to the previous one.
+    v?.addEventListener('loadstart', this.onSource);
   }
 
   setA(t: number) {

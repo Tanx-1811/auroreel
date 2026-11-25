@@ -16,6 +16,9 @@ import type { MessageKey } from '../../shared/i18n.ts';
 import { ColorField, Field, Segmented, Slider, Switch } from '../../ui/controls.tsx';
 import { useT } from '../../ui/i18n.tsx';
 import { KnobGallery, ProgressPreview } from '../../ui/Knob.tsx';
+import { FxChips, FxPreview } from '../../ui/Effects.tsx';
+import { hasBackdrop } from '../../core/css/common.ts';
+import type { EffectSettings } from '../../core/effects.ts';
 import { loadKnobPicture } from '../files.ts';
 import { Card, PageHead } from '../PageHead.tsx';
 import type { PageProps } from '../types.ts';
@@ -32,6 +35,8 @@ export function DecorPage({ settings, themes, update }: PageProps) {
   );
   const accent = theme ? formatColor(resolvePalette(theme).accent) : null;
   const set = (patch: Partial<ProgressSettings>) => update((s) => ({ ...s, progress: { ...s.progress, ...patch } }));
+  const fx = settings.effects;
+  const setFx = (patch: Partial<EffectSettings>) => update((s) => ({ ...s, effects: { ...s.effects, ...patch } }));
   const file = useRef<HTMLInputElement>(null);
   const [error, setError] = useState('');
   const [emojiDraft, setEmojiDraft] = useState(p.emoji);
@@ -175,6 +180,41 @@ export function DecorPage({ settings, themes, update }: PageProps) {
               e.target.value = '';
             }}
           />
+        </Card>
+
+        <Card title={t('decor.fx')} hint={t('decor.fxHint')}>
+          <div className="fx-card">
+            <FxPreview theme={theme} effect={fx} />
+            <div className="fx-controls">
+              <FxChips value={fx.kind} onChange={(kind) => setFx({ kind })} />
+              <fieldset className="dep" disabled={fx.kind === 'none'}>
+                <Field label={t('decor.fxAmount')} stack>
+                  <Slider
+                    value={fx.amount}
+                    min={10}
+                    max={100}
+                    label={t('decor.fxAmount')}
+                    format={(v) => `${v}%`}
+                    onChange={(v) => setFx({ amount: v })}
+                  />
+                </Field>
+                <Field label={t('decor.fxSpeed')} stack>
+                  <Slider
+                    value={fx.speed}
+                    min={25}
+                    max={200}
+                    step={5}
+                    label={t('decor.fxSpeed')}
+                    format={(v) => `${v}%`}
+                    onChange={(v) => setFx({ speed: v })}
+                  />
+                </Field>
+              </fieldset>
+              {fx.kind !== 'none' && theme && !hasBackdrop(theme) ? (
+                <p className="notice small">{t('decor.fxNoBackdrop')}</p>
+              ) : null}
+            </div>
+          </div>
         </Card>
 
         <Card title={t('decor.scrollbar')} hint={t('decor.scrollbarHint')}>

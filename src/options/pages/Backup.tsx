@@ -2,6 +2,7 @@ import { Download, RotateCcw, Upload } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { makeBackup, mergeThemes, parseImport } from '../../core/backup.ts';
 import { defaultSettings } from '../../core/settings.ts';
+import { newThemeId } from '../../core/themes.ts';
 import { saveSettings, saveThemes, SYNC_STATUS_KEY } from '../../shared/storage.ts';
 import { syncableThemes } from '../../core/sync.ts';
 import { Switch } from '../../ui/controls.tsx';
@@ -26,8 +27,10 @@ export function BackupPage({ settings, themes, update }: PageProps) {
       await saveThemes(mergeThemes(themes, parsed.themes));
       toast(t('backup.importOk', { n: parsed.themes.length }));
     } else if (parsed.type === 'theme') {
-      await saveThemes(mergeThemes(themes, [parsed.theme]));
-      toast(t('themes.imported', { name: parsed.theme.name }));
+      // Same as the Themes page: a theme file never replaces a theme already here.
+      const theme = themes.some((x) => x.id === parsed.theme.id) ? { ...parsed.theme, id: newThemeId() } : parsed.theme;
+      await saveThemes(mergeThemes(themes, [theme]));
+      toast(t('themes.imported', { name: theme.name }));
     } else toast(t('backup.importBad'));
   };
 

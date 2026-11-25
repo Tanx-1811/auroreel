@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { makeThemeFile } from '../../core/backup.ts';
 import { formatColor, fromOklch } from '../../core/color.ts';
 import { paletteFromPixels } from '../../core/imagePalette.ts';
+import { forgetThemes } from '../../core/settings.ts';
 import {
   BUILT_IN_THEMES,
   duplicateTheme,
@@ -145,18 +146,26 @@ export function EditorPage({ id, settings, themes, update, saveTheme, removeThem
 
   const save = async (andUse: boolean) => {
     const theme = { ...draft, name: draft.name.trim() || t('editor.untitled') };
-    await saveTheme(theme);
+    try {
+      await saveTheme(theme);
+    } catch {
+      // Storage refused it (full, or a picture too big): say so rather than pretend it was saved.
+      toast(t('editor.saveFailed'));
+      return;
+    }
     setSaved(JSON.stringify(theme));
     setDraft(theme);
     if (andUse) await update((s) => ({ ...s, themeId: theme.id }));
     toast(andUse ? t('editor.savedUsed') : t('editor.saved'));
-    if (id !== theme.id) history.replaceState(null, '', `#/editor/${theme.id}`);
+    // A real navigation (not replaceState): the route then knows the id, so "Theme maker" in the menu starts a new
+    // theme instead of keeping this one open (and overwriting it on the next save).
+    if (id !== theme.id) location.replace(`#/editor/${theme.id}`);
   };
 
   const remove = async () => {
     if (!confirm(t('themes.deleteConfirm', { name: draft.name }))) return;
     await removeTheme(draft.id);
-    if (settings.themeId === draft.id) await update((s) => ({ ...s, themeId: 'midnight-velvet' }));
+    await update((s) => forgetThemes(s, [draft.id]));
     go('themes');
   };
 

@@ -49,8 +49,10 @@ Auroreel makes no requests of its own, with two exceptions. No personal data or 
 | www.youtube.com, music.youtube.com, www.twitch.tv, www.netflix.com, www.primevideo.com, www.disneyplus.com, vimeo.com, fptplay.vn, vieon.vn | Apply your theme and the player tools on these sites.                                                                             |
 | \*.vieon.vn                                                                                                                                 | Read the colours in VieON's stylesheets, which live on its own CDN.                                                               |
 | Storage                                                                                                                                     | Keep your settings and themes (and sync them, if you turn that on).                                                               |
+| Unlimited storage                                                                                                                           | Keep themes with backdrop pictures without hitting Chrome's 10 MB limit.                                                          |
 | Scripting                                                                                                                                   | Turn on the player tools for every other site — only if you allow it.                                                             |
 | Side panel                                                                                                                                  | Show Auroreel's controls in Chrome's side panel when you open it there.                                                           |
+| Active tab                                                                                                                                  | When you open the popup, know which site the current tab is on.                                                                   |
 | Optional: all sites                                                                                                                         | Asked only when you choose "Allow on all sites"; you can withdraw it any time (Sites → Turn off, or Chrome's extension settings). |
 
 ### Backups
@@ -71,6 +73,9 @@ duyệt của bạn.
 tiến độ (thu về 96 px, chỉ lưu trên máy này); tốc độ gần nhất trên từng trang
 (nếu bạn bật); bộ nhớ đệm màu của các trang được hỗ trợ; việc có phiên bản mới đang chờ cài hay vừa cài xong. Tất cả nằm trong bộ nhớ tiện ích trên máy này và bị xoá khi
 gỡ Auroreel hoặc chọn **Sao lưu → Đặt lại Auroreel**.
+
+**Quyền:** truy cập các trang được hỗ trợ (áp chủ đề, công cụ trình phát); bộ nhớ (kể cả không giới hạn dung lượng, để giữ
+chủ đề có ảnh nền); tab đang mở (khi bạn mở popup, chỉ để biết tab đó thuộc trang nào); scripting và thanh bên.
 
 **Đồng bộ qua Chrome (tuỳ chọn, mặc định tắt):** khi bật, cài đặt và các chủ đề không có ảnh nền được lưu thêm vào
 `chrome.storage.sync` để Chrome đồng bộ giữa các máy cùng hồ sơ Chrome (theo chính sách quyền riêng tư của Google).

@@ -67,6 +67,12 @@ function themeCss({ theme }: CssContext): string {
     ['tp-yt-app-drawer#guide #contentContainer', 'tp-yt-app-drawer #guide-content'],
     `background:var(--rs-glass-bg)!important;backdrop-filter:blur(24px) saturate(1.4)`,
   );
+  // #guide-content sits inside #contentContainer: two see-through layers stacked (79% over 79%) made the side
+  // menu ~96% solid — a black slab next to the backdrop. Only the outer layer is frosted.
+  css += rule(
+    'tp-yt-app-drawer #contentContainer #guide-content',
+    'background:transparent!important;backdrop-filter:none!important',
+  );
   // Only the chip bar itself gets the frosted glass. A filter on an ancestor (the grid's #header) would become
   // the containing block of the 2026 chip bar, which is position:fixed — it slid 56px down, under the videos.
   css += rule(
@@ -329,6 +335,8 @@ export const youtube: SiteAdapter = {
   layoutCss,
   // Ads (the skip button and ad badges sit where the toolbar would) and Shorts (its own overlay controls).
   toolbarHideIn: ['.ad-showing', 'ytd-shorts', '#shorts-player', 'ytd-reel-video-renderer'],
+  // The muted preview that plays over a thumbnail on hover (checked 2026-11).
+  ignoreVideosIn: ['ytd-video-preview', '#inline-preview-player'],
   fontExclude: ['.ytp-caption-segment', '.caption-visual-line *', '.ytp-caption-window-container *'],
   // Checked on the 2026 player (ytp-delhi-modern): YouTube stops moving its bar while the controls are hidden.
   progressBar: {

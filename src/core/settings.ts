@@ -10,6 +10,7 @@ import { GENERIC, PLATFORMS, layoutDefaults, platformById, type PlatformId } fro
 import { DEFAULT_FILTERS, parseFilters, type FilterValues } from './filters.ts';
 import { DEFAULT_SHORTCUTS, parseShortcut, type ActionId, ACTION_IDS } from './shortcuts.ts';
 import { PROGRESS_ICON_IDS, cleanEmoji } from './progressIcons.ts';
+import { DEFAULT_EFFECTS, parseEffects, type EffectSettings } from './effects.ts';
 
 export interface SiteSettings {
   enabled: boolean;
@@ -147,6 +148,8 @@ export interface Settings {
   progress: ProgressSettings;
   /** Page scrollbars on supported sites. */
   scrollbar: (typeof SCROLLBARS)[number];
+  /** Particles drifting behind the page (YouTube, Twitch with a theme that has a backdrop). */
+  effects: EffectSettings;
 }
 
 export const SPEED_MIN = 0.1;
@@ -210,6 +213,7 @@ export function defaultSettings(): Settings {
       mini: false,
     },
     scrollbar: 'site',
+    effects: { ...DEFAULT_EFFECTS },
   };
 }
 
@@ -351,6 +355,7 @@ export function parseSettings(raw: unknown): Settings {
     appearance: oneOf(raw.appearance, ['auto', 'dark', 'light'] as const, d.appearance),
     progress: parseProgress(raw.progress, d.progress),
     scrollbar: oneOf(raw.scrollbar, SCROLLBARS, d.scrollbar),
+    effects: parseEffects(raw.effects),
   };
 }
 
@@ -367,4 +372,31 @@ export function patchSite(settings: Settings, id: PlatformId, patch: Partial<Sit
 export function patchLayout(settings: Settings, id: PlatformId, key: string, value: boolean | string): Settings {
   const site = settings.sites[id];
   return patchSite(settings, id, { layout: { ...site.layout, [key]: value } });
+}
+
+/**
+ * Settings once the themes `ids` are gone (deleted here or on another computer): everything that pointed at
+ * them goes back to its default — the global theme, the day/night pair, per-site themes and favourites.
+ */
+export function forgetThemes(settings: Settings, ids: Iterable<string>): Settings {
+  const gone = new Set(ids);
+  if (!gone.size) return settings;
+  const d = defaultSettings();
+  const sites = Object.fromEntries(
+    Object.entries(settings.sites).map(([id, site]) => [
+      id,
+      site.themeId && gone.has(site.themeId) ? { ...site, themeId: null } : site,
+    ]),
+  ) as Settings['sites'];
+  return {
+    ...settings,
+    themeId: gone.has(settings.themeId) ? d.themeId : settings.themeId,
+    schedule: {
+      ...settings.schedule,
+      lightThemeId: gone.has(settings.schedule.lightThemeId) ? d.schedule.lightThemeId : settings.schedule.lightThemeId,
+      darkThemeId: gone.has(settings.schedule.darkThemeId) ? d.schedule.darkThemeId : settings.schedule.darkThemeId,
+    },
+    sites,
+    favorites: settings.favorites.filter((f) => !gone.has(f)),
+  };
 }
