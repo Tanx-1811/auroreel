@@ -928,9 +928,10 @@ export class PlayerTools {
     }
   }
 
-  /** Sleep timer from the popup. */
-  setSleep(req: SleepRequest) {
+  /** Sleep timer from the popup (`quiet`: in an embedded frame, whose page shows its own note). */
+  setSleep(req: SleepRequest, quiet = false) {
     this.sleep.set(req);
+    if (quiet) return;
     if (req === null) this.toast(this.t('page.sleepOff'));
     else if (req === 'end') this.toast(this.t('page.sleepEnd'));
     else this.toast(this.t('page.sleepIn', { n: req }));

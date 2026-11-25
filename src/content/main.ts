@@ -170,8 +170,12 @@ function main() {
   });
 
   chrome.runtime.onMessage.addListener((msg: ToPage, _sender, reply) => {
-    // Only the top frame answers (frames like YouTube's live chat have no player).
-    if (window.top !== window) return false;
+    // Only the top frame answers (frames like YouTube's live chat have no player). Embedded players (a video site
+    // inside another page's frame) still take the sleep timer, silently: the top frame's answer is the one shown.
+    if (window.top !== window) {
+      if (msg?.type === 'rs:sleep') player.setSleep(msg.sleep, true);
+      return false;
+    }
     const status = (): PageStatus => ({ platform: platform.id, skinPaused, ...player.status(), note: player.lastNote });
     if (msg?.type === 'rs:status') {
       reply(status());

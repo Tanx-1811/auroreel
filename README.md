@@ -28,6 +28,8 @@ máy bạn.
 | 🌙 **Chế độ rạp**               | Làm tối mọi thứ trừ video; có thể tự bật khi video phát.                                                                                                                                                                                  |
 | 🎛️ **Thanh công cụ trên video** | Tốc độ 0,1×–16×, bộ lọc màu hình (8 kiểu), tăng âm lượng tới 300%, lặp, lặp đoạn A–B, chụp khung hình, hình trong hình, lấy màu video. Tự chọn nút và cỡ thanh.                                                                           |
 | 🐱 **Thanh tiến độ sinh động**  | Nút kéo trên YouTube thành trái tim, ngôi sao, tên lửa, mèo, hoa sen… (16 hình), emoji bất kỳ hoặc ảnh của bạn; nảy, xoay, nhịp, lắc khi video phát; màu phần đã xem (cầu vồng…), độ dày; thanh mảnh luôn hiện khi YouTube ẩn điều khiển. |
+| ❄️ **Hiệu ứng nền**             | Tuyết rơi, trời sao, hoa anh đào, đom đóm, bong bóng, lá thu bay sau trang YouTube và Twitch; chỉnh mật độ, tốc độ.                                                                                                                       |
+| 🪞 **Lật gương & phóng to**     | Lật hình như gương (tập nhảy, tập thể dục); phóng 110–133% để lấp màn hình 21:9 mà không tràn ra ngoài khung.                                                                                                                             |
 | ⏲️ **Hẹn giờ tắt**              | Tự dừng sau 15/30/60 phút hoặc khi hết video — chặn luôn video tự phát tiếp theo.                                                                                                                                                         |
 | 💬 **Phụ đề**                   | Cỡ chữ, màu, nền sau chữ, chữ đậm — YouTube, Netflix, Prime Video, Disney+ và trình phát chuẩn.                                                                                                                                           |
 | 🧘 **YouTube gọn gàng**         | Ẩn Shorts, bảng tin trang chủ, video liên quan, bình luận, màn hình kết thúc…; số video mỗi hàng; làm mờ video đã xem; **chất lượng mặc định** (480p–4K).                                                                                 |
@@ -84,6 +86,7 @@ thanh công cụ (biểu tượng mảnh ghép → ghim) để đổi chủ đ�
 | `Alt + S`       | Lưu khung hình                   | `Alt + P`         | Hình trong hình               |
 | `Alt + L`       | Lặp video                        | `Alt + V`         | Lấy màu từ video thành chủ đề |
 | `Alt + T`       | Tạm tắt giao diện ở tab này      | `Alt + Shift + R` | Mở Auroreel                   |
+| `Alt + M`       | Lật gương                        | `Alt + Z`         | Phóng to (100 → 133%)         |
 
 Phím tắt không chạy khi bạn đang gõ chữ.
 
@@ -119,7 +122,8 @@ Kiến trúc: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · Nộp Store: [docs
 picture or the video you're watching), a recolouring engine that follows each site's own palette, ambient light,
 cinema mode, a floating player toolbar (speed, picture filters, volume boost up to 300 %, A–B loop, frame capture,
 picture in picture — pick its buttons and size), a lively YouTube progress bar (16 drawn knobs, any emoji or your own
-picture, with motion, colours and an always-on thin bar), scrollbar styles, a sleep timer, subtitle styling, a tidier YouTube (hide Shorts and more, default quality),
+picture, with motion, colours and an always-on thin bar), backdrop effects (snow, stars, cherry blossoms, fireflies…),
+mirror and zoom, scrollbar styles, a sleep timer, subtitle styling, a tidier YouTube (hide Shorts and more, default quality),
 optional Chrome Sync, Chrome's side panel and new-version notices — in 17 languages. Full support on YouTube and Twitch; every colour recoloured on Netflix, Prime Video, Disney+,
 YouTube Music, FPT Play and VieON; player tools anywhere once allowed. No account, no tracking, no server.
 

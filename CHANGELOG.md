@@ -1,5 +1,36 @@
 # Changelog
 
+## Unreleased
+
+- Backdrop effects: snow, a starry sky, cherry blossoms, fireflies, bubbles or autumn leaves drifting behind the page
+  on YouTube and Twitch with themes that have a backdrop (Decorations, and the popup's Layout tab), with amount and
+  speed. One small canvas at ~30 frames a second; nothing drawn in full screen or in hidden tabs, a still frame when
+  the system asks for less motion.
+- Mirror and zoom: flip the picture left to right (dance and workout videos) and zoom in 110 / 125 / 133 % (133 % fills
+  a 21:9 screen with a 16:9 video), cropped to the player so nothing spills over the page. In the Picture panel, the
+  popup's quick actions and as shortcuts (Alt+M, Alt+Z); this tab only, gone with the next page load.
+- Popup and side panel: "Pop out" (picture in picture) among the quick actions; with no video playing, a note says
+  where the quick actions went instead of an empty space. The popup now knows which site the current tab is on, so
+  "Player tools on every site" is offered there (new `activeTab` permission, no warning).
+- Fixed: cinema mode could leave the whole page dark after leaving a video (YouTube home, a busy page that keeps
+  loading); it now leaves by itself. Ambient light could paint the page black (the colour of the player box, not the
+  page) and keep it after the video was gone. YouTube's side menu was nearly solid black under glass themes (two
+  see-through layers stacked).
+- Fixed: scrolling down to the comments dropped the video (its A–B loop, filters, cinema mode and "pause at the end of
+  this video"); the A–B loop carried over to the next video and ads; hover previews on YouTube thumbnails took over the
+  tools (and auto cinema dimmed the page on every hover); the toolbar was empty when the tools were turned on after the
+  page loaded; switched-off tools came back when the popup asked for the video's state, and the volume boost stayed
+  on; the filters panel stayed floating after leaving the video; volume boost could silence a video whose source came
+  later, or report "unsupported" while its slider moved; the mouse wheel over the filters panel changed the volume;
+  YouTube's default quality stayed locked after going back to Auto.
+- Fixed: Chrome Sync no longer replaces a theme that has a picture with an older copy without it, keeps settings a
+  computer on an older version doesn't know (side panel, update notices…), keeps the order of themes, and keeps
+  syncing after an error. Deleting a theme (here or on another computer) also resets the day/night pair, per-site
+  themes and favourites that pointed at it. Saving a theme that doesn't fit reports it instead of seeming to work
+  (and themes with pictures no longer fill Chrome's 10 MB limit: new `unlimitedStorage` permission, no warning).
+  "Theme maker" in the menu starts a new theme after one was saved; a theme file imported on the Backup page no longer
+  replaces a theme with the same id.
+
 ## 1.1.0 — 2026-11-17
 
 - 17 languages: English, Vietnamese, Spanish, Brazilian Portuguese, French, German, Italian, Polish, Turkish, Russian,
