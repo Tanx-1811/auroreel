@@ -595,10 +595,12 @@ export const ptBR: Messages = {
   'update.whatsNew': 'Novidades',
   'update.whatsNewTitle': 'Novidades da versão {v}',
   'update.changelog': 'Lista completa de mudanças',
-  'whatsNew.1': 'O Auroreel agora fala 17 idiomas. Escolha o seu acima ou deixe que ele siga o idioma do Chrome.',
-  'whatsNew.2': 'Deixe o Auroreel aberto no painel lateral do Chrome, bem ao lado do vídeo.',
-  'whatsNew.3': 'Uma marca no ícone da barra de ferramentas quando uma nova versão está pronta, com “Atualizar agora”.',
-  'whatsNew.4': 'Mais fácil de ler no YouTube e na Twitch com qualquer tema: links, cards, chat e menus.',
+  'whatsNew.1':
+    'Efeitos de fundo: neve, céu estrelado, flores de cerejeira, vaga-lumes, bolhas ou folhas de outono atrás do YouTube e da Twitch.',
+  'whatsNew.2':
+    'Espelhe a imagem ou amplie para preencher uma tela larga (Alt+M, Alt+Z), também nas ações rápidas do pop-up.',
+  'whatsNew.3': 'O modo cinema e a luz ambiente não deixam mais a página escura depois que você sai de um vídeo.',
+  'whatsNew.4': 'Ferramentas do player e sincronização do Chrome mais estáveis, e correções para YouTube e Twitch.',
   'panel.title': 'Painel lateral',
   'panel.hint':
     'Os controles do Auroreel no painel lateral do Chrome ficam abertos ao lado do vídeo e acompanham a guia em que você está.',

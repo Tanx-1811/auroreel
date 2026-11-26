@@ -4,6 +4,7 @@ Auroreel gestaltet YouTube™, Twitch und deine liebsten Streaming-Seiten mit sc
 
 🎨 24 DESIGNS, EIN KLICK
 • Dunkle und helle Designs mit Polarlicht-Schimmer, Farbverläufen oder deinem eigenen Bild hinter der Seite
+• Hintergrund-Effekte: Schnee, Sterne, Kirschblüten, Glühwürmchen, Seifenblasen oder Herbstlaub schweben hinter der Seite
 • Mattierte Kopfleiste und Menüs, abgerundete Vorschaubilder, Fortschrittsbalken und Logo in der Akzentfarbe
 • Optionale Schriften mit voller Unterstützung für Vietnamesisch: Be Vietnam Pro, Lexend, Nunito
 • Tiefe Umfärbung: Auroreel liest die eigenen Farbwerte der Website, sodass jede Ecke deinem Design folgt
@@ -22,6 +23,7 @@ Auroreel gestaltet YouTube™, Twitch und deine liebsten Streaming-Seiten mit sc
 • Lautstärke-Boost bis 300 %, Lautstärke per Mausrad über dem Video
 • A–B-Schleife, Sleep-Timer (nach N Minuten oder am Videoende)
 • Aktuelles Standbild speichern, Schleife, Bild im Bild
+• Bild spiegeln oder heranzoomen, bis es einen Ultrawide-Bildschirm füllt
 • Untertitel gestalten: Größe, Farbe, Hintergrundbox, fett
 • Tastenkürzel (S/D/R für Tempo, Alt+C für Kinomodus, [ ] für A–B-Schleife …) – alle frei belegbar
 • Schaltflächen und Größe der Symbolleiste selbst wählen

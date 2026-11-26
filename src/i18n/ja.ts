@@ -591,10 +591,11 @@ export const ja: Messages = {
   'update.whatsNew': '新機能',
   'update.whatsNewTitle': 'バージョン {v} の新機能',
   'update.changelog': 'すべての変更履歴',
-  'whatsNew.1': 'Auroreel が 17 言語に対応しました。上で言語を選ぶか、Chrome の設定に合わせることができます。',
-  'whatsNew.2': 'Chrome のサイドパネルで、Auroreel を動画のすぐ横に開いたままにできます。',
-  'whatsNew.3': '新しいバージョンの準備ができると、ツールバーのアイコンに印が付き、「今すぐ更新」が表示されます。',
-  'whatsNew.4': 'どのテーマでも、YouTube と Twitch のリンク・カード・チャット・メニューが読みやすくなりました。',
+  'whatsNew.1': '背景エフェクト：YouTube と Twitch の後ろに雪、星空、桜吹雪、ホタル、シャボン玉、紅葉を。',
+  'whatsNew.2':
+    '映像の左右反転と、ワイド画面いっぱいまでのズーム（Alt+M、Alt+Z）。ポップアップのクイック操作からも使えます。',
+  'whatsNew.3': '動画から離れたあと、シネマモードとアンビエントライトでページが暗いまま残らなくなりました。',
+  'whatsNew.4': 'プレーヤーツールと Chrome 同期がより安定し、YouTube と Twitch の不具合も修正しました。',
   'panel.title': 'サイドパネル',
   'panel.hint':
     'Chrome のサイドパネルに表示した Auroreel のコントロールは、動画の横に開いたまま、表示中のタブに合わせて切り替わります。',

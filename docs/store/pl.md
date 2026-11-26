@@ -4,6 +4,7 @@ Auroreel odmienia YouTube™, Twitcha i Twoje ulubione serwisy streamingowe pię
 
 🎨 24 MOTYWY, JEDNO KLIKNIĘCIE
 • Ciemne i jasne motywy z blaskiem zorzy, gradientami lub Twoim własnym obrazem za stroną
+• Efekty tła: śnieg, gwiazdy, kwiaty wiśni, świetliki, bańki lub jesienne liście unoszące się za stroną
 • Matowy górny pasek i menu, zaokrąglone miniatury, pasek postępu i logo w kolorze akcentu
 • Opcjonalne czcionki z pełną obsługą wietnamskiego: Be Vietnam Pro, Lexend, Nunito
 • Głęboka zmiana kolorów: Auroreel odczytuje własne kolory strony, więc każdy jej zakątek podąża za Twoim motywem
@@ -22,6 +23,7 @@ Auroreel odmienia YouTube™, Twitcha i Twoje ulubione serwisy streamingowe pię
 • Wzmocnienie głośności do 300%, zmiana głośności kółkiem myszy nad filmem
 • Pętla A–B, wyłącznik czasowy (po N minutach lub na końcu filmu)
 • Zapis bieżącej klatki, pętla, obraz w obrazie
+• Lustrzane odbicie obrazu lub powiększenie na cały ekran ultrapanoramiczny
 • Wygląd napisów: rozmiar, kolor, tło, pogrubienie
 • Skróty klawiszowe (S/D/R – szybkość, Alt+C – tryb kinowy, [ ] – pętla A–B…) – każdy można zmienić
 • Wybór przycisków i rozmiaru paska narzędzi

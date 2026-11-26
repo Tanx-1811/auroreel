@@ -31,6 +31,7 @@ you always wanted.
 
 🎨 24 THEMES, ONE CLICK
 • Dark and light themes with aurora glows, gradients or your own picture behind the page
+• Backdrop effects: snow, stars, cherry blossoms, fireflies, bubbles or autumn leaves drifting behind the page
 • Frosted top bar and menus, rounded thumbnails, accent-coloured progress bar and logo
 • Optional fonts with full Vietnamese support: Be Vietnam Pro, Lexend, Nunito
 • Deep recolouring: Auroreel reads the site's own colour tokens, so every corner follows your theme
@@ -49,6 +50,7 @@ you always wanted.
 • Volume boost up to 300%, scroll over the video for volume
 • A–B loop, sleep timer (after N minutes or at the end of the video)
 • Save the current frame, loop, picture in picture
+• Mirror the picture, or zoom in to fill an ultrawide screen
 • Subtitle styling: size, colour, background box, bold
 • Keyboard shortcuts (S/D/R for speed, Alt+C cinema, [ ] A–B loop…) — all remappable
 • Pick the toolbar's buttons and size
@@ -97,6 +99,7 @@ mong có.
 
 🎨 24 CHỦ ĐỀ, MỘT CÚ BẤM
 • Chủ đề tối và sáng với nền cực quang, chuyển màu hoặc ảnh của riêng bạn
+• Hiệu ứng nền: tuyết, sao, hoa anh đào, đom đóm, bong bóng hoặc lá thu bay phía sau trang
 • Thanh trên cùng và menu hiệu ứng kính, ảnh thu nhỏ bo góc, thanh tiến trình và logo theo màu nhấn
 • Phông chữ tuỳ chọn hỗ trợ tiếng Việt đầy đủ: Be Vietnam Pro, Lexend, Nunito
 • Đổi màu sâu: Auroreel đọc chính bảng màu của trang nên mọi góc đều theo chủ đề
@@ -115,6 +118,7 @@ mong có.
 • Tăng âm lượng tới 300%, lăn chuột trên video để chỉnh âm lượng
 • Lặp đoạn A–B, hẹn giờ tắt (sau N phút hoặc khi hết video)
 • Lưu khung hình, lặp lại, hình trong hình
+• Lật gương hình, hoặc phóng to cho kín màn hình siêu rộng
 • Tuỳ chỉnh phụ đề: cỡ chữ, màu, nền sau chữ, chữ đậm
 • Phím tắt (S/D/R chỉnh tốc độ, Alt+C chế độ rạp, [ ] lặp A–B…) — đổi được hết
 • Tự chọn nút và cỡ thanh công cụ

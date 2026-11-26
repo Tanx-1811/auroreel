@@ -158,19 +158,19 @@ test('a waiting version shows "Update now"; after an update, what\'s new until s
   await expect(popup.getByRole('button', { name: 'Update now' })).toBeVisible();
   await expect.poll(() => worker.evaluate(() => chrome.action.getBadgeText({}))).toBe('↑');
 
-  await worker.evaluate(() => chrome.storage.local.set({ 'rs:update': { updated: { from: '1.0.0', to: '1.1.0' } } }));
-  await expect(popup.getByText('Updated to version 1.1.0')).toBeVisible();
+  await worker.evaluate(() => chrome.storage.local.set({ 'rs:update': { updated: { from: '1.1.0', to: '1.2.0' } } }));
+  await expect(popup.getByText('Updated to version 1.2.0')).toBeVisible();
   await expect.poll(() => worker.evaluate(() => chrome.action.getBadgeText({}))).toBe('•');
   // Turning the notices off hides the note and the badge.
   await setSettings({ updateNotices: false });
-  await expect(popup.getByText('Updated to version 1.1.0')).toHaveCount(0);
+  await expect(popup.getByText('Updated to version 1.2.0')).toHaveCount(0);
   await expect.poll(() => worker.evaluate(() => chrome.action.getBadgeText({}))).toBe('');
   await setSettings({ updateNotices: true });
 
   // Reading the About page counts as seen.
   const studio = await openExtensionPage('options/options.html#/about');
-  await expect(studio.getByRole('heading', { name: 'What’s new in 1.1.0' })).toBeVisible();
-  await expect(studio.getByText('Auroreel now speaks 17 languages', { exact: false })).toBeVisible();
+  await expect(studio.getByRole('heading', { name: 'What’s new in 1.2.0' })).toBeVisible();
+  await expect(studio.getByText('Backdrop effects: snow', { exact: false })).toBeVisible();
   await expect
     .poll(() => worker.evaluate(async () => (await chrome.storage.local.get('rs:update'))['rs:update']))
     .toEqual({});

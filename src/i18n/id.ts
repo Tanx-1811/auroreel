@@ -588,10 +588,12 @@ export const id: Messages = {
   'update.whatsNew': 'Yang baru',
   'update.whatsNewTitle': 'Yang baru di {v}',
   'update.changelog': 'Catatan perubahan lengkap',
-  'whatsNew.1': 'Auroreel kini tersedia dalam 17 bahasa. Pilih bahasa Anda di atas, atau biarkan mengikuti Chrome.',
-  'whatsNew.2': 'Biarkan Auroreel terbuka di panel samping Chrome, tepat di sebelah video.',
-  'whatsNew.3': 'Tanda di ikon toolbar saat versi baru siap, lengkap dengan tombol “Perbarui sekarang”.',
-  'whatsNew.4': 'Lebih mudah dibaca di YouTube dan Twitch dengan tema apa pun: link, kartu, chat, dan menu.',
+  'whatsNew.1':
+    'Efek latar: salju, langit berbintang, bunga sakura, kunang-kunang, gelembung, atau daun musim gugur di belakang YouTube dan Twitch.',
+  'whatsNew.2':
+    'Cerminkan gambar atau perbesar hingga memenuhi layar lebar (Alt+M, Alt+Z), juga di tombol cepat popup.',
+  'whatsNew.3': 'Mode bioskop dan cahaya ambien tidak lagi membuat halaman gelap setelah Anda meninggalkan video.',
+  'whatsNew.4': 'Alat pemutar dan sinkronisasi Chrome lebih stabil, serta perbaikan untuk YouTube dan Twitch.',
   'panel.title': 'Panel samping',
   'panel.hint':
     'Kontrol Auroreel di panel samping Chrome tetap terbuka di sebelah video dan mengikuti tab yang sedang Anda buka.',

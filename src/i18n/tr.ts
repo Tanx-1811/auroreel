@@ -591,10 +591,11 @@ export const tr: Messages = {
   'update.whatsNewTitle': 'Sürüm {v} yenilikleri',
   'update.changelog': 'Tüm değişiklikler',
   'whatsNew.1':
-    'Auroreel artık 17 dil konuşuyor. Dilinizi yukarıdan seçin ya da Chrome’un dilini izlemesine izin verin.',
-  'whatsNew.2': 'Auroreel’i Chrome’un yan panelinde, videonun hemen yanında açık tutun.',
-  'whatsNew.3': 'Yeni sürüm hazır olduğunda araç çubuğu simgesinde bir işaret ve “Şimdi güncelle” düğmesi.',
-  'whatsNew.4': 'Her temayla YouTube ve Twitch’te daha okunaklı: bağlantılar, kartlar, sohbet ve menüler.',
+    'Fon efektleri: YouTube ve Twitch’in arkasında kar, yıldızlı gök, kiraz çiçekleri, ateş böcekleri, baloncuklar veya sonbahar yaprakları.',
+  'whatsNew.2':
+    'Görüntüyü aynalayın ya da geniş bir ekranı dolduracak kadar yakınlaştırın (Alt+M, Alt+Z); açılır penceredeki hızlı işlemlerde de var.',
+  'whatsNew.3': 'Sinema modu ve ortam ışığı, bir videodan çıktıktan sonra sayfayı artık karanlık bırakmıyor.',
+  'whatsNew.4': 'Daha kararlı oynatıcı araçları ve Chrome Sync, ayrıca YouTube ve Twitch için düzeltmeler.',
   'panel.title': 'Yan panel',
   'panel.hint':
     'Chrome’un yan panelindeki Auroreel denetimleri videonun yanında açık kalır ve bulunduğunuz sekmeyi izler.',

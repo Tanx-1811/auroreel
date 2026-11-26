@@ -593,11 +593,12 @@ export const it: Messages = {
   'update.whatsNew': 'Novità',
   'update.whatsNewTitle': 'Novità della versione {v}',
   'update.changelog': 'Registro delle modifiche',
-  'whatsNew.1': 'Auroreel ora parla 17 lingue. Scegli la tua qui sopra o lascia che segua Chrome.',
-  'whatsNew.2': 'Tieni Auroreel aperto nel riquadro laterale di Chrome, proprio accanto al video.',
-  'whatsNew.3':
-    'Un indicatore sull’icona nella barra degli strumenti quando è pronta una nuova versione, con “Aggiorna ora”.',
-  'whatsNew.4': 'Più leggibile su YouTube e Twitch con ogni tema: link, schede, chat e menu.',
+  'whatsNew.1':
+    'Effetti di sfondo: neve, cielo stellato, fiori di ciliegio, lucciole, bolle o foglie d’autunno dietro YouTube e Twitch.',
+  'whatsNew.2':
+    'Specchia l’immagine o ingrandiscila per riempire uno schermo largo (Alt+M, Alt+Z), anche tra le azioni rapide del popup.',
+  'whatsNew.3': 'La modalità cinema e la luce ambientale non lasciano più la pagina scura quando esci da un video.',
+  'whatsNew.4': 'Strumenti del player e sincronizzazione di Chrome più affidabili, e correzioni per YouTube e Twitch.',
   'panel.title': 'Riquadro laterale',
   'panel.hint':
     'I controlli di Auroreel nel riquadro laterale di Chrome restano aperti accanto al video e seguono la scheda in cui ti trovi.',

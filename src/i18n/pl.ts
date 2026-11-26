@@ -592,10 +592,12 @@ export const pl: Messages = {
   'update.whatsNew': 'Co nowego',
   'update.whatsNewTitle': 'Co nowego w {v}',
   'update.changelog': 'Pełna lista zmian',
-  'whatsNew.1': 'Auroreel mówi teraz w 17 językach. Wybierz swój powyżej albo zostaw język Chrome.',
-  'whatsNew.2': 'Trzymaj Auroreel otwarty w panelu bocznym Chrome, tuż obok filmu.',
-  'whatsNew.3': 'Znaczek na ikonie na pasku narzędzi, gdy nowa wersja jest gotowa, z przyciskiem „Aktualizuj teraz”.',
-  'whatsNew.4': 'Lepsza czytelność w serwisach YouTube i Twitch przy każdym motywie: linki, karty, czat i menu.',
+  'whatsNew.1':
+    'Efekty tła: śnieg, gwiaździste niebo, kwiaty wiśni, świetliki, bańki lub jesienne liście za YouTube i Twitchem.',
+  'whatsNew.2':
+    'Odbij obraz lustrzanie albo powiększ go, by wypełnił szeroki ekran (Alt+M, Alt+Z), także w szybkich akcjach okienka.',
+  'whatsNew.3': 'Tryb kinowy i poświata nie zostawiają już ciemnej strony po wyjściu z filmu.',
+  'whatsNew.4': 'Stabilniejsze narzędzia odtwarzacza i synchronizacja Chrome oraz poprawki dla YouTube i Twitcha.',
   'panel.title': 'Panel boczny',
   'panel.hint':
     'Elementy sterujące Auroreel w panelu bocznym Chrome pozostają otwarte obok filmu i podążają za bieżącą kartą.',

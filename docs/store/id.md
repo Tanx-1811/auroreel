@@ -4,6 +4,7 @@ Auroreel mempercantik YouTube™, Twitch, dan situs streaming favorit Anda denga
 
 🎨 24 TEMA, SEKALI KLIK
 • Tema gelap dan terang dengan pendar aurora, gradien, atau gambar Anda sendiri di balik halaman
+• Efek latar: salju, bintang, bunga sakura, kunang-kunang, gelembung, atau daun musim gugur melayang di belakang halaman
 • Bilah atas dan menu bergaya kaca buram, thumbnail membulat, bilah progres dan logo berwarna aksen
 • Font opsional dengan dukungan penuh untuk bahasa Vietnam: Be Vietnam Pro, Lexend, Nunito
 • Pewarnaan ulang menyeluruh: Auroreel membaca token warna bawaan situs, jadi setiap sudut mengikuti tema Anda
@@ -22,6 +23,7 @@ Auroreel mempercantik YouTube™, Twitch, dan situs streaming favorit Anda denga
 • Penguat volume hingga 300%, gulir di atas video untuk mengatur volume
 • Ulang A–B, timer tidur (setelah N menit atau di akhir video)
 • Simpan frame saat ini, pengulangan, Picture-in-picture
+• Cerminkan gambar, atau perbesar hingga memenuhi layar ultrawide
 • Gaya subtitel: ukuran, warna, kotak latar, teks tebal
 • Pintasan keyboard (S/D/R untuk kecepatan, Alt+C mode bioskop, [ ] ulang A–B…) — semuanya bisa diatur ulang
 • Pilih tombol dan ukuran toolbar

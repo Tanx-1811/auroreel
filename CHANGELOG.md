@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.2.0 — 2026-11-26
 
 - Backdrop effects: snow, a starry sky, cherry blossoms, fireflies, bubbles or autumn leaves drifting behind the page
   on YouTube and Twitch with themes that have a backdrop (Decorations, and the popup's Layout tab), with amount and

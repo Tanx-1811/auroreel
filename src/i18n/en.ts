@@ -583,10 +583,12 @@ export const en = {
   'update.whatsNew': 'What’s new',
   'update.whatsNewTitle': 'What’s new in {v}',
   'update.changelog': 'Full changelog',
-  'whatsNew.1': 'Auroreel now speaks 17 languages. Pick yours above, or let it follow Chrome.',
-  'whatsNew.2': 'Keep Auroreel open in Chrome’s side panel, right beside the video.',
-  'whatsNew.3': 'A mark on the toolbar icon when a new version is ready, with “Update now”.',
-  'whatsNew.4': 'Easier to read on YouTube and Twitch with every theme: links, cards, chat and menus.',
+  'whatsNew.1':
+    'Backdrop effects: snow, a starry sky, cherry blossoms, fireflies, bubbles or autumn leaves behind YouTube and Twitch.',
+  'whatsNew.2':
+    'Mirror the picture or zoom in to fill a wide screen (Alt+M, Alt+Z), also among the popup’s quick actions.',
+  'whatsNew.3': 'Cinema mode and ambient light no longer leave the page dark after you leave a video.',
+  'whatsNew.4': 'Steadier player tools and Chrome Sync, and fixes for YouTube and Twitch.',
   'panel.title': 'Side panel',
   'panel.hint': 'Auroreel’s controls in Chrome’s side panel stay open beside the video and follow the tab you’re on.',
   'panel.open': 'Open side panel',

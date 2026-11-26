@@ -4,6 +4,7 @@ Auroreel relooke YouTube™, Twitch et vos sites de streaming préférés avec d
 
 🎨 24 THÈMES, UN SEUL CLIC
 • Thèmes sombres et clairs avec halos d’aurore, dégradés ou votre propre image derrière la page
+• Effets d’arrière-plan : neige, étoiles, fleurs de cerisier, lucioles, bulles ou feuilles d’automne qui flottent derrière la page
 • Barre du haut et menus en verre dépoli, miniatures arrondies, barre de progression et logo dans la couleur d’accent
 • Polices au choix avec prise en charge complète du vietnamien : Be Vietnam Pro, Lexend, Nunito
 • Recoloration en profondeur : Auroreel lit les couleurs propres au site, pour que chaque recoin suive votre thème
@@ -22,6 +23,7 @@ Auroreel relooke YouTube™, Twitch et vos sites de streaming préférés avec d
 • Amplification du volume jusqu’à 300 %, molette sur la vidéo pour régler le volume
 • Boucle A–B, minuteur de veille (après N minutes ou à la fin de la vidéo)
 • Enregistrement de l’image en cours, boucle, Picture-in-picture
+• Image en miroir, ou zoom pour remplir un écran ultra-large
 • Style des sous-titres : taille, couleur, fond derrière le texte, gras
 • Raccourcis clavier (S/D/R pour la vitesse, Alt+C pour le mode cinéma, [ ] pour la boucle A–B…) — tous personnalisables
 • Choix des boutons et de la taille de la barre d’outils

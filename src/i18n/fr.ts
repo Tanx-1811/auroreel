@@ -598,11 +598,12 @@ export const fr: Messages = {
   'update.whatsNew': 'Nouveautés',
   'update.whatsNewTitle': 'Nouveautés de la version {v}',
   'update.changelog': 'Journal des modifications',
-  'whatsNew.1': 'Auroreel parle désormais 17 langues. Choisissez la vôtre ci-dessus, ou laissez-le suivre Chrome.',
-  'whatsNew.2': 'Gardez Auroreel ouvert dans le panneau latéral de Chrome, juste à côté de la vidéo.',
-  'whatsNew.3':
-    'Une pastille sur l’icône de la barre d’outils quand une nouvelle version est prête, avec « Mettre à jour ».',
-  'whatsNew.4': 'Plus lisible sur YouTube et Twitch avec tous les thèmes : liens, cartes, chat et menus.',
+  'whatsNew.1':
+    'Effets d’arrière-plan : neige, ciel étoilé, fleurs de cerisier, lucioles, bulles ou feuilles d’automne derrière YouTube et Twitch.',
+  'whatsNew.2':
+    'Retournez l’image en miroir ou zoomez pour remplir un écran large (Alt+M, Alt+Z), aussi parmi les actions rapides de la fenêtre.',
+  'whatsNew.3': 'Le mode cinéma et la lumière ambiante ne laissent plus la page sombre quand vous quittez une vidéo.',
+  'whatsNew.4': 'Outils du lecteur et synchronisation Chrome plus fiables, et corrections pour YouTube et Twitch.',
   'panel.title': 'Panneau latéral',
   'panel.hint':
     'Les commandes d’Auroreel dans le panneau latéral de Chrome restent ouvertes à côté de la vidéo et suivent l’onglet actif.',

@@ -4,6 +4,7 @@ Auroreel; YouTube™, Twitch ve sevdiğiniz yayın sitelerine güzel temalarla y
 
 🎨 24 TEMA, TEK TIK
 • Sayfanın arkasında kuzey ışıkları, renk geçişleri ya da kendi resminizle koyu ve açık temalar
+• Fon efektleri: sayfanın arkasında süzülen kar, yıldızlar, kiraz çiçekleri, ateş böcekleri, baloncuklar veya sonbahar yaprakları
 • Buzlu cam görünümlü üst çubuk ve menüler, yuvarlatılmış küçük resimler, vurgu renginde ilerleme çubuğu ve logo
 • Tam Vietnamca desteğine sahip isteğe bağlı yazı tipleri: Be Vietnam Pro, Lexend, Nunito
 • Derin renklendirme: Auroreel sitenin kendi renk belirteçlerini okur, böylece her köşe temanızı izler
@@ -22,6 +23,7 @@ Auroreel; YouTube™, Twitch ve sevdiğiniz yayın sitelerine güzel temalarla y
 • %300’e kadar ses yükseltme, video üzerinde kaydırarak ses düzeyi ayarı
 • A–B döngüsü, uyku zamanlayıcısı (N dakika sonra veya video bitince)
 • Geçerli kareyi kaydetme, döngü, pencere içinde pencere
+• Görüntüyü aynalama veya ultra geniş ekranı dolduracak şekilde yakınlaştırma
 • Altyazı stili: boyut, renk, arka plan kutusu, kalın yazı
 • Klavye kısayolları (hız için S/D/R, sinema için Alt+C, A–B döngüsü için [ ]…) — hepsi yeniden atanabilir
 • Araç çubuğunun düğmelerini ve boyutunu seçin
